@@ -8,7 +8,7 @@ import {
   PenTool, Phone, MapPin, ChevronDown, Gem, Palette, Eye,
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
-import { getAttribution } from '../lib/attribution';
+import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 
@@ -54,7 +54,7 @@ export default function DesignersPage() {
   const [loaded, setLoaded] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [location, setLocation] = useState('Rogers');
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => { setLoaded(true); }, []);
@@ -134,14 +134,10 @@ export default function DesignersPage() {
     const formData = new FormData(form);
     formData.append('clientType', 'Designer / Architect');
     formData.append('preferredLocation', location);
-    const attr = getAttribution();
-    for (const [k, v] of Object.entries(attr)) {
-      if (v) formData.append(k, v);
-    }
-    formData.append('landing_path', window.location.pathname + window.location.search);
-    fetch('/api/lead', { method: 'POST', body: formData })
-      .then(async (r) => { const d = await r.json().catch(() => ({})); trackLead({ eventId: d.event_id }); setFormStatus('success'); form.reset(); })
-      .catch(() => { trackLead(); setFormStatus('success'); form.reset(); });
+    submitLead(formData, 'designers').then(({ ok, eventId }) => {
+      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+      else setFormStatus('error');
+    });
   }, [location]);
 
   const metrics = [
@@ -476,6 +472,7 @@ export default function DesignersPage() {
                   <div><label htmlFor="d-details" className="sr-only">Details</label><textarea id="d-details" name="details" placeholder="Tell us about the project — materials, finishes, edge profiles, or specs you have in mind..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
                   <SmsConsent />
                   <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending...' : 'Submit inquiry'}</PillButton></div>
+                  {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
                 </form>
               )}
             </div>
