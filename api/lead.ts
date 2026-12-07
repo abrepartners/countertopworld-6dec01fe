@@ -40,6 +40,7 @@ const FORM_LABELS: Record<string, string> = {
   city: "City page estimate form",
   "teams-consult": "Teams page design consult",
   "teams-water": "Teams page water request",
+  referral: "Referral card form",
 };
 
 // Meta Conversions API (server-side Pixel). The pixel ID defaults to the CW
@@ -67,6 +68,14 @@ type LeadPayload = {
   players?: string;
   role?: string;
   season?: string;
+  // /refer (Christmas card referral program). The contact is the new customer.
+  new_city?: string;
+  submitted_by?: string;
+  referrer_name?: string;
+  referrer_phone?: string;
+  referrer_email?: string;
+  referral_code?: string;
+  gift_card?: string;
   // SMS opt-in checkbox ("on" when ticked; absent when not).
   sms_consent?: string;
   // Marketing attribution — forwarded from the website's attribution capture.
@@ -145,6 +154,7 @@ export function form_key(p: LeadPayload): string {
   if (path.startsWith("/designers")) return "designers";
   if (path.startsWith("/areas/") || p.source_city) return "city";
   if (path.startsWith("/teams")) return "teams-consult";
+  if (path.startsWith("/refer")) return "referral";
   return "homepage";
 }
 
@@ -192,6 +202,10 @@ export function tags_for(p: LeadPayload): string[] {
   if (p.utm_campaign) out.add(`campaign:${p.utm_campaign.toLowerCase()}`);
   // City landing page — lets GHL contact lists filter leads by service area.
   if (p.source_city) out.add(`city:${p.source_city.toLowerCase()}`);
+  if (form_key(p) === "referral") {
+    out.add("referral-2026");
+    if (p.referral_code) out.add(`ref:${p.referral_code.toLowerCase()}`);
+  }
   // Smoke tests carry a Meta test_event_code; tag them so they are easy to
   // find and delete, and never mistaken for a real lead.
   if (p.test_event_code) out.add("test-delete");
@@ -375,6 +389,15 @@ export default async function handler(req: Request): Promise<Response> {
   if (body.players) noteLines.push(`Approx. players: ${body.players}`);
   if (body.role) noteLines.push(`Role: ${body.role}`);
   if (body.season) noteLines.push(`Season / event date: ${body.season}`);
+  if (formKey === "referral") {
+    noteLines.push(`Referred by: ${body.referrer_name || "(not given)"}`);
+    if (body.referrer_phone) noteLines.push(`Referrer phone: ${body.referrer_phone}`);
+    if (body.referrer_email) noteLines.push(`Referrer email: ${body.referrer_email}`);
+    if (body.referral_code) noteLines.push(`Referral code: ${body.referral_code}`);
+    if (body.gift_card) noteLines.push(`Referrer gift card pick: ${body.gift_card}`);
+    if (body.submitted_by) noteLines.push(`Form filled out by: ${body.submitted_by}`);
+    if (body.new_city) noteLines.push(`City: ${body.new_city}`);
+  }
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
   noteLines.push(
@@ -480,6 +503,7 @@ export default async function handler(req: Request): Promise<Response> {
   //   builders / designers -> Builder/Developer (B2B) at "Application Submitted"
   //   team water requests  -> Marketing Pipeline at "New Lead"
   //   everyone else        -> Retail (First-Time Client) at "New Lead"
+  //   (referrals too, tagged referral-2026, until a referral pipeline exists)
   // The name carries the form, so the lead alert email subject shows it.
   const ctLower = (body.clientType ?? "").toLowerCase();
   const isTrade =
@@ -496,7 +520,13 @@ export default async function handler(req: Request): Promise<Response> {
   const who =
     [firstName, lastName].filter(Boolean).join(" ") +
     (body.organization ? ` (${body.organization})` : "");
-  const oppName = [formLabel, who, showroom].filter(Boolean).join(" | ");
+  const referredBy =
+    formKey === "referral" && body.referrer_name
+      ? `referred by ${body.referrer_name}`
+      : undefined;
+  const oppName = [formLabel, who, showroom, referredBy]
+    .filter(Boolean)
+    .join(" | ");
   let opportunity = false;
   if (contactId) {
     try {

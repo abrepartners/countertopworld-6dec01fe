@@ -236,7 +236,7 @@
 // Lead forms on /teams post to the same /api/lead as the rest of the site.
 // Until Dec 2026 both forms here were display-only and sent nothing.
 (function(){
-  var KEYS=['gclid','gbraid','wbraid','fbclid','ttclid','msclkid','li_fat_id','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  var KEYS=['gclid','gbraid','wbraid','fbclid','ttclid','msclkid','li_fat_id','utm_source','utm_medium','utm_campaign','utm_term','utm_content','test_event_code'];
   var q=new URLSearchParams(window.location.search);
   document.querySelectorAll('form.cw-lead').forEach(function(form){
     form.addEventListener('submit',function(e){

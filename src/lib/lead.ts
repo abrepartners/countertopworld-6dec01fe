@@ -15,6 +15,10 @@ export async function submitLead(formData: FormData, formName: string): Promise<
     if (v) formData.append(k, v);
   }
   formData.append('landing_path', window.location.pathname + window.location.search);
+  // Smoke tests only: ?test_event_code=... routes the Meta event to Test Events
+  // and tags the CRM contact test-delete.
+  const testCode = new URLSearchParams(window.location.search).get('test_event_code');
+  if (testCode) formData.append('test_event_code', testCode);
   try {
     const r = await fetch('/api/lead', { method: 'POST', body: formData });
     const d = await r.json().catch(() => ({}) as Record<string, unknown>);
