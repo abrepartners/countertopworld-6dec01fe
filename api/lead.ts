@@ -15,10 +15,33 @@ const GHL_VERSION = "2021-07-28";
 
 // Trade leads (builders + designers) get an opportunity created directly in the
 // Builder/Developer (B2B) pipeline at the "Application Submitted" stage, so they
-// land in the pipeline the moment they submit — no GHL workflow dependency.
-// Retail leads are intentionally left to their existing routing.
+// land in the pipeline the moment they submit — no CRM workflow dependency.
 const B2B_PIPELINE_ID = "qAut5nAhTBoUgssaG9Oa";
 const B2B_APPLICATION_STAGE_ID = "2ab67d94-219f-40e6-92f6-d5d928b56f21";
+
+// Retail (homeowner) leads open an opportunity in "Retail (First-Time Client)"
+// at "New Lead", so every website lead is visible in a pipeline and the CRM's
+// "Opportunity Created" trigger can alert the right person.
+const RETAIL_PIPELINE_ID = "dhBPYDa4RYyZy5gBeUm5";
+const RETAIL_NEW_LEAD_STAGE_ID = "18f8206a-7d74-4df3-9b07-adebb7c2cf3b";
+
+// Team water / sponsorship requests from /teams are not countertop buyers yet;
+// they land in the Marketing Pipeline at "New Lead".
+const MARKETING_PIPELINE_ID = "Mb6dugd4FXfxAYznw53u";
+const MARKETING_NEW_LEAD_STAGE_ID = "7691dba2-aa85-4219-b5f3-f5f3672d22dd";
+
+// Which website form sent the lead. The label goes into the opportunity name,
+// so the CRM's lead alert email can use {{opportunity.name}} as its subject and
+// keep the original form visible to whoever reads it.
+const FORM_LABELS: Record<string, string> = {
+  homepage: "Homepage estimate form",
+  builders: "Builders page form",
+  designers: "Designers page form",
+  city: "City page estimate form",
+  "teams-consult": "Teams page design consult",
+  "teams-water": "Teams page water request",
+  referral: "Referral card form",
+};
 
 // Meta Conversions API (server-side Pixel). The pixel ID defaults to the CW
 // pixel; the access token is read from env and the whole thing no-ops without
@@ -36,6 +59,25 @@ type LeadPayload = {
   details?: string;
   // City landing page the lead came from (set by CityPageLayout forms).
   source_city?: string;
+  // Which website form sent it: homepage | builders | designers | city |
+  // teams-consult | teams-water. Older clients omit it; landing_path decides.
+  form_name?: string;
+  // /teams water request extras.
+  organization?: string;
+  team_type?: string;
+  players?: string;
+  role?: string;
+  season?: string;
+  // /refer (Christmas card referral program). The contact is the new customer.
+  new_city?: string;
+  submitted_by?: string;
+  referrer_name?: string;
+  referrer_phone?: string;
+  referrer_email?: string;
+  referral_code?: string;
+  gift_card?: string;
+  // SMS opt-in checkbox ("on" when ticked; absent when not).
+  sms_consent?: string;
   // Marketing attribution — forwarded from the website's attribution capture.
   // These feed GHL's native Google Ads integration for offline conversions.
   gclid?: string;
@@ -102,10 +144,38 @@ function split_name(full: string | undefined) {
   };
 }
 
+// Work out which form sent the lead: the explicit form_name first, then the
+// page path for older cached clients.
+export function form_key(p: LeadPayload): string {
+  const explicit = (p.form_name ?? "").trim().toLowerCase();
+  if (explicit && FORM_LABELS[explicit]) return explicit;
+  const path = (p.landing_path ?? "").toLowerCase();
+  if (path.startsWith("/builders")) return "builders";
+  if (path.startsWith("/designers")) return "designers";
+  if (path.startsWith("/areas/") || p.source_city) return "city";
+  if (path.startsWith("/teams")) return "teams-consult";
+  if (path.startsWith("/refer")) return "referral";
+  return "homepage";
+}
+
+export function form_label(p: LeadPayload): string {
+  const key = form_key(p);
+  const base = FORM_LABELS[key] ?? "Website form";
+  return key === "city" && p.source_city ? `${base} (${p.source_city})` : base;
+}
+
+function showroom_label(p: LeadPayload): string | undefined {
+  const loc = (p.preferredLocation ?? "").toLowerCase();
+  if (loc.includes("roger") || loc.includes("nwa")) return "Rogers";
+  if (loc.includes("bryant") || loc.includes("little rock") || loc.includes("central"))
+    return "Bryant";
+  return undefined;
+}
+
 // Derive tags from the form selections so GHL routing + the review workflow
 // target the right pipeline / location.
-function tags_for(p: LeadPayload): string[] {
-  const out = new Set<string>(["source:website"]);
+export function tags_for(p: LeadPayload): string[] {
+  const out = new Set<string>(["source:website", `form:${form_key(p)}`]);
   const loc = (p.preferredLocation ?? "").toLowerCase();
   if (loc.includes("roger") || loc.includes("nwa")) out.add("rogers-nwa");
   else if (
@@ -116,7 +186,8 @@ function tags_for(p: LeadPayload): string[] {
     out.add("bryant-central-ar");
   }
   const ct = (p.clientType ?? "").toLowerCase();
-  if (ct.includes("builder") || ct.includes("contractor")) out.add("builder");
+  if (form_key(p) === "teams-water") out.add("teams-sponsor");
+  else if (ct.includes("builder") || ct.includes("contractor")) out.add("builder");
   else if (ct.includes("designer") || ct.includes("architect"))
     out.add("designer");
   else out.add("retail");
@@ -131,6 +202,13 @@ function tags_for(p: LeadPayload): string[] {
   if (p.utm_campaign) out.add(`campaign:${p.utm_campaign.toLowerCase()}`);
   // City landing page — lets GHL contact lists filter leads by service area.
   if (p.source_city) out.add(`city:${p.source_city.toLowerCase()}`);
+  if (form_key(p) === "referral") {
+    out.add("referral-2026");
+    if (p.referral_code) out.add(`ref:${p.referral_code.toLowerCase()}`);
+  }
+  // Smoke tests carry a Meta test_event_code; tag them so they are easy to
+  // find and delete, and never mistaken for a real lead.
+  if (p.test_event_code) out.add("test-delete");
 
   return [...out];
 }
@@ -223,13 +301,58 @@ async function fireMetaLead(
   }
 }
 
+function ghl_headers(token: string): Record<string, string> {
+  return {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+    Accept: "application/json",
+    Version: GHL_VERSION,
+  };
+}
+
+// When the CRM refuses a create because the person already exists, find that
+// contact so the new inquiry still gets its tags, note and opportunity. The
+// duplicate error usually carries meta.contactId; the documented duplicate
+// search is the fallback.
+async function existing_contact_id(
+  errorText: string,
+  token: string,
+  locationId: string,
+  body: LeadPayload,
+): Promise<string | undefined> {
+  try {
+    const parsed = JSON.parse(errorText);
+    const id = parsed?.meta?.contactId ?? parsed?.meta?.contact_id;
+    if (typeof id === "string" && id) return id;
+  } catch {
+    /* not JSON — fall through to the search */
+  }
+  const params = new URLSearchParams({ locationId });
+  if (body.email) params.set("email", body.email);
+  else if (body.phone) params.set("number", body.phone);
+  else return undefined;
+  try {
+    const r = await fetch(`${GHL_BASE}/contacts/search/duplicate?${params}`, {
+      headers: ghl_headers(token),
+    });
+    if (!r.ok) return undefined;
+    const d = await r.json();
+    const id = d?.contact?.id ?? d?.id;
+    return typeof id === "string" && id ? id : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") return bad(405, "method not allowed");
 
   const token = process.env.GHL_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;
-  if (!token || !locationId)
+  if (!token || !locationId) {
+    console.error("[lead] server missing GHL_TOKEN or GHL_LOCATION_ID");
     return bad(500, "server missing GHL_TOKEN or GHL_LOCATION_ID");
+  }
 
   let body: LeadPayload;
   try {
@@ -250,16 +373,36 @@ export default async function handler(req: Request): Promise<Response> {
   // Shared id for client Pixel <-> server CAPI dedupe; returned to the client.
   const eventId = crypto.randomUUID();
   const tags = tags_for(body);
+  const formKey = form_key(body);
+  const formLabel = form_label(body);
+  const showroom = showroom_label(body);
 
   // Accumulate non-structured answers into the contact's notes field so they
-  // surface alongside the contact in GHL's UI.
-  const noteLines: string[] = [];
+  // surface alongside the contact in the CRM.
+  const noteLines: string[] = [`Website form: ${formLabel}`];
   if (body.clientType) noteLines.push(`Client type: ${body.clientType}`);
   if (body.preferredLocation)
     noteLines.push(`Preferred showroom: ${body.preferredLocation}`);
   if (body.source_city) noteLines.push(`Source city: ${body.source_city}`);
+  if (body.organization) noteLines.push(`Team / organization: ${body.organization}`);
+  if (body.team_type) noteLines.push(`Team type: ${body.team_type}`);
+  if (body.players) noteLines.push(`Approx. players: ${body.players}`);
+  if (body.role) noteLines.push(`Role: ${body.role}`);
+  if (body.season) noteLines.push(`Season / event date: ${body.season}`);
+  if (formKey === "referral") {
+    noteLines.push(`Referred by: ${body.referrer_name || "(not given)"}`);
+    if (body.referrer_phone) noteLines.push(`Referrer phone: ${body.referrer_phone}`);
+    if (body.referrer_email) noteLines.push(`Referrer email: ${body.referrer_email}`);
+    if (body.referral_code) noteLines.push(`Referral code: ${body.referral_code}`);
+    if (body.gift_card) noteLines.push(`Referrer gift card pick: ${body.gift_card}`);
+    if (body.submitted_by) noteLines.push(`Form filled out by: ${body.submitted_by}`);
+    if (body.new_city) noteLines.push(`City: ${body.new_city}`);
+  }
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
+  noteLines.push(
+    `SMS opt-in checkbox: ${body.sms_consent ? "checked" : "not checked"}`,
+  );
 
   // Attribution section in notes — always human-readable, never lost even if
   // a custom field mapping drifts.
@@ -274,11 +417,10 @@ export default async function handler(req: Request): Promise<Response> {
     noteLines.push(...attrLines);
   }
 
-  // customFields payload uses GHL's field-key format. If fields with these keys
-  // exist in the CW location (gclid, utm_source, etc.), GHL auto-maps them;
-  // if not, this array is silently ignored and the attribution still lives in
-  // notes + tags above. One-time setup: GHL → Settings → Custom Fields → create
-  // each as text type (see tracking-setup.md Phase 5).
+  // customFields payload uses the CRM's field-key format. If fields with these
+  // keys exist in the CW location (gclid, utm_source, etc.), they auto-map; if
+  // not, this array is silently ignored and the attribution still lives in
+  // notes + tags above.
   const customFields: Array<{ key: string; field_value: string }> = [];
   for (const key of ATTRIBUTION_KEYS) {
     const val = body[key];
@@ -296,46 +438,60 @@ export default async function handler(req: Request): Promise<Response> {
   if (body.phone) contactPayload.phone = body.phone;
   if (customFields.length) contactPayload.customFields = customFields;
 
-  const resp = await fetch(`${GHL_BASE}/contacts/`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Version: GHL_VERSION,
-    },
-    body: JSON.stringify(contactPayload),
-  });
+  let resp: Response;
+  try {
+    resp = await fetch(`${GHL_BASE}/contacts/`, {
+      method: "POST",
+      headers: ghl_headers(token),
+      body: JSON.stringify(contactPayload),
+    });
+  } catch (err) {
+    console.error(`[lead] CRM unreachable form=${formKey}`, String(err));
+    return bad(502, "crm unreachable");
+  }
 
   const text = await resp.text();
-  if (!resp.ok) {
-    // GHL returns 400 for duplicates — not an error the user should see. Treat
-    // as success so the form UX moves forward, but log the condition.
-    if (resp.status === 400 && text.toLowerCase().includes("duplicate")) {
-      await fireMetaLead(req, body, eventId);
-      return ok({ ok: true, duplicate: true, event_id: eventId });
-    }
-    return bad(resp.status, `GHL error: ${text.slice(0, 300)}`);
-  }
-
-  // Pull the new contact's id once for the downstream best-effort calls.
   let contactId: string | undefined;
-  try {
-    contactId = JSON.parse(text)?.contact?.id;
-  } catch {
-    /* contact created but body unparseable — skip the bonus calls below */
+  let duplicate = false;
+  if (resp.ok) {
+    try {
+      contactId = JSON.parse(text)?.contact?.id;
+    } catch {
+      /* contact created but body unparseable — skip the follow-up calls */
+    }
+  } else if (resp.status === 400 && text.toLowerCase().includes("duplicate")) {
+    // Returning person. Before this fix the inquiry was dropped silently (no
+    // tags, no note, no opportunity). Now it attaches to the existing contact.
+    duplicate = true;
+    contactId = await existing_contact_id(text, token, locationId, body);
+    if (contactId) {
+      try {
+        await fetch(`${GHL_BASE}/contacts/${contactId}/tags`, {
+          method: "POST",
+          headers: ghl_headers(token),
+          body: JSON.stringify({ tags }),
+        });
+      } catch {
+        /* best-effort */
+      }
+    } else {
+      console.error(`[lead] duplicate contact not found form=${formKey}`);
+    }
+  } else {
+    // Loud on purpose: from Aug 5 to Dec 4 2026 an invalid CRM key failed here
+    // and the page still said "success", so every site lead was lost unseen.
+    console.error(
+      `[lead] CRM rejected contact status=${resp.status} form=${formKey} body=${text.slice(0, 200)}`,
+    );
+    return bad(502, "crm error");
   }
 
-  // Best-effort note attach (don't fail the whole submission if this errors).
+  // Note with the answers, form and attribution.
   if (contactId && noteLines.length) {
     try {
       await fetch(`${GHL_BASE}/contacts/${contactId}/notes`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          Version: GHL_VERSION,
-        },
+        headers: ghl_headers(token),
         body: JSON.stringify({ body: noteLines.join("\n") }),
       });
     } catch {
@@ -343,41 +499,60 @@ export default async function handler(req: Request): Promise<Response> {
     }
   }
 
-  // Trade routing: builders + designers go straight into the B2B pipeline as an
-  // open opportunity at "Application Submitted", the moment they submit. Retail
-  // leads are left to their existing routing. Best-effort — never blocks the form.
+  // Every website lead opens an opportunity so it shows in a pipeline:
+  //   builders / designers -> Builder/Developer (B2B) at "Application Submitted"
+  //   team water requests  -> Marketing Pipeline at "New Lead"
+  //   everyone else        -> Retail (First-Time Client) at "New Lead"
+  //   (referrals too, tagged referral-2026, until a referral pipeline exists)
+  // The name carries the form, so the lead alert email subject shows it.
   const ctLower = (body.clientType ?? "").toLowerCase();
   const isTrade =
     ctLower.includes("builder") ||
     ctLower.includes("contractor") ||
     ctLower.includes("designer") ||
     ctLower.includes("architect");
-  if (contactId && isTrade) {
-    const oppName =
-      [firstName, lastName].filter(Boolean).join(" ") + ` — ${body.clientType}`;
+  const [pipelineId, stageId] =
+    formKey === "teams-water"
+      ? [MARKETING_PIPELINE_ID, MARKETING_NEW_LEAD_STAGE_ID]
+      : isTrade
+        ? [B2B_PIPELINE_ID, B2B_APPLICATION_STAGE_ID]
+        : [RETAIL_PIPELINE_ID, RETAIL_NEW_LEAD_STAGE_ID];
+  const who =
+    [firstName, lastName].filter(Boolean).join(" ") +
+    (body.organization ? ` (${body.organization})` : "");
+  const referredBy =
+    formKey === "referral" && body.referrer_name
+      ? `referred by ${body.referrer_name}`
+      : undefined;
+  const oppName = [formLabel, who, showroom, referredBy]
+    .filter(Boolean)
+    .join(" | ");
+  let opportunity = false;
+  if (contactId) {
     try {
-      await fetch(`${GHL_BASE}/opportunities/`, {
+      const o = await fetch(`${GHL_BASE}/opportunities/`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Version: GHL_VERSION,
-        },
+        headers: ghl_headers(token),
         body: JSON.stringify({
-          pipelineId: B2B_PIPELINE_ID,
-          pipelineStageId: B2B_APPLICATION_STAGE_ID,
+          pipelineId,
+          pipelineStageId: stageId,
           locationId,
           contactId,
           name: oppName,
           status: "open",
+          source: "countertopworldar.com",
         }),
       });
+      opportunity = o.ok;
+      if (!o.ok)
+        console.error(
+          `[lead] opportunity not created status=${o.status} form=${formKey}`,
+        );
     } catch {
       /* swallow — contact + tags exist; opportunity is best-effort */
     }
   }
 
   await fireMetaLead(req, body, eventId);
-  return ok({ ok: true, event_id: eventId });
+  return ok({ ok: true, duplicate, opportunity, event_id: eventId });
 }

@@ -7,7 +7,7 @@ import {
   Shield, Gem, Ruler, ChevronDown,
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
-import { getAttribution } from '../lib/attribution';
+import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import type { CityPageData } from '../data/cityPages';
@@ -57,7 +57,7 @@ const steps = [
 
 export default function CityPageLayout({ data }: { data: CityPageData }) {
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   useEffect(() => {
     const cleanupHead = applyPageHead({
@@ -129,14 +129,10 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
     formData.append('clientType', 'Homeowner');
     formData.append('preferredLocation', data.region === 'nwa' ? 'Rogers' : 'Bryant');
     formData.append('source_city', data.cityName);
-    const attr = getAttribution();
-    for (const [k, v] of Object.entries(attr)) {
-      if (v) formData.append(k, v);
-    }
-    formData.append('landing_path', window.location.pathname + window.location.search);
-    fetch('/api/lead', { method: 'POST', body: formData })
-      .then(async (r) => { const d = await r.json().catch(() => ({})); trackLead({ eventId: d.event_id }); setFormStatus('success'); form.reset(); })
-      .catch(() => { trackLead(); setFormStatus('success'); form.reset(); });
+    submitLead(formData, 'city').then(({ ok, eventId }) => {
+      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+      else setFormStatus('error');
+    });
   }, [data]);
 
   const benefits = [
@@ -403,6 +399,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                       {formStatus === 'submitting' ? 'Sending...' : 'Get my free estimate'}
                     </button>
                   </div>
+                  {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
                 </form>
               )}
             </div>

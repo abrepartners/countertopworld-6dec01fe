@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
-import { getAttribution } from './lib/attribution';
+import { submitLead } from './lib/lead';
 import { trackLead } from './lib/tracking';
 import SmsConsent from './components/SmsConsent';
 import './index.css';
@@ -521,7 +521,7 @@ function Portfolio() {
 function Visit() {
   const [clientType, setClientType] = useState('Homeowner');
   const [location, setLocation] = useState('Rogers');
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
     { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm · Sat by appt', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
     { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Sat 9am–1pm', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
@@ -574,19 +574,10 @@ function Visit() {
             // UTMs, etc. The edge function writes them to GHL as custom fields +
             // contact notes so the native GHL↔Google Ads integration can fire
             // offline conversions with the original click ID.
-            const attr = getAttribution();
-            for (const [k, v] of Object.entries(attr)) {
-              if (v) formData.append(k, v);
-            }
-            formData.append('landing_path', window.location.pathname + window.location.search);
-            fetch('/api/lead', { method: 'POST', body: formData })
-              .then(async (r) => {
-                const d = await r.json().catch(() => ({}));
-                trackLead({ eventId: d.event_id });
-                setFormStatus('success');
-                form.reset();
-              })
-              .catch(() => { trackLead(); setFormStatus('success'); form.reset(); });
+            submitLead(formData, 'homepage').then(({ ok, eventId }) => {
+      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+      else setFormStatus('error');
+    });
           }}>
             <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">I am a:</legend>
               <div className="flex flex-wrap gap-3" role="radiogroup">{['Homeowner', 'Builder / Contractor', 'Designer / Architect'].map((type) => <button key={type} type="button" role="radio" aria-checked={clientType === type} onClick={() => setClientType(type)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${clientType === type ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{type}</button>)}</div>
@@ -600,6 +591,7 @@ function Visit() {
             <div><label htmlFor="details" className="sr-only">Project details</label><textarea id="details" name="details" placeholder="Tell us more about your project..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
             <SmsConsent />
             <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending…' : 'Submit inquiry'}</PillButton></div>
+            {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
           </form>
           )}
         </div>
