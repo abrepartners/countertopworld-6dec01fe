@@ -213,6 +213,35 @@ export function tags_for(p: LeadPayload): string[] {
   return [...out];
 }
 
+export function referral_fields(
+  p: LeadPayload,
+): Array<{ key: string; field_value: string }> {
+  const fields: Array<{ key: string; field_value: string }> = [];
+  for (const key of [
+    "referrer_name",
+    "referrer_phone",
+    "referrer_email",
+    "referral_code",
+  ] as const) {
+    const value = (p[key] ?? "").trim();
+    if (value) fields.push({ key, field_value: value });
+  }
+  const giftCard = ["Texas Roadhouse", "Darden Restaurants", "Amazon"].find(
+    (option) => option.toLowerCase() === (p.gift_card ?? "").trim().toLowerCase(),
+  );
+  if (giftCard)
+    fields.push({ key: "referral_gift_card_pick", field_value: giftCard });
+  const showroom = ["Bryant", "Rogers", "Not sure"].find(
+    (option) =>
+      option.toLowerCase() === (p.preferredLocation ?? "").trim().toLowerCase(),
+  );
+  fields.push({
+    key: "referral_showroom",
+    field_value: showroom ?? showroom_label(p) ?? "Not sure",
+  });
+  return fields;
+}
+
 // SHA-256 hex digest — Meta requires email/phone hashed before they leave the
 // server. crypto.subtle is available in the Vercel edge runtime.
 async function sha256Hex(input: string): Promise<string> {
@@ -426,6 +455,7 @@ export default async function handler(req: Request): Promise<Response> {
     const val = body[key];
     if (val) customFields.push({ key, field_value: val });
   }
+  if (formKey === "referral") customFields.push(...referral_fields(body));
 
   const contactPayload: Record<string, unknown> = {
     locationId,
@@ -465,6 +495,17 @@ export default async function handler(req: Request): Promise<Response> {
     duplicate = true;
     contactId = await existing_contact_id(text, token, locationId, body);
     if (contactId) {
+      if (formKey === "referral") {
+        try {
+          await fetch(`${GHL_BASE}/contacts/${contactId}`, {
+            method: "PUT",
+            headers: ghl_headers(token),
+            body: JSON.stringify({ customFields }),
+          });
+        } catch {
+          /* best-effort */
+        }
+      }
       try {
         await fetch(`${GHL_BASE}/contacts/${contactId}/tags`, {
           method: "POST",
