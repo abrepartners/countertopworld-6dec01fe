@@ -142,6 +142,41 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+/* Progressive rewards and question flow. */
+.rewards{padding:0 0 0}.rewards .offer{margin-top:0}.rw-only{display:none}.rw-copy{color:var(--gray);font-size:13px;margin:10px 0 0}
+.offer .rw-item{background:var(--granite);padding:26px 24px}.offer .num,.offer .cap{padding:0;background:none}
+.formcard{max-width:620px;margin:auto;scroll-margin-top:84px}
+.question{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--marble);text-transform:none;letter-spacing:-.02em;line-height:1.15}
+.step-progress,.step-controls,.skip{display:none}
+.chips{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.cards span,.toggle span{min-height:48px}
+.js-steps .step-progress{display:block;margin-bottom:28px}.progress-track{height:2px;background:var(--g20);margin-top:12px}.progress-track span{display:block;width:12.5%;height:100%;background:var(--gold);transition:width .5s var(--ease)}
+.js-steps .formcard{min-height:480px}.js-steps .form-step{animation:question-in .4s var(--ease)}
+.js-steps .form-step[hidden]{display:none}.js-steps .step-controls{display:flex;gap:12px;margin-top:24px}.js-steps .skip{display:block}
+.step-controls button{min-height:48px;border:1px solid var(--g20);border-radius:6px;padding:12px 24px;font:inherit;cursor:pointer;background:transparent;color:var(--vein)}
+.step-controls .next{background:var(--gold);color:var(--obsidian);flex:1}.step-controls button[hidden]{display:none}
+.skip{background:none;border:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer;min-height:48px}
+.reveal{opacity:1;transform:none}
+@keyframes question-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:759px){
+.hero{padding-top:56px}.hero p.lede{font-size:17px}
+.offer{gap:0;background:var(--granite)}.offer .rw-item{display:grid;grid-template-columns:110px 1fr;align-items:center;padding:18px 20px}.offer .rw-item+.rw-item{border-top:1px solid var(--g20)}.offer .num{font-size:30px}.offer .cap{margin:0}.rw-copy{grid-column:2;margin-top:6px}
+.js-pin .rw-track{height:calc(185vh - 68px);height:calc(185svh - 68px)}
+.js-pin .rw-stage{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.5vh,34px);overflow:hidden}
+.js-pin .hero{padding:0;overflow:visible}.js-pin .hero:before{display:none}.js-pin .rw-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,169,110,.08),transparent 60%);pointer-events:none}.js-pin .rw-stage>*{position:relative}.js-pin .rw-track+section{padding-top:36px}.js-pin .hero h1{font-size:clamp(36px,10.5vw,44px);margin:14px 0}
+.js-pin .rw-only{display:block}
+.js-pin .rw-card{position:relative;background:var(--granite);border:1px solid var(--g20);border-radius:12px;padding:22px 20px 20px;text-align:center;overflow:hidden}
+.js-pin .rw-card:before{content:"";position:absolute;inset:-40% -20% 20%;background:radial-gradient(ellipse at 50% 30%,rgba(201,169,110,.12),transparent 65%);pointer-events:none}
+.js-pin .rw-card>*{position:relative}
+.js-pin .offer{display:grid;width:100%;border:0;background:none;overflow:visible;border-radius:0;margin-top:6px}
+.js-pin .offer .rw-item{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;padding:6px 0 0;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+.js-pin .rw-item.active{opacity:1;transform:none}.js-pin .offer .num{font-size:clamp(64px,21vw,88px);letter-spacing:-.05em;line-height:1}.js-pin .offer .cap{margin-top:12px}.js-pin .rw-copy{display:block;grid-column:auto;color:var(--gray);font-size:15px;max-width:290px;margin:8px auto 0}
+.js-pin .rw-ticks{display:flex;gap:8px;justify-content:center;margin:18px 0}.rw-ticks span{width:36px;height:2px;background:var(--g20)}.rw-ticks span.active{background:var(--gold)}
+.js-pin .rw-cta{display:block;background:var(--gold);color:var(--obsidian);border-radius:6px;padding:14px 20px;font-size:15px;font-weight:500;letter-spacing:.3px;text-decoration:none;min-height:48px;box-sizing:border-box}
+@media(max-height:700px){.js-pin .hero h1{font-size:34px}.js-pin .hero p.lede{font-size:15px}.js-pin .offer .num{font-size:56px}.js-pin .rw-ticks{margin:12px 0}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -153,18 +188,29 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
 </header>
 
 <main>
+  <div class="rw-track"><div class="rw-stage">
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow">Share the joy · Referral program</div>
+      <div class="eyebrow">Share the joy / Referral program</div>
       <h1>Refer a friend.<br><em>Get a $50 gift card.</em></h1>
       <p class="lede">Know someone planning new countertops? Send them our way. When their job is installed and paid in full, you pick a $50 gift card. Our thanks for spreading the word.</p>
-      <div class="offer" role="list">
-        <div role="listitem"><div class="num">$50</div><div class="cap">Gift card, your pick</div></div>
-        <div role="listitem"><div class="num">$1,000+</div><div class="cap">Their job total</div></div>
-        <div role="listitem"><div class="num">1</div><div class="cap">Card per new customer</div></div>
-      </div>
+
     </div>
   </div>
+
+  <section class="rewards" aria-label="The reward">
+    <div class="wrap"><div class="rw-card">
+      <div class="eyebrow rw-only">The reward</div>
+      <div class="offer" role="list">
+        <div class="rw-item" role="listitem"><div class="num">$50</div><div class="cap">Gift card, your pick</div><p class="rw-copy">Texas Roadhouse, Darden Restaurants or Amazon.</p></div>
+        <div class="rw-item" role="listitem"><div class="num">$1,000+</div><div class="cap">Their job total</div><p class="rw-copy">Installed and paid in full.</p></div>
+        <div class="rw-item" role="listitem"><div class="num">1</div><div class="cap">Card per new customer</div><p class="rw-copy">It goes to the first person who referred them.</p></div>
+      </div>
+      <div class="rw-ticks rw-only" aria-hidden="true"><span></span><span></span><span></span></div>
+      <a class="rw-only rw-cta" href="#refer">Start a referral</a>
+    </div></div>
+  </section>
+  </div></div>
 
   <section aria-labelledby="how">
     <div class="wrap">
@@ -186,55 +232,41 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
         <form id="refForm" novalidate data-endpoint="/api/lead" data-mode="live">
           <div class="formerr" id="formErr" role="alert" tabindex="-1"></div>
 
-          <div class="toggle" role="radiogroup" aria-label="Who is filling out this form?">
+          <div class="step-progress"><div class="eyebrow" id="stepLabel">Step 1 of 8</div><div class="progress-track" role="progressbar" aria-label="Referral progress" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><span></span></div></div>
+          <fieldset class="form-step" data-step="1"><legend class="question" tabindex="-1" data-referrer="Who is filling this out?" data-customer="Who is filling this out?">Who is filling this out?</legend><div class="grid">          <div class="toggle" role="radiogroup" aria-label="Who is filling out this form?">
             <label><input type="radio" name="submitted_by" value="referrer" checked><span>I'm referring someone</span></label>
             <label><input type="radio" name="submitted_by" value="new_customer"><span>I was referred</span></label>
-          </div>
-
-          <fieldset>
-            <legend id="newLegend">Who are you referring?</legend>
-            <div class="grid two">
-              <div class="field"><label for="nc_first">First name</label><input id="nc_first" name="new_first_name" autocomplete="off" required><div class="err"></div></div>
-              <div class="field"><label for="nc_last">Last name</label><input id="nc_last" name="new_last_name" autocomplete="off" required><div class="err"></div></div>
-              <div class="field"><label for="nc_phone">Phone</label><input id="nc_phone" name="new_phone" type="tel" inputmode="tel" autocomplete="off" required><div class="err"></div></div>
-              <div class="field"><label for="nc_email">Email <span class="opt">(optional)</span></label><input id="nc_email" name="new_email" type="email" autocomplete="off"><div class="err"></div></div>
-              <div class="field"><label for="nc_city">City</label><input id="nc_city" name="new_city" autocomplete="off" required><div class="err"></div></div>
-              <div class="field"><label for="nc_showroom">Nearest showroom</label>
-                <select id="nc_showroom" name="showroom" required><option value="">Choose one</option><option>Bryant</option><option>Rogers</option><option>Not sure</option></select><div class="err"></div></div>
-              <div class="field"><label for="nc_project">Project <span class="opt">(optional)</span></label>
-                <select id="nc_project" name="project_type"><option value="">Choose one</option><option>Kitchen</option><option>Bathroom</option><option>Kitchen and bath</option><option>Outdoor kitchen</option><option>Other</option></select><div class="err"></div></div>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend id="refLegend">Your information</legend>
-            <div class="grid two">
-              <div class="field"><label for="rf_first">First name</label><input id="rf_first" name="referrer_first_name" autocomplete="given-name" required><div class="err"></div></div>
-              <div class="field"><label for="rf_last">Last name</label><input id="rf_last" name="referrer_last_name" autocomplete="family-name" required><div class="err"></div></div>
-              <div class="field"><label for="rf_phone">Phone</label><input id="rf_phone" name="referrer_phone" type="tel" inputmode="tel" autocomplete="tel" required><div class="err"></div></div>
-              <div class="field"><label for="rf_email">Email</label><input id="rf_email" name="referrer_email" type="email" autocomplete="email" required><div class="err"></div></div>
-              <div class="field"><label for="rf_code">Referral code <span class="opt">(on the holiday card, optional)</span></label><input id="rf_code" name="referral_code" autocomplete="off" autocapitalize="characters" placeholder="CW-XXXX"><div class="err"></div></div>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Gift card the referrer wants</legend>
-            <div class="cards" role="radiogroup" aria-label="Gift card choice">
+          </div></div></fieldset>
+          <fieldset class="form-step" data-step="2"><legend class="question" tabindex="-1" data-referrer="Who are you referring?" data-customer="What's your name?">Who are you referring?</legend><div class="grid"><div class="field"><label for="nc_first">First name</label><input enterkeyhint="next" id="nc_first" name="new_first_name" autocomplete="off" required><div class="err"></div></div>
+            <div class="field"><label for="nc_last">Last name</label><input enterkeyhint="next" id="nc_last" name="new_last_name" autocomplete="off" required><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="3"><legend class="question" tabindex="-1" data-referrer="How can we reach them?" data-customer="How can we reach you?">How can we reach them?</legend><div class="grid"><div class="field"><label for="nc_phone">Phone</label><input enterkeyhint="next" id="nc_phone" name="new_phone" type="tel" inputmode="tel" autocomplete="off" required><div class="err"></div></div>
+            <div class="field"><label for="nc_email">Email <span class="opt">(optional)</span></label><input enterkeyhint="next" id="nc_email" name="new_email" type="email" autocomplete="off"><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="4"><legend class="question" tabindex="-1" data-referrer="Where are they?" data-customer="Where are you?">Where are they?</legend><div class="grid"><div class="field"><label for="nc_city">City</label><input enterkeyhint="next" id="nc_city" name="new_city" autocomplete="off" required><div class="err"></div></div>
+            <div class="field"><label id="showroomLabel">Nearest showroom</label><div class="cards chips" role="radiogroup" aria-labelledby="showroomLabel"><label><input type="radio" name="showroom" value="Bryant" required><span>Bryant</span></label>
+              <label><input type="radio" name="showroom" value="Rogers" required><span>Rogers</span></label>
+              <label><input type="radio" name="showroom" value="Not sure" required><span>Not sure</span></label></div><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="5"><legend class="question" tabindex="-1" data-referrer="What's the project?" data-customer="What's your project?">What's the project?</legend><div class="grid"><div class="field"><label>Project <span class="opt">(optional)</span></label><div class="cards chips" role="radiogroup" aria-label="Project (optional)"><label><input type="radio" name="project_type" value="Kitchen"><span>Kitchen</span></label>
+              <label><input type="radio" name="project_type" value="Bathroom"><span>Bathroom</span></label>
+              <label><input type="radio" name="project_type" value="Kitchen and bath"><span>Kitchen and bath</span></label>
+              <label><input type="radio" name="project_type" value="Outdoor kitchen"><span>Outdoor kitchen</span></label>
+              <label><input type="radio" name="project_type" value="Other"><span>Other</span></label></div><div class="err"></div></div><button type="button" class="skip">Skip</button></div></fieldset>
+          <fieldset class="form-step" data-step="6"><legend class="question" tabindex="-1" data-referrer="And your name?" data-customer="Who referred you?">And your name?</legend><div class="grid"><div class="field"><label for="rf_first">First name</label><input enterkeyhint="next" id="rf_first" name="referrer_first_name" autocomplete="given-name" required><div class="err"></div></div>
+            <div class="field"><label for="rf_last">Last name</label><input enterkeyhint="next" id="rf_last" name="referrer_last_name" autocomplete="family-name" required><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="7"><legend class="question" tabindex="-1" data-referrer="Where do we reach you about your gift card?" data-customer="How do we reach them about their gift card?">Where do we reach you about your gift card?</legend><div class="grid"><div class="field"><label for="rf_phone">Phone</label><input enterkeyhint="next" id="rf_phone" name="referrer_phone" type="tel" inputmode="tel" autocomplete="tel" required><div class="err"></div></div>
+            <div class="field"><label for="rf_email">Email</label><input enterkeyhint="next" id="rf_email" name="referrer_email" type="email" autocomplete="email" required><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="8"><legend class="question" tabindex="-1" data-referrer="Pick your gift card" data-customer="Which gift card should they get?">Pick your gift card</legend><div class="grid"><div class="cards" role="radiogroup" aria-label="Gift card choice">
               <label><input type="radio" name="gift_card" value="Texas Roadhouse" required><span>Texas Roadhouse</span></label>
               <label><input type="radio" name="gift_card" value="Darden Restaurants"><span>Darden Restaurants<small>Olive Garden, LongHorn and more</small></span></label>
               <label><input type="radio" name="gift_card" value="Amazon"><span>Amazon<small>Digital card by email</small></span></label>
             </div>
             <div class="err" id="giftErr"></div>
-          </fieldset>
-
-          <div class="hp" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
+            <div class="field"><label for="rf_code">Referral code <span class="opt">(on the holiday card, optional)</span></label><input enterkeyhint="next" id="rf_code" name="referral_code" autocomplete="off" autocapitalize="characters" placeholder="CW-XXXX"><div class="err"></div></div>          <label class="consent"><input type="checkbox" name="sms_consent" value="yes">
+            <span>By checking this box and providing your phone number, you agree to receive SMS text messages from Countertop World LLC about your inquiry, appointments, quotes, and service updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</span></label><button class="submit" type="submit">Send referral</button></div></fieldset>
+          <div class="hp" aria-hidden="true"><label for="company_site">Leave this empty</label><input enterkeyhint="next" id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
           <input type="hidden" name="lead_type" value="referral"><input type="hidden" name="page" value="/refer">
 
-          <label class="consent"><input type="checkbox" name="sms_consent" value="yes">
-            <span>By checking this box and providing your phone number, you agree to receive SMS text messages from Countertop World LLC about your inquiry, appointments, quotes, and service updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</span></label>
-
-          <button class="submit" type="submit">Send referral</button>
+          <div class="step-controls"><button type="button" class="back">Back</button><button type="button" class="next">Next</button></div>
         </form>
         <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
           <div class="eyebrow">Referral received</div>
@@ -262,8 +294,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
 
 <footer>
   <div class="wrap row">
-    <span>Countertop World · Bryant &amp; Rogers, AR</span>
-    <span><a href="/privacy">Privacy Policy</a> · <a href="/sms-terms">SMS Terms</a></span>
+    <span>Countertop World, Bryant and Rogers, AR</span>
+    <span><a href="/privacy">Privacy Policy</a> / <a href="/sms-terms">SMS Terms</a></span>
   </div>
 </footer>
 
@@ -277,20 +309,60 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
   // Who is filling it out changes the labels, not the data.
   function setMode(){
     var who=form.elements.submitted_by.value;
-    document.getElementById('newLegend').textContent= who==='referrer' ? 'Who are you referring?' : 'Your information';
-    document.getElementById('refLegend').textContent= who==='referrer' ? 'Your information' : 'Who referred you?';
+    form.querySelectorAll('.question').forEach(function(h){h.textContent=who==='referrer'?h.dataset.referrer:h.dataset.customer;});
     var newAuto= who==='referrer' ? 'off' : null, refAuto= who==='referrer' ? null : 'off';
     [['nc_first','given-name'],['nc_last','family-name'],['nc_phone','tel'],['nc_email','email']].forEach(function(p){document.getElementById(p[0]).autocomplete= newAuto||p[1];});
     [['rf_first','given-name'],['rf_last','family-name'],['rf_phone','tel'],['rf_email','email']].forEach(function(p){document.getElementById(p[0]).autocomplete= refAuto||p[1];});
   }
   Array.prototype.forEach.call(form.elements.submitted_by,function(r){r.addEventListener('change',setMode);});
 
+  var stepping=true, current=1, pending;
+  var card=form.closest('.formcard'), steps=Array.from(form.querySelectorAll('.form-step'));
+  document.documentElement.classList.add('js-steps');
+  function openStep(n){
+    clearTimeout(pending); current=n;
+    steps.forEach(function(step,i){step.hidden=i!==n-1;});
+    form.querySelector('.back').hidden=n===1;
+    form.querySelector('.next').hidden=n===8;
+    document.getElementById('formErr').style.display='none';
+    document.getElementById('stepLabel').textContent='Step '+n+' of 8';
+    var bar=form.querySelector('[role=progressbar]');bar.setAttribute('aria-valuenow',n);bar.firstElementChild.style.width=(n/8*100)+'%';
+    var step=steps[n-1], target=[1,5,8].includes(n)?step.querySelector('.question'):step.querySelector('input');
+    target.focus({preventScroll:true});
+    var rect=card.getBoundingClientRect();if(rect.top<68 || rect.top>innerHeight-80) card.scrollIntoView({block:'start'});
+  }
+  function next(){if(validate(steps[current-1])) openStep(Math.min(8,current+1));}
+  form.querySelector('.next').addEventListener('click',next);
+  form.querySelector('.back').addEventListener('click',function(){openStep(current-1);});
+  form.querySelector('.skip').addEventListener('click',function(){form.querySelectorAll('[name=project_type]').forEach(function(r){r.checked=false;});openStep(6);});
+  form.querySelectorAll('[name=submitted_by],[name=project_type]').forEach(function(r){r.addEventListener('click',function(){clearTimeout(pending);var from=current;pending=setTimeout(function(){if(current===from) next();},250);});});
+  form.addEventListener('keydown',function(e){if(e.key==='Enter' && e.target.matches('input:not([type=radio]):not([type=checkbox])') && current<8){e.preventDefault();next();}});
+  setMode();
+  steps.forEach(function(step,i){step.hidden=i!==0;});
+  form.querySelector('.back').hidden=true;
+  form.addEventListener('submit',function(e){if(current<8){e.preventDefault();e.stopImmediatePropagation();next();}});
+
+  var motion=matchMedia('(prefers-reduced-motion: reduce)'), mobile=matchMedia('(max-width:759px)');
+  var track=document.querySelector('.rw-track'), items=Array.from(document.querySelectorAll('.rw-item')), ticks=document.querySelectorAll('.rw-ticks span'), queued=false;
+  function reward(){
+    queued=false;var pin=mobile.matches&&!motion.matches;
+    document.documentElement.classList.toggle('js-pin',pin);
+    var distance=track.offsetHeight-document.querySelector('.rw-stage').offsetHeight;
+    var progress=distance>0?Math.max(0,Math.min(1,(68-track.getBoundingClientRect().top)/distance)):0;
+    var active=Math.min(2,Math.floor(progress*3));
+    items.forEach(function(item,i){item.classList.toggle('active',i===active);if(pin)item.setAttribute('aria-hidden',i!==active);else item.removeAttribute('aria-hidden');ticks[i].classList.toggle('active',i===active);});
+  }
+  function queueReward(){if(!queued){queued=true;requestAnimationFrame(reward);}}
+  window.addEventListener('scroll',queueReward,{passive:true});window.addEventListener('resize',queueReward);
+  motion.addEventListener('change',queueReward);mobile.addEventListener('change',queueReward);reward();
+
   function digits(s){return (s||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');}
   function setErr(el,msg){var e=el.parentNode.querySelector('.err');el.setAttribute('aria-invalid',msg?'true':'false');if(e)e.textContent=msg||'';}
 
-  function validate(){
+  function validate(scope){
+    var root=scope||form;
     var ok=true, first=null;
-    form.querySelectorAll('input[required]:not([type=radio]),select[required]').forEach(function(el){
+    root.querySelectorAll('input[required]:not([type=radio]),select[required]').forEach(function(el){
       var v=el.value.trim(), msg='';
       if(!v) msg='Required';
       else if(el.type==='tel' && digits(v).length!==10) msg='Enter a 10-digit phone number';
@@ -298,16 +370,22 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       setErr(el,msg); if(msg){ok=false; first=first||el;}
     });
     var ne=document.getElementById('nc_email');
-    if(ne.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ne.value.trim())){setErr(ne,'Enter a valid email');ok=false;first=first||ne;} else if(!ne.value.trim()) setErr(ne,'');
-    var gift=form.querySelector('input[name=gift_card]:checked');
-    document.getElementById('giftErr').textContent= gift?'':'Pick a gift card';
-    if(!gift){ok=false; first=first||form.querySelector('input[name=gift_card]');}
+    if(root.contains(ne) && ne.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ne.value.trim())){setErr(ne,'Enter a valid email');ok=false;first=first||ne;} else if(root.contains(ne)) setErr(ne,'');
+    ['showroom','gift_card'].forEach(function(name){
+      var el=form.querySelector('input[name='+name+']');
+      if(!root.contains(el)) return;
+      var picked=form.querySelector('input[name='+name+']:checked'), msg=picked?'':name==='showroom'?'Choose one':'Pick a gift card';
+      if(name==='gift_card') document.getElementById('giftErr').textContent=msg;
+      else {el.closest('.field').querySelector('.err').textContent=msg;}
+      form.querySelectorAll('input[name='+name+']').forEach(function(r){r.setAttribute('aria-invalid',msg?'true':'false');});
+      if(msg){ok=false;first=first||el;}
+    });
     // Self-referral check: the two people can't share a phone or email.
     var np=digits(form.elements.new_phone.value), rp=digits(form.elements.referrer_phone.value);
     var nem=form.elements.new_email.value.trim().toLowerCase(), rem=form.elements.referrer_email.value.trim().toLowerCase();
-    if(np && rp && np===rp){setErr(form.elements.referrer_phone,'This matches the person being referred. Self-referrals don’t qualify.');ok=false;first=first||form.elements.referrer_phone;}
-    if(nem && rem && nem===rem){setErr(form.elements.referrer_email,'This matches the person being referred. Self-referrals don’t qualify.');ok=false;first=first||form.elements.referrer_email;}
-    if(first) first.focus();
+    if((!scope || scope.contains(form.elements.referrer_phone)) && np && rp && np===rp){setErr(form.elements.referrer_phone,'This matches the person being referred. Self-referrals don’t qualify.');ok=false;first=first||form.elements.referrer_phone;}
+    if((!scope || scope.contains(form.elements.referrer_email)) && nem && rem && nem===rem){setErr(form.elements.referrer_email,'This matches the person being referred. Self-referrals don’t qualify.');ok=false;first=first||form.elements.referrer_email;}
+    if(first){first=Array.from(form.querySelectorAll('[aria-invalid=true]')).find(function(el){return !scope||scope.contains(el);})||first;if(stepping) openStep(Number(first.closest('.form-step').dataset.step));first.focus({preventScroll:true});}
     return ok;
   }
 
