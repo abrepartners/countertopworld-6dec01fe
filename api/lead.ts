@@ -70,6 +70,10 @@ type LeadPayload = {
   season?: string;
   // /refer (Christmas card referral program). The contact is the new customer.
   new_city?: string;
+  new_address?: string;
+  new_zip?: string;
+  // Set by the handler from new_zip, never by the browser.
+  route_basis?: string;
   submitted_by?: string;
   referrer_name?: string;
   referrer_phone?: string;
@@ -146,6 +150,51 @@ function split_name(full: string | undefined) {
 
 // Work out which form sent the lead: the explicit form_name first, then the
 // page path for older cached clients.
+// Referral routing (/refer): the new customer's ZIP decides the showroom, not a
+// customer pick. County ZIP lists are from GeoNames county pages (Dec 10 2026).
+// The counties are the ones the site's own city pages assign to each showroom:
+// Rogers serves Benton and Washington County (Rogers, Bentonville, Springdale,
+// Fayetteville and towns around them); Bryant serves Pulaski, Saline, Faulkner
+// and Garland County (Little Rock, Bryant, Conway, Hot Springs).
+const ROGERS_ZIPS = new Set(
+  [
+  // Benton County
+  "72711 72712 72713 72714 72715 72716 72718 72719 72722 72732 72733 72734 72736 72739 72745 72747 72751 72756 72757 72758 72761 72768",
+  // Washington County
+  "72701 72702 72703 72704 72717 72727 72728 72729 72730 72735 72737 72741 72744 72749 72753 72762 72764 72765 72766 72769 72770 72774 72959",
+  ].join(" ").split(" "),
+);
+const BRYANT_ZIPS = new Set(
+  [
+  // Pulaski County
+  "72002 72053 72065 72076 72078 72099 72103 72113 72114 72115 72116 72117 72118 72119 72120 72124 72135 72142 72164 72180 72183 72190 72199 72201 72202 72203 72204 72205 72206 72207 72209 72210 72211 72212 72214 72215 72216 72217 72219 72221 72222 72223 72225 72227 72231 72255 72295",
+  // Saline County
+  "72011 72015 72018 72022 72089 72122 72158 72167",
+  // Faulkner County
+  "72032 72033 72034 72035 72039 72047 72058 72061 72106 72111 72173 72181",
+  // Garland County
+  "71901 71902 71903 71909 71910 71913 71914 71949 71956 71964 71968 72087",
+  ].join(" ").split(" "),
+);
+// ZIPs outside those six counties: 726, 727 and 729 (the north and west of the
+// state, nearer Rogers) go to Rogers; every other ZIP, including out of state
+// or missing, goes to Bryant. Both get a "route-check" tag so a person confirms.
+const ROGERS_FALLBACK_PREFIXES = ["726", "727", "729"];
+
+export type ReferralRoute = {
+  showroom: "Bryant" | "Rogers";
+  basis: "county" | "fallback";
+  zip: string;
+};
+
+export function route_referral(zipInput: string | undefined): ReferralRoute {
+  const zip = (zipInput ?? "").replace(/\D/g, "").slice(0, 5);
+  if (ROGERS_ZIPS.has(zip)) return { showroom: "Rogers", basis: "county", zip };
+  if (BRYANT_ZIPS.has(zip)) return { showroom: "Bryant", basis: "county", zip };
+  const rogers = zip.length === 5 && ROGERS_FALLBACK_PREFIXES.includes(zip.slice(0, 3));
+  return { showroom: rogers ? "Rogers" : "Bryant", basis: "fallback", zip };
+}
+
 export function form_key(p: LeadPayload): string {
   const explicit = (p.form_name ?? "").trim().toLowerCase();
   if (explicit && FORM_LABELS[explicit]) return explicit;
@@ -205,6 +254,7 @@ export function tags_for(p: LeadPayload): string[] {
   if (form_key(p) === "referral") {
     out.add("referral-2026");
     if (p.referral_code) out.add(`ref:${p.referral_code.toLowerCase()}`);
+    if (p.route_basis === "fallback") out.add("route-check");
   }
   // Smoke tests carry a Meta test_event_code; tag them so they are easy to
   // find and delete, and never mistaken for a real lead.
@@ -398,6 +448,15 @@ export default async function handler(req: Request): Promise<Response> {
     return bad(400, "invalid request body");
   }
 
+  // Referrals route by the new customer's ZIP. This overrides anything the
+  // browser sent as preferredLocation, so the routing rule lives in one place.
+  let route: ReferralRoute | undefined;
+  if (form_key(body) === "referral") {
+    route = route_referral(body.new_zip);
+    body.preferredLocation = route.showroom;
+    body.route_basis = route.basis;
+  }
+
   const { firstName, lastName } = split_name(body.name);
   // Shared id for client Pixel <-> server CAPI dedupe; returned to the client.
   const eventId = crypto.randomUUID();
@@ -425,7 +484,15 @@ export default async function handler(req: Request): Promise<Response> {
     if (body.referral_code) noteLines.push(`Referral code: ${body.referral_code}`);
     if (body.gift_card) noteLines.push(`Referrer gift card pick: ${body.gift_card}`);
     if (body.submitted_by) noteLines.push(`Form filled out by: ${body.submitted_by}`);
+    if (body.new_address) noteLines.push(`Street address: ${body.new_address}`);
     if (body.new_city) noteLines.push(`City: ${body.new_city}`);
+    if (body.new_zip) noteLines.push(`ZIP: ${body.new_zip}`);
+    if (route)
+      noteLines.push(
+        route.basis === "county"
+          ? `Routed to: ${route.showroom} (ZIP ${route.zip} is in its service area)`
+          : `Routed to: ${route.showroom} (ZIP ${route.zip || "missing"} is outside the mapped counties; please confirm the showroom)`,
+      );
   }
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
@@ -466,6 +533,11 @@ export default async function handler(req: Request): Promise<Response> {
   if (lastName) contactPayload.lastName = lastName;
   if (body.email) contactPayload.email = body.email;
   if (body.phone) contactPayload.phone = body.phone;
+  if (formKey === "referral") {
+    if (body.new_address) contactPayload.address1 = body.new_address.trim();
+    if (body.new_city) contactPayload.city = body.new_city.trim();
+    if (route?.zip) contactPayload.postalCode = route.zip;
+  }
   if (customFields.length) contactPayload.customFields = customFields;
 
   let resp: Response;
