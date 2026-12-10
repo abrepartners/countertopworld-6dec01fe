@@ -45,11 +45,13 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "How do I earn the $50 gift card?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Refer someone who is new to Countertop World. When their job of $1,000 or more is installed and paid in full, we send you a $50 gift card."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "Refer someone who is new to Countertop World. When their job of $1,000 or more is complete and paid in full, we send you a $50 gift card. Gift cards go out per job, not at the end of the month."}},
         {"@type": "Question", "name": "Which gift cards can I choose?",
          "acceptedAnswer": {"@type": "Answer", "text": "Texas Roadhouse, Darden Restaurants (Olive Garden, LongHorn Steakhouse and more), or Amazon."}},
-        {"@type": "Question", "name": "Who qualifies as a new customer?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Someone who has not bought from Countertop World before. Existing customers and self-referrals do not qualify, and each new customer earns one gift card."}}
+        {"@type": "Question", "name": "How many people can I refer?",
+         "acceptedAnswer": {"@type": "Answer", "text": "As many as you like. Every new customer you send our way earns you a $50 gift card."}},
+        {"@type": "Question", "name": "Who counts as a new customer?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Someone whose address is not already a Countertop World customer. Another room or project at an address we already serve is continuing business, not a new referral. Self-referrals do not qualify."}}
       ]
     }
   ]
@@ -204,7 +206,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <div class="offer" role="list">
         <div class="rw-item" role="listitem"><div class="num">$50</div><div class="cap">Gift card, your pick</div><p class="rw-copy">Texas Roadhouse, Darden Restaurants or Amazon.</p></div>
         <div class="rw-item" role="listitem"><div class="num">$1,000+</div><div class="cap">Their job total</div><p class="rw-copy">Installed and paid in full.</p></div>
-        <div class="rw-item" role="listitem"><div class="num">1</div><div class="cap">Card per new customer</div><p class="rw-copy">It goes to the first person who referred them.</p></div>
+        <div class="rw-item" role="listitem"><div class="num">No limit</div><div class="cap">On referrals</div><p class="rw-copy">Each new customer you send earns one.</p></div>
       </div>
       <div class="rw-ticks rw-only" aria-hidden="true"><span></span><span></span><span></span></div>
       <a class="rw-only rw-cta" href="#refer">Start a referral</a>
@@ -241,10 +243,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
             <div class="field"><label for="nc_last">Last name</label><input enterkeyhint="next" id="nc_last" name="new_last_name" autocomplete="off" required><div class="err"></div></div></div></fieldset>
           <fieldset class="form-step" data-step="3"><legend class="question" tabindex="-1" data-referrer="How can we reach them?" data-customer="How can we reach you?">How can we reach them?</legend><div class="grid"><div class="field"><label for="nc_phone">Phone</label><input enterkeyhint="next" id="nc_phone" name="new_phone" type="tel" inputmode="tel" autocomplete="off" required><div class="err"></div></div>
             <div class="field"><label for="nc_email">Email <span class="opt">(optional)</span></label><input enterkeyhint="next" id="nc_email" name="new_email" type="email" autocomplete="off"><div class="err"></div></div></div></fieldset>
-          <fieldset class="form-step" data-step="4"><legend class="question" tabindex="-1" data-referrer="Where are they?" data-customer="Where are you?">Where are they?</legend><div class="grid"><div class="field"><label for="nc_city">City</label><input enterkeyhint="next" id="nc_city" name="new_city" autocomplete="off" required><div class="err"></div></div>
-            <div class="field"><label id="showroomLabel">Nearest showroom</label><div class="cards chips" role="radiogroup" aria-labelledby="showroomLabel"><label><input type="radio" name="showroom" value="Bryant" required><span>Bryant</span></label>
-              <label><input type="radio" name="showroom" value="Rogers" required><span>Rogers</span></label>
-              <label><input type="radio" name="showroom" value="Not sure" required><span>Not sure</span></label></div><div class="err"></div></div></div></fieldset>
+          <fieldset class="form-step" data-step="4"><legend class="question" tabindex="-1" data-referrer="Where are they?" data-customer="Where are you?">Where are they?</legend><div class="grid"><div class="field"><label for="nc_address">Street address <span class="opt">(if you know it)</span></label><input enterkeyhint="next" id="nc_address" name="new_address" autocomplete="off"><div class="err"></div></div>
+            <div class="field"><label for="nc_city">City</label><input enterkeyhint="next" id="nc_city" name="new_city" autocomplete="off" required><div class="err"></div></div>
+            <div class="field"><label for="nc_zip">ZIP code</label><input enterkeyhint="next" id="nc_zip" name="new_zip" inputmode="numeric" autocomplete="off" maxlength="10" required><div class="err"></div></div></div></fieldset>
           <fieldset class="form-step" data-step="5"><legend class="question" tabindex="-1" data-referrer="What's the project?" data-customer="What's your project?">What's the project?</legend><div class="grid"><div class="field"><label>Project <span class="opt">(optional)</span></label><div class="cards chips" role="radiogroup" aria-label="Project (optional)"><label><input type="radio" name="project_type" value="Kitchen"><span>Kitchen</span></label>
               <label><input type="radio" name="project_type" value="Bathroom"><span>Bathroom</span></label>
               <label><input type="radio" name="project_type" value="Kitchen and bath"><span>Kitchen and bath</span></label>
@@ -282,11 +283,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <div class="eyebrow">The fine print</div>
       <h2 id="fine">Program details</h2>
       <ul class="terms">
-        <li>The person referred must be new to Countertop World. Existing customers and self-referrals don't qualify.</li>
-        <li>One $50 gift card per new customer, paid to the first person who referred them.</li>
-        <li>The new customer's job must total $1,000 or more and be installed and paid in full.</li>
+        <li>Refer as many people as you like. There's no limit, and every new customer you send earns a $50 gift card.</li>
+        <li>A referral counts when the address is new to Countertop World. Another room or project at an address we already serve is continuing business, not a new referral. Self-referrals don't qualify.</li>
+        <li>Each new customer earns one gift card, paid to the first person who referred them.</li>
+        <li>The new customer's job must total $1,000 or more and be complete and paid in full.</li>
+        <li>Gift cards aren't paid at the end of the month. We send yours once that job is complete and accounting confirms it's paid in full, so timing follows each project.</li>
         <li>Choose Texas Roadhouse, Darden Restaurants (Olive Garden, LongHorn Steakhouse and more), or Amazon.</li>
-        <li>We send the gift card after accounting confirms payment in full. Questions? Call Bryant at <a href="tel:+15014818117">(501) 481-8117</a> or Rogers at <a href="tel:+14799009119">(479) 900-9119</a>.</li>
+        <li>Questions? Call Bryant at <a href="tel:+15014818117">(501) 481-8117</a> or Rogers at <a href="tel:+14799009119">(479) 900-9119</a>.</li>
       </ul>
     </div>
   </section>
@@ -367,14 +370,15 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       if(!v) msg='Required';
       else if(el.type==='tel' && digits(v).length!==10) msg='Enter a 10-digit phone number';
       else if(el.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg='Enter a valid email';
+      else if(el.name==='new_zip' && !/^\d{5}(-?\d{4})?$/.test(v)) msg='Enter a 5-digit ZIP code';
       setErr(el,msg); if(msg){ok=false; first=first||el;}
     });
     var ne=document.getElementById('nc_email');
     if(root.contains(ne) && ne.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ne.value.trim())){setErr(ne,'Enter a valid email');ok=false;first=first||ne;} else if(root.contains(ne)) setErr(ne,'');
-    ['showroom','gift_card'].forEach(function(name){
+    ['gift_card'].forEach(function(name){
       var el=form.querySelector('input[name='+name+']');
       if(!root.contains(el)) return;
-      var picked=form.querySelector('input[name='+name+']:checked'), msg=picked?'':name==='showroom'?'Choose one':'Pick a gift card';
+      var picked=form.querySelector('input[name='+name+']:checked'), msg=picked?'':'Pick a gift card';
       if(name==='gift_card') document.getElementById('giftErr').textContent=msg;
       else {el.closest('.field').querySelector('.err').textContent=msg;}
       form.querySelectorAll('input[name='+name+']').forEach(function(r){r.setAttribute('aria-invalid',msg?'true':'false');});
@@ -398,7 +402,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       form_name:'referral', clientType:'Homeowner',
       name:(f.new_first_name.value.trim()+' '+f.new_last_name.value.trim()).trim(),
       phone:digits(f.new_phone.value), email:f.new_email.value.trim().toLowerCase(),
-      preferredLocation:f.showroom.value, new_city:f.new_city.value.trim(), scope:f.project_type.value,
+      new_address:f.new_address.value.trim(), new_city:f.new_city.value.trim(), new_zip:f.new_zip.value.replace(/\D/g,'').slice(0,5), scope:f.project_type.value,
       submitted_by: who==='referrer' ? 'Referrer filled it out' : 'New customer filled it out',
       referrer_name:(f.referrer_first_name.value.trim()+' '+f.referrer_last_name.value.trim()).trim(),
       referrer_phone:digits(f.referrer_phone.value), referrer_email:f.referrer_email.value.trim().toLowerCase(),
