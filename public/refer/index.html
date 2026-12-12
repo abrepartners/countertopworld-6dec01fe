@@ -51,7 +51,11 @@
         {"@type": "Question", "name": "How many people can I refer?",
          "acceptedAnswer": {"@type": "Answer", "text": "As many as you like. Every new customer you send our way earns you a $50 gift card."}},
         {"@type": "Question", "name": "Who counts as a new customer?",
-         "acceptedAnswer": {"@type": "Answer", "text": "Someone whose address is not already a Countertop World customer. Another room or project at an address we already serve is continuing business, not a new referral. Self-referrals do not qualify."}}
+         "acceptedAnswer": {"@type": "Answer", "text": "Someone whose address is not already a Countertop World customer. The gift card is earned on their first job only; later rooms or projects from the same customer are continuing business, not a new referral. Self-referrals do not qualify."}},
+        {"@type": "Question", "name": "Who can refer?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Any person: a past customer, a friend, a neighbor or family. The program is for people telling people. Builders, contractors, designers, realtors and other industry partners who send us their own clients are not eligible."}},
+        {"@type": "Question", "name": "When do I pick my gift card?",
+         "acceptedAnswer": {"@type": "Answer", "text": "On the referral form. We keep your pick on file, so once the job is complete and paid in full, our accounting team sends your card without needing to reach out first."}}
       ]
     }
   ]
@@ -118,6 +122,7 @@ legend{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:
 .field input,.field select{width:100%;background:var(--obsidian);color:var(--vein);border:1px solid var(--g20);border-radius:6px;padding:13px 14px;font:inherit;font-size:16px;font-weight:300;transition:border-color .5s var(--ease)}
 .field input:focus,.field select:focus{outline:none;border-color:var(--gold)}
 .field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--error)}
+.note{color:var(--gray);font-size:13px;line-height:1.55;margin:0}
 .err{color:var(--error);font-size:12px;margin-top:5px;min-height:0}
 .cards{display:grid;gap:10px}
 @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
@@ -136,6 +141,11 @@ button.submit[disabled]{opacity:.6;cursor:wait}
 .done{scroll-margin-top:96px;display:none;text-align:center;padding:24px 0}
 .done h3{font-family:var(--serif);font-weight:300;font-size:40px;margin:10px 0;color:var(--marble)}
 .done p{color:var(--gray);max-width:460px;margin:0 auto}
+.receipt{max-width:420px;margin:22px auto 0;border:1px solid var(--g20);border-radius:8px;text-align:left}
+.receipt div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--g10)}
+.receipt div:first-child{border-top:0}
+.receipt dt{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray);margin:0;padding-top:3px}
+.receipt dd{margin:0;color:var(--vein);text-align:right}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .terms{border-left:3px solid var(--gold);padding:4px 0 4px 20px}
 .terms li{color:var(--gray);font-size:15px;margin-bottom:8px}
@@ -206,7 +216,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <div class="offer" role="list">
         <div class="rw-item" role="listitem"><div class="num">$50</div><div class="cap">Gift card, your pick</div><p class="rw-copy">Texas Roadhouse, Darden Restaurants or Amazon.</p></div>
         <div class="rw-item" role="listitem"><div class="num">$1,000+</div><div class="cap">Their job total</div><p class="rw-copy">Installed and paid in full.</p></div>
-        <div class="rw-item" role="listitem"><div class="num">No limit</div><div class="cap">On referrals</div><p class="rw-copy">Each new customer you send earns one.</p></div>
+        <div class="rw-item" role="listitem"><div class="num">No limit</div><div class="cap">On referrals</div><p class="rw-copy">Each new customer you send earns one, on their first job.</p></div>
       </div>
       <div class="rw-ticks rw-only" aria-hidden="true"><span></span><span></span><span></span></div>
       <a class="rw-only rw-cta" href="#refer">Start a referral</a>
@@ -219,9 +229,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <div class="eyebrow">How it works</div>
       <h2 id="how">Three steps. We handle the rest.</h2>
       <ol class="steps">
-        <li class="reveal"><h3>Send the referral</h3><p>Fill out the form below, or have your friend fill it out and add your name. Either way, we know you sent them.</p></li>
+        <li class="reveal"><h3>Send the referral</h3><p>Fill out the form below and pick your gift card, or have your friend fill it out and add your name. Either way, we know you sent them.</p></li>
         <li class="reveal"><h3>We take great care of them</h3><p>Someone from our sales team reaches out, walks them through the slab yard and gets their project scheduled.</p></li>
-        <li class="reveal"><h3>You get your gift card</h3><p>Once their job of $1,000 or more is installed and paid in full, we send your $50 gift card.</p></li>
+        <li class="reveal"><h3>You get your gift card</h3><p>Once their first job of $1,000 or more is installed and paid in full, our accounting team sends the $50 gift card you picked.</p></li>
       </ol>
     </div>
   </section>
@@ -238,7 +248,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
           <fieldset class="form-step" data-step="1"><legend class="question" tabindex="-1" data-referrer="Who is filling this out?" data-customer="Who is filling this out?">Who is filling this out?</legend><div class="grid">          <div class="toggle" role="radiogroup" aria-label="Who is filling out this form?">
             <label><input type="radio" name="submitted_by" value="referrer" checked><span>I'm referring someone</span></label>
             <label><input type="radio" name="submitted_by" value="new_customer"><span>I was referred</span></label>
-          </div></div></fieldset>
+          </div><p class="note">This program is for people referring people, like a past customer, friend or family member. Builders, contractors, designers and other industry partners referring their own clients aren't eligible.</p></div></fieldset>
           <fieldset class="form-step" data-step="2"><legend class="question" tabindex="-1" data-referrer="Who are you referring?" data-customer="What's your name?">Who are you referring?</legend><div class="grid"><div class="field"><label for="nc_first">First name</label><input enterkeyhint="next" id="nc_first" name="new_first_name" autocomplete="off" required><div class="err"></div></div>
             <div class="field"><label for="nc_last">Last name</label><input enterkeyhint="next" id="nc_last" name="new_last_name" autocomplete="off" required><div class="err"></div></div></div></fieldset>
           <fieldset class="form-step" data-step="3"><legend class="question" tabindex="-1" data-referrer="How can we reach them?" data-customer="How can we reach you?">How can we reach them?</legend><div class="grid"><div class="field"><label for="nc_phone">Phone</label><input enterkeyhint="next" id="nc_phone" name="new_phone" type="tel" inputmode="tel" autocomplete="off" required><div class="err"></div></div>
@@ -261,6 +271,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
               <label><input type="radio" name="gift_card" value="Amazon"><span>Amazon<small>Digital card by email</small></span></label>
             </div>
             <div class="err" id="giftErr"></div>
+            <p class="note" data-referrer-note>We keep your pick on file, so there's nothing to follow up on later. The card goes out once their job is complete and paid in full.</p>
             <div class="field"><label for="rf_code">Referral code <span class="opt">(on the holiday card, optional)</span></label><input enterkeyhint="next" id="rf_code" name="referral_code" autocomplete="off" autocapitalize="characters" placeholder="CW-XXXX"><div class="err"></div></div>          <label class="consent"><input type="checkbox" name="sms_consent" value="yes">
             <span>By checking this box and providing your phone number, you agree to receive SMS text messages from Countertop World LLC about your inquiry, appointments, quotes, and service updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</span></label><button class="submit" type="submit">Send referral</button></div></fieldset>
           <div class="hp" aria-hidden="true"><label for="company_site">Leave this empty</label><input enterkeyhint="next" id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
@@ -272,7 +283,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
         <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
           <div class="eyebrow">Referral received</div>
           <h3>Thank you.</h3>
-          <p id="doneMsg">Someone from our sales team will reach out soon. Once the job is installed and paid in full, we'll be in touch about the gift card.</p>
+          <p id="doneMsg">Someone from our sales team will reach out soon. Once the job is installed and paid in full, we'll send the gift card you picked.</p>
+          <dl class="receipt" id="receipt" hidden>
+            <div><dt>Referred</dt><dd id="rcNew"></dd></div>
+            <div><dt>Referred by</dt><dd id="rcRef"></dd></div>
+            <div><dt>Gift card</dt><dd id="rcCard"></dd></div>
+            <div id="rcCodeRow" hidden><dt>Code</dt><dd id="rcCode"></dd></div>
+          </dl>
+          <p class="note" style="margin-top:14px">Keep this screen for your records.</p>
         </div>
       </div>
     </div>
@@ -284,11 +302,12 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
       <h2 id="fine">Program details</h2>
       <ul class="terms">
         <li>Refer as many people as you like. There's no limit, and every new customer you send earns a $50 gift card.</li>
-        <li>A referral counts when the address is new to Countertop World. Another room or project at an address we already serve is continuing business, not a new referral. Self-referrals don't qualify.</li>
-        <li>Each new customer earns one gift card, paid to the first person who referred them.</li>
+        <li>Referrals come from people: past customers, friends, neighbors and family. Builders, contractors, designers, realtors and other industry partners who send us their own clients aren't eligible.</li>
+        <li>A referral counts when the address is new to Countertop World. Self-referrals don't qualify.</li>
+        <li>Each new customer earns one gift card, on their first job, paid to the first person who referred them. Later rooms or projects from that customer are continuing business and don't earn another card.</li>
         <li>The new customer's job must total $1,000 or more and be complete and paid in full.</li>
         <li>Gift cards aren't paid at the end of the month. We send yours once that job is complete and accounting confirms it's paid in full, so timing follows each project.</li>
-        <li>Choose Texas Roadhouse, Darden Restaurants (Olive Garden, LongHorn Steakhouse and more), or Amazon.</li>
+        <li>Pick Texas Roadhouse, Darden Restaurants (Olive Garden, LongHorn Steakhouse and more), or Amazon on the form. We keep your pick on file and send that card.</li>
         <li>Questions? Call Bryant at <a href="tel:+15014818117">(501) 481-8117</a> or Rogers at <a href="tel:+14799009119">(479) 900-9119</a>.</li>
       </ul>
     </div>
@@ -313,11 +332,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
   function setMode(){
     var who=form.elements.submitted_by.value;
     form.querySelectorAll('.question').forEach(function(h){h.textContent=who==='referrer'?h.dataset.referrer:h.dataset.customer;});
+    var gn=form.querySelector('[data-referrer-note]');if(gn)gn.textContent=who==='referrer'?"We keep your pick on file, so there's nothing to follow up on later. The card goes out once their job is complete and paid in full.":"We keep their pick on file, so there's nothing to follow up on later. The card goes out once your job is complete and paid in full.";
     var newAuto= who==='referrer' ? 'off' : null, refAuto= who==='referrer' ? null : 'off';
     [['nc_first','given-name'],['nc_last','family-name'],['nc_phone','tel'],['nc_email','email']].forEach(function(p){document.getElementById(p[0]).autocomplete= newAuto||p[1];});
     [['rf_first','given-name'],['rf_last','family-name'],['rf_phone','tel'],['rf_email','email']].forEach(function(p){document.getElementById(p[0]).autocomplete= refAuto||p[1];});
   }
   Array.prototype.forEach.call(form.elements.submitted_by,function(r){r.addEventListener('change',setMode);});
+  // Clear the "Pick a gift card" message as soon as a card is picked.
+  Array.prototype.forEach.call(form.elements.gift_card,function(r){r.addEventListener('change',function(){document.getElementById('giftErr').textContent='';form.querySelectorAll('input[name=gift_card]').forEach(function(x){x.setAttribute('aria-invalid','false');});});});
 
   var stepping=true, current=1, pending;
   var card=form.closest('.formcard'), steps=Array.from(form.querySelectorAll('.form-step'));
@@ -417,6 +439,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
   }
 
   function showDone(){
+    var d0=window.__lastReferral;
+    if(d0){
+      document.getElementById('rcNew').textContent=d0.name;
+      document.getElementById('rcRef').textContent=d0.referrer_name;
+      document.getElementById('rcCard').textContent='$50 '+d0.gift_card;
+      if(d0.referral_code){document.getElementById('rcCode').textContent=d0.referral_code;document.getElementById('rcCodeRow').hidden=false;}
+      document.getElementById('receipt').hidden=false;
+    }
     form.style.display='none';
     var d=document.getElementById('done'); d.style.display='block'; d.focus({preventScroll:true}); d.scrollIntoView({block:'start'});
   }
