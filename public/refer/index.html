@@ -338,6 +338,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betw
     [['rf_first','given-name'],['rf_last','family-name'],['rf_phone','tel'],['rf_email','email']].forEach(function(p){document.getElementById(p[0]).autocomplete= refAuto||p[1];});
   }
   Array.prototype.forEach.call(form.elements.submitted_by,function(r){r.addEventListener('change',setMode);});
+  // Clear the "Pick a gift card" message as soon as a card is picked.
+  Array.prototype.forEach.call(form.elements.gift_card,function(r){r.addEventListener('change',function(){document.getElementById('giftErr').textContent='';form.querySelectorAll('input[name=gift_card]').forEach(function(x){x.setAttribute('aria-invalid','false');});});});
 
   var stepping=true, current=1, pending;
   var card=form.closest('.formcard'), steps=Array.from(form.querySelectorAll('.form-step'));
