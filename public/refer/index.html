@@ -104,8 +104,8 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5vw,48px);lette
 .formcard{background:var(--granite);border:1px solid var(--g20);border-radius:12px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 @media(min-width:760px){.formcard{padding:40px}}
 .toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 28px}
-.toggle label{display:block;cursor:pointer}
-.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle label{display:block;cursor:pointer;position:relative}
+.toggle input{position:absolute;opacity:0;pointer-events:none;top:0;left:0;width:1px;height:1px;margin:0}
 .toggle span{display:block;text-align:center;padding:14px 10px;border:1px solid var(--g20);border-radius:6px;font-size:14px;color:var(--gray);transition:all .5s var(--ease)}
 .toggle input:checked+span{background:var(--gold);color:var(--obsidian);border-color:var(--gold);font-weight:500}
 .toggle input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
@@ -121,8 +121,8 @@ legend{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:
 .err{color:var(--error);font-size:12px;margin-top:5px;min-height:0}
 .cards{display:grid;gap:10px}
 @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
-.cards label{cursor:pointer;display:block}
-.cards input{position:absolute;opacity:0;pointer-events:none}
+.cards label{cursor:pointer;display:block;position:relative}
+.cards input{position:absolute;opacity:0;pointer-events:none;top:0;left:0;width:1px;height:1px;margin:0}
 .cards span{display:block;border:1px solid var(--g20);border-radius:6px;padding:14px;font-size:14px;line-height:1.4;transition:all .5s var(--ease);height:100%}
 .cards span small{display:block;color:var(--gray);font-size:12px;margin-top:3px}
 .cards input:checked+span{border-color:var(--gold);background:var(--g10);box-shadow:inset 3px 0 0 var(--gold)}
