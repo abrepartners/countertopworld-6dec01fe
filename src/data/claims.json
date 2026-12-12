@@ -1,7 +1,8 @@
 {
-  "_comment": "SINGLE SOURCE OF TRUTH for CW business facts. Change facts HERE. scripts/check-claims.mjs fails the build if any bannedStale phrase still exists anywhere in src/ or scripts/. Turnaround set to 5 to 10 business days 2026-10-01 per David's written iMessage (2026-09-30 4:22pm: 'The goal is 5 to 10 business days'). Change only with David's written approval.",
+  "_comment": "SINGLE SOURCE OF TRUTH for CW business facts. Change facts HERE. scripts/check-claims.mjs fails the build if any bannedStale phrase still exists anywhere in src/ or scripts/. Turnaround set to 5 to 10 business days 2026-10-01 per David's written iMessage (2026-09-30 4:22pm: 'The goal is 5 to 10 business days'). Change only with David's written approval. 2026-12-12: turnaroundAdj added; every template-to-install mention now reads from this file (cityPages.ts keeps a literal because prerender loads it dependency-free; check-claims verifies it matches).",
   "turnaroundDays": "5 to 10 business days",
   "turnaroundPhrase": "5 to 10 business day turnaround",
+  "turnaroundAdj": "5 to 10 business day",
   "turnaroundChip": "5-10",
   "slabs": "1,000+",
   "rating": "4.4",
@@ -20,7 +21,19 @@
     "two-to-three week window",
     "10–15 business days",
     "7–10 business days",
-    "Total: 10–15"
+    "Total: 10–15",
+    "Seven days from slab selection",
+    "We take seven days",
+    "Installed In 7 Days",
+    "7-Day Install",
+    "7-day install",
+    "two to four weeks from first contact",
+    "3–4 weeks. The laser template",
+    "10–14 days from signed contract",
+    "fabrication runs 5–7 shop days",
+    "template to install in under two weeks",
+    "template to install in about two weeks",
+    "two-to-three week fabrication window"
   ],
   "turnaroundTitle": "5 to 10 Business Day Turnaround"
 }
