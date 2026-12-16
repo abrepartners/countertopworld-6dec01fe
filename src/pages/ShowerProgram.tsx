@@ -71,8 +71,8 @@ export default function ShowerProgramPage() {
 
   useEffect(() => {
     const cleanupHead = applyPageHead({
-      title: `Porcelain Shower Remodel in ${INSTALL} | Countertop World, Arkansas`,
-      description: `Replace your old tile shower with porcelain slab walls, installed in ${INSTALL}. Almost no grout, no sealing, three looks to choose from. Monthly payments available. Cut in our Arkansas shop.`,
+      title: `Porcelain Shower Remodel in ${INSTALL} | Countertop World`,
+      description: `Replace your old tile shower with porcelain slab walls, installed in ${INSTALL}. Almost no grout, nothing to seal. Monthly payments available.`,
       path: PATH,
       breadcrumbs: [
         { name: 'Home', path: '/' },

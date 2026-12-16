@@ -85,8 +85,8 @@ const routes = [
   },
   {
     path: '/shower-remodel',
-    title: `Porcelain Shower Remodel in ${CLAIMS.showerInstallDays} | Countertop World, Arkansas`,
-    description: `Replace your old tile shower with porcelain slab walls, installed in ${CLAIMS.showerInstallDays}. Almost no grout, no sealing, three looks to choose from. Monthly payments available. Cut in our Arkansas shop.`,
+    title: `Porcelain Shower Remodel in ${CLAIMS.showerInstallDays} | Countertop World`,
+    description: `Replace your old tile shower with porcelain slab walls, installed in ${CLAIMS.showerInstallDays}. Almost no grout, nothing to seal. Monthly payments available.`,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Porcelain Shower Remodel', path: '/shower-remodel' }],
   },
   {
