@@ -84,6 +84,12 @@ const routes = [
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Designers & Architects', path: '/designers' }],
   },
   {
+    path: '/shower-remodel',
+    title: `Porcelain Shower Remodel in ${CLAIMS.showerInstallDays} | Countertop World, Arkansas`,
+    description: `Replace your old tile shower with porcelain slab walls, installed in ${CLAIMS.showerInstallDays}. Almost no grout, no sealing, three looks to choose from. Monthly payments available. Cut in our Arkansas shop.`,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Porcelain Shower Remodel', path: '/shower-remodel' }],
+  },
+  {
     path: '/book',
     title: 'Book a Showroom Visit — Countertop World',
     description: 'Schedule a showroom visit at Countertop World in Bryant or Rogers, Arkansas. Pick a time that works — no phone tag.',
@@ -400,6 +406,7 @@ const CRAWL_LINKS = [
   ['/stones/soapstone-onyx', 'Soapstone and Onyx'],
   ['/builders', 'Builders'],
   ['/designers', 'Designers'],
+  ['/shower-remodel', 'Porcelain Shower Remodel'],
   ['/book', 'Book a Visit'],
   ['/knowledge', 'Knowledge Center'],
   ['/blog', 'Blog'],

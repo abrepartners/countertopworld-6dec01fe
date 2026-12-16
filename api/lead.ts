@@ -41,6 +41,7 @@ const FORM_LABELS: Record<string, string> = {
   "teams-consult": "Teams page design consult",
   "teams-water": "Teams page water request",
   referral: "Referral card form",
+  shower: "Shower program form",
 };
 
 // Meta Conversions API (server-side Pixel). The pixel ID defaults to the CW
@@ -80,6 +81,8 @@ type LeadPayload = {
   referrer_email?: string;
   referral_code?: string;
   gift_card?: string;
+  // /shower-remodel (porcelain shower program).
+  zip?: string;
   // SMS opt-in checkbox ("on" when ticked; absent when not).
   sms_consent?: string;
   // Marketing attribution — forwarded from the website's attribution capture.
@@ -204,6 +207,7 @@ export function form_key(p: LeadPayload): string {
   if (path.startsWith("/areas/") || p.source_city) return "city";
   if (path.startsWith("/teams")) return "teams-consult";
   if (path.startsWith("/refer")) return "referral";
+  if (path.startsWith("/shower-remodel")) return "shower";
   return "homepage";
 }
 
@@ -239,6 +243,7 @@ export function tags_for(p: LeadPayload): string[] {
   else if (ct.includes("builder") || ct.includes("contractor")) out.add("builder");
   else if (ct.includes("designer") || ct.includes("architect"))
     out.add("designer");
+  else if (ct.includes("dealer")) out.add("dealer");
   else out.add("retail");
 
   // Attribution-derived tags — makes it easy to filter GHL contact lists by paid
@@ -255,6 +260,11 @@ export function tags_for(p: LeadPayload): string[] {
     out.add("referral-2026");
     if (p.referral_code) out.add(`ref:${p.referral_code.toLowerCase()}`);
     if (p.route_basis === "fallback") out.add("route-check");
+  }
+  if (form_key(p) === "shower") {
+    out.add("shower-program");
+    if (ct.includes("dealer") || ct.includes("showroom")) out.add("shower-dealer");
+    if (ct.includes("flipper")) out.add("shower-flipper");
   }
   // Smoke tests carry a Meta test_event_code; tag them so they are easy to
   // find and delete, and never mistaken for a real lead.
@@ -494,6 +504,7 @@ export default async function handler(req: Request): Promise<Response> {
           : `Routed to: ${route.showroom} (ZIP ${route.zip || "missing"} is outside the mapped counties; please confirm the showroom)`,
       );
   }
+  if (formKey === "shower" && body.zip) noteLines.push(`ZIP: ${body.zip}`);
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
   noteLines.push(
@@ -623,7 +634,8 @@ export default async function handler(req: Request): Promise<Response> {
     ctLower.includes("builder") ||
     ctLower.includes("contractor") ||
     ctLower.includes("designer") ||
-    ctLower.includes("architect");
+    ctLower.includes("architect") ||
+    ctLower.includes("dealer");
   const [pipelineId, stageId] =
     formKey === "teams-water"
       ? [MARKETING_PIPELINE_ID, MARKETING_NEW_LEAD_STAGE_ID]

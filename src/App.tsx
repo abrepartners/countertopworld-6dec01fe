@@ -26,6 +26,7 @@ const SoapstoneOnyxPage = lazy(() => import('./pages/SoapstoneOnyx'));
 const BookShowroom = lazy(() => import('./pages/BookShowroom'));
 const BuildersPage = lazy(() => import('./pages/Builders'));
 const DesignersPage = lazy(() => import('./pages/Designers'));
+const ShowerProgramPage = lazy(() => import('./pages/ShowerProgram'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPostPage = lazy(() => import('./pages/BlogPost'));
 const CityPage = lazy(() => import('./pages/CityPage'));
@@ -812,6 +813,7 @@ export default function App() {
       <Route path="/stones/soapstone-onyx" element={<SoapstoneOnyxPage />} />
       <Route path="/builders" element={<BuildersPage />} />
       <Route path="/designers" element={<DesignersPage />} />
+      <Route path="/shower-remodel" element={<ShowerProgramPage />} />
       <Route path="/book" element={<BookShowroom />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPostPage />} />
