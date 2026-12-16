@@ -171,7 +171,7 @@ export default function ShowerProgramPage() {
   const inputCls = 'w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500';
 
   return (
-    <div className="min-h-screen bg-obsidian antialiased">
+    <div className="min-h-screen bg-obsidian antialiased lining-nums">
       <nav className="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-stone-gold/10 px-6 h-14 flex items-center justify-between" aria-label="Site navigation">
         <Link to="/" className="font-display text-[16px] font-medium text-stone-gold tracking-tight no-underline">Countertop World</Link>
         <div className="flex items-center gap-6">
