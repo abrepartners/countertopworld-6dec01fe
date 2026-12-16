@@ -149,8 +149,8 @@ export default function ShowerProgramPage() {
   ];
 
   const levels = [
-    { tag: 'Good', title: 'Clean and simple.', desc: 'Solid and soft-texture porcelain walls. A bright, easy shower that looks new for years.', img: '/materials/var-porcelain-natural-stone.webp' },
-    { tag: 'Better', title: 'Marble look.', desc: 'Porcelain with the veining of real marble, without the upkeep. The most popular way to update an older bath.', img: '/materials/var-porcelain-marble-look.webp' },
+    { tag: 'Good', title: 'Clean and simple.', desc: 'Solid and soft-texture porcelain walls. A bright, easy shower that looks new for years.', img: '/shower/level-good.webp' },
+    { tag: 'Better', title: 'Marble look.', desc: 'Porcelain with the veining of real marble, without the upkeep. The most popular way to update an older bath.', img: '/shower/level-better.webp' },
     { tag: 'Best', title: 'Statement slabs.', desc: 'Full-height, bold-vein slabs with matched panels for a spa look. The shower becomes the room.', img: '/materials/insp/mar-statuario-spa.webp' },
   ];
 
