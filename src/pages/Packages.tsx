@@ -1,3 +1,4 @@
+import claims from '@/data/claims.json';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from '../components/SiteFooter';
@@ -184,7 +185,7 @@ const FAQ = [
   },
   {
     q: 'How long does the whole process take?',
-    a: 'Seven days from slab selection to installed counter. Most shops in Arkansas take three to four weeks because they outsource steps. We do every step under one roof.',
+    a: 'Template to install in ' + claims.turnaroundDays + '. Most shops in Arkansas take three to four weeks because they outsource steps. We do every step under one roof.',
   },
   {
     q: 'What makes the Sasso-Lux a big deal?',
@@ -573,7 +574,7 @@ export default function Packages() {
             Slab to installed in one week.
           </h2>
           <p className="text-vein-white/70 text-[16px] leading-relaxed max-w-2xl mt-5">
-            Most shops take three to four weeks because they outsource steps. We take seven days
+            Most shops take three to four weeks because they outsource steps. We take {claims.turnaroundDays}
             because we do not.
           </p>
         </div>
