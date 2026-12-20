@@ -33,9 +33,21 @@
     "fabrication runs 5–7 shop days",
     "template to install in under two weeks",
     "template to install in about two weeks",
-    "two-to-three week fabrication window"
+    "two-to-three week fabrication window",
+    "US Department of Labor Registered Apprenticeship Program",
+    "Registered Apprenticeship Program, because",
+    "OSHA silica program runs on every shift",
+    "full OSHA silica program on every shift",
+    "NSI accredited",
+    "NSI-accredited",
+    "ISFA certified",
+    "ISFA-certified",
+    "DOL-approved apprenticeship",
+    "apprentices enrolled"
   ],
   "turnaroundTitle": "5 to 10 Business Day Turnaround",
   "safetyStatement": "We invest in the people who make your countertops. Our 2026 OSHA Consultation air monitoring results at both facilities came in below the silica action level for the activities sampled.",
-  "_safetyStatementNote": "Owner-approved exact public wording; use VERBATIM only, once per page, in the safety callout (src/components/SafetyCallout.tsx and scripts/prerender.mjs). Do not paraphrase, extend, add raw results, or add other safety-performance claims without new written approval."
+  "_safetyStatementNote": "Owner-approved exact public wording; use VERBATIM only, once per page, in the safety callout (src/components/SafetyCallout.tsx and scripts/prerender.mjs). Do not paraphrase, extend, add raw results, or add other safety-performance claims without new written approval.",
+  "workforceStatement": "We follow applicable Natural Stone Institute (NSI) and International Surface Fabricators Association (ISFA) industry guidance.",
+  "_workforceStatementNote": "Owner-approved exact public wording; use VERBATIM only, once per page, in the workforce callout (src/components/WorkforceCallout.tsx and scripts/prerender.mjs). NSI and ISFA memberships are current. Do not add training or program claims, government endorsement, NSI accreditation, ISFA certification or audit results without new written approval; see docs/release-gates/workforce-claims.md."
 }

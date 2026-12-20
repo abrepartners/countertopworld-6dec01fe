@@ -23,6 +23,8 @@ export type CityPageData = {
   sections: CitySection[];
   // Owner-approved safety callout (claims.json safetyStatement); Rogers and Bryant only.
   safetyCallout?: boolean;
+  // Owner-approved workforce callout (claims.json workforceStatement); Rogers and Bryant only.
+  workforceCallout?: boolean;
   nearbyAreas: { name: string; slug: string }[];
   faq: { q: string; a: string }[];
 };
@@ -151,6 +153,7 @@ export const cityPages: Record<string, CityPageData> = {
   },
   bryant: {
     slug: "bryant",
+    workforceCallout: true,
     safetyCallout: true,
     cityName: "Bryant",
     region: "central",
@@ -183,7 +186,6 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "A shop run like a trade, not a storefront",
         paragraphs: [
-          "Stone fabrication done wrong is dangerous work, and we treat that seriously. Our OSHA silica program runs on every shift: air monitoring, engineering controls, wet cutting, and personal protective equipment. We are also building a US Department of Labor Registered Apprenticeship Program, because the next generation of Arkansas stone fabricators has to be trained by somebody.",
           "Installers are our own W-2 employees. No subcontractors, no borrowed crews. The people who set your tops answer to the same building that cut them, which is why we can stand behind the work with 109+ reviews and a 4.4-star rating.",
         ],
       },
@@ -222,6 +224,7 @@ export const cityPages: Record<string, CityPageData> = {
   },
   rogers: {
     slug: "rogers",
+    workforceCallout: true,
     safetyCallout: true,
     cityName: "Rogers",
     region: "nwa",
@@ -236,10 +239,8 @@ export const cityPages: Record<string, CityPageData> = {
       "Rogers homeowners in Pinnacle Hills, Pleasant Crossing, Blossom Way, and the Lake Atalanta corridor are minutes from our newest showroom. We serve Rogers, Lowell, Cave Springs, and the surrounding area with dedicated NWA install crews.",
     driveTime: "You're already here",
     // PROJECT SLOT: owner-confirmed Rogers project here.
-    // NOTE: /areas/rogers is the only city page with existing GSC rankings
-    // (1,491 impressions, pos 9). Hero, localContext, and meta are kept
-    // exactly as they ranked; sections below are additive only. FAQ edits
-    // Weekday hours only; one commercial FAQ added.
+    // Safety and workforce wording comes only from claims.json
+    // (safetyStatement, workforceStatement), rendered by their callouts.
     sections: [
       {
         heading: "A working fabrication shop, not a satellite office",
@@ -252,7 +253,6 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "Certified for the brands NWA projects spec",
         paragraphs: [
           "We hold six manufacturer certifications: Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec. If your designer or builder has spec'd one of those brands by name, certified fabrication is what keeps the manufacturer warranty intact. The showroom carries [engineered quartz](/stones/engineered-quartz), [granite](/stones/natural-granite), [quartzite](/stones/quartzite), [marble](/stones/marble), and [porcelain](/stones/porcelain) so you can compare them side by side in person.",
-          "The shop also runs a full OSHA silica program on every shift, with air monitoring, wet cutting, engineering controls, and PPE, and we are building a US Department of Labor Registered Apprenticeship Program to train fabricators here in Arkansas.",
         ],
       },
       // Added 2026-12-20 (NWA keyword work): distinct, verifiable Rogers
@@ -261,7 +261,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "Granite, quartz, and natural stone in one Rogers showroom",
         paragraphs: [
           "[Granite](/stones/natural-granite) and [engineered quartz](/stones/engineered-quartz) are the two countertop materials Northwest Arkansas homeowners ask about most, and the Rogers showroom lets you compare them side by side. Granite brings one-of-a-kind natural variation and strong heat resistance; quartz is non-porous, never needs sealing, and stays consistent from slab to slab.",
-          "The same showroom carries [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). If you are still deciding, the [stone types compared](/knowledge/stone-types-compared) guide is a good place to start before your visit. We also fabricate [solid surface countertops](/solid-surface-countertops) for projects that call for a non-porous, repairable surface. For background on crystalline silica and how fabrication dust is controlled, read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication).",
+          "The same showroom carries [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). If you are still deciding, the [stone types compared](/knowledge/stone-types-compared) guide is a good place to start before your visit. We also fabricate [solid surface countertops](/solid-surface-countertops) for projects that call for a non-porous, repairable surface. For background on crystalline silica and how OSHA and NIOSH say fabrication dust should be controlled, read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication).",
         ],
       },
       {

@@ -12,6 +12,7 @@ import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import type { CityPageData } from '../data/cityPages';
 import SafetyCallout from './SafetyCallout';
+import WorkforceCallout from './WorkforceCallout';
 import { cityStyles } from './cityPageStyles';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -245,7 +246,8 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   </div>
                 </Reveal>
               ))}
-              {data.safetyCallout && <SafetyCallout className="mt-16 md:mt-20" />}
+              {data.workforceCallout && <WorkforceCallout className="mt-16 md:mt-20" />}
+              {data.safetyCallout && <SafetyCallout className={data.workforceCallout ? 'mt-8' : 'mt-16 md:mt-20'} />}
             </div>
           </section>
         )}

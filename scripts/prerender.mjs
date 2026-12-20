@@ -32,6 +32,7 @@ const SILICA_RELEASED = silicaGuideReleased();
 // Class strings shared with CityPageLayout so the prerendered snapshot paints
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
+const { WORKFORCE_LINKS } = await loadTsModule('src', 'data', 'workforce.ts');
 const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
 
@@ -464,6 +465,7 @@ function cityBodyHtml(city) {
     parts.push(`<h2 class="${h2}">${esc(section.heading)}</h2>`);
     for (const p of section.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(p)}</p>`);
   }
+  if (city.workforceCallout) parts.push(workforceCalloutHtml());
   if (city.safetyCallout) parts.push(safetyCalloutHtml());
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
@@ -520,6 +522,7 @@ function buildersBodyHtml() {
   parts.push(`<h2 class="${h2}">${esc(b.stepsHeading)}</h2>`);
   parts.push(`<ol>${b.steps.map((x) => `<li class="${c.sectionParagraph}"><strong>${esc(x.title)}</strong> ${esc(x.desc)}</li>`).join('')}</ol>`);
   parts.push(`<p class="${c.sectionParagraph}">Materials: ${b.materials.map((m) => `<a href="${m.link}" class="${c.inlineLink}">${esc(m.name)}</a>`).join(' · ')}</p>`);
+  parts.push(workforceCalloutHtml());
   parts.push(safetyCalloutHtml());
   parts.push(`<h2 class="${h2}">${esc(b.faqHeading)}</h2>`);
   for (const f of b.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
@@ -602,6 +605,13 @@ function commercialBodyHtml() {
 }
 
 // Owner-approved safety statement (claims.json), verbatim, once per page.
+// Owner-approved workforce statement (static twin of WorkforceCallout.tsx).
+function workforceCalloutHtml() {
+  const c = cityStyles;
+  const links = WORKFORCE_LINKS.map((l) => `<a href="${l.url}" rel="noopener" class="${c.inlineLink}">${esc(l.label)}</a>`).join(' · ');
+  return `<aside aria-label="Industry guidance"><p class="${c.sectionParagraph}">${esc(CLAIMS.workforceStatement)} Industry resources: ${links}</p></aside>`;
+}
+
 function safetyCalloutHtml(withGuideLink = true) {
   const c = cityStyles;
   const link = withGuideLink ? ` <a href="/knowledge/silica-silicosis-countertop-fabrication" class="${c.inlineLink}">Read our guide to silica, silicosis and countertop fabrication</a>` : '';
