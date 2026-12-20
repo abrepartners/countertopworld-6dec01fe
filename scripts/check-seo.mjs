@@ -7,7 +7,7 @@
 //   - it has a non-empty <title> and meta description
 //   - the URL is not the source of a vercel.json redirect
 // Across all pages: titles and descriptions are unique.
-// Also: every prerendered /areas/* route and /builders, /areas ship real body
+// Also: /areas/*, /stones/*, /builders, /areas and /commercial-countertops ship real body
 // content (non-empty #root) and every internal <a href> in that static HTML
 // points at a sitemap URL, a known redirect-free path, or a tel:/# link.
 // Exits 1 with a list of problems; read-only, writes nothing.
@@ -72,7 +72,7 @@ for (const p of paths) {
   if (desc) descs.set(desc, [...(descs.get(desc) || []), p]);
   if ((html.match(/<meta name="robots"[^>]*noindex/gi) || []).length) problems.push(`${p}: noindex on a sitemap URL`);
 
-  const mustHaveBody = p === '/areas' || p === '/builders' || p.startsWith('/areas/');
+  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p.startsWith('/areas/') || p.startsWith('/stones/');
   if (mustHaveBody) {
     // #root content up to the crawler <noscript> nav (or </body>).
     const start = html.indexOf('<div id="root">');

@@ -30,6 +30,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPostPage = lazy(() => import('./pages/BlogPost'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const ServiceAreasPage = lazy(() => import('./pages/ServiceAreas'));
+const CommercialCountertopsPage = lazy(() => import('./pages/CommercialCountertops'));
 const KnowledgeCenter = lazy(() => import('./pages/KnowledgeCenter'));
 const KnowledgePage = lazy(() => import('./pages/KnowledgePage'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -523,7 +524,7 @@ function Visit() {
   const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
-    { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm · Sat by appt', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
+    { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
     { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Sat 9am–1pm', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
   ];
   return (
@@ -811,6 +812,7 @@ export default function App() {
       <Route path="/stones/porcelain" element={<PorcelainPage />} />
       <Route path="/stones/soapstone-onyx" element={<SoapstoneOnyxPage />} />
       <Route path="/builders" element={<BuildersPage />} />
+      <Route path="/commercial-countertops" element={<CommercialCountertopsPage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/book" element={<BookShowroom />} />
       <Route path="/blog" element={<Blog />} />

@@ -24,6 +24,8 @@ async function loadTsModule(...pathFromRoot) {
 const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE } = await loadTsModule('src', 'data', 'cityPages.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
+const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
+const { commercialContent: COMMERCIAL, COMMERCIAL_PATH } = await loadTsModule('src', 'data', 'commercialContent.ts');
 // Class strings shared with CityPageLayout so the prerendered snapshot paints
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
@@ -31,53 +33,27 @@ const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
 
 const routes = [
-  {
-    path: '/stones/engineered-quartz',
-    title: 'Engineered Quartz Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to engineered quartz countertops in Arkansas. Care tips, cost ranges ($50-$150/sq ft), design ideas, and whether quartz is right for you.',
-    ogImage: '/materials/hero-engineered-quartz.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Engineered Quartz', path: '/stones/engineered-quartz' }],
-  },
-  {
-    path: '/stones/natural-granite',
-    title: 'Natural Granite Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to natural granite countertops in Arkansas. Care & sealing tips, pricing ($40-$200/sq ft), design ideas, and whether granite is right for you.',
-    ogImage: '/materials/hero-natural-granite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Natural Granite', path: '/stones/natural-granite' }],
-  },
-  {
-    path: '/stones/marble',
-    title: 'Marble Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to marble countertops in Arkansas. Honest care advice, pricing ($75-$250+/sq ft), design ideas, and whether marble is right for your home.',
-    ogImage: '/materials/hero-marble.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Marble', path: '/stones/marble' }],
-  },
-  {
-    path: '/stones/quartzite',
-    title: 'Quartzite Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to quartzite countertops in Arkansas. Care tips, pricing ($70-$200+/sq ft), design ideas, and whether quartzite is the right stone for you.',
-    ogImage: '/materials/hero-quartzite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Quartzite', path: '/stones/quartzite' }],
-  },
-  {
-    path: '/stones/porcelain',
-    title: 'Porcelain Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to porcelain countertops in Arkansas. Care tips, pricing ($60-$150/sq ft), design ideas, and whether porcelain slab surfaces are right for you.',
-    ogImage: '/materials/hero-porcelain.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Porcelain', path: '/stones/porcelain' }],
-  },
-  {
-    path: '/stones/soapstone-onyx',
-    title: 'Soapstone & Onyx Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to soapstone and onyx countertops in Arkansas. Care tips, pricing, design ideas, and whether these exotic stones are right for your home.',
-    ogImage: '/materials/hero-onyx.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Soapstone & Onyx', path: '/stones/soapstone-onyx' }],
-  },
+  // Material pages — head comes from src/data/stonePages.ts, the same
+  // fields StonePageLayout passes to applyPageHead (fixes the old mismatch
+  // between the prerendered and client-side titles).
+  ...Object.values(stonePages).map((st) => ({
+    path: `/stones/${st.slug}`,
+    title: st.metaTitle,
+    description: st.metaDescription,
+    ogImage: st.heroImage,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: st.title, path: `/stones/${st.slug}` }],
+  })),
   {
     path: '/builders',
     title: BUILDERS.metaTitle,
     description: BUILDERS.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Builders & Contractors', path: '/builders' }],
+  },
+  {
+    path: COMMERCIAL_PATH,
+    title: COMMERCIAL.metaTitle,
+    description: COMMERCIAL.metaDescription,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Commercial Countertops', path: COMMERCIAL_PATH }],
   },
   {
     path: '/designers',
@@ -361,6 +337,7 @@ const CRAWL_LINKS = [
   ['/stones/porcelain', 'Porcelain'],
   ['/stones/soapstone-onyx', 'Soapstone and Onyx'],
   ['/builders', 'Builders'],
+  ['/commercial-countertops', 'Commercial Countertops'],
   ['/designers', 'Designers'],
   ['/book', 'Book a Visit'],
   ['/knowledge', 'Knowledge Center'],
@@ -530,6 +507,71 @@ function buildersBodyHtml() {
   return parts.join('\n      ');
 }
 
+
+// Static, crawlable HTML for a material page. Mirrors every StonePageLayout
+// tab panel (the app renders all panels in the DOM too) plus the local block.
+function stoneBodyHtml(st) {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const p = (html) => `<p class="${c.sectionParagraph}">${html}</p>`;
+  const cards = (list) => list.map((x) => `<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`).join('');
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(st.tag)}</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(st.title)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(st.subtitle)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(st.overview.heading)}</h2>`, p(esc(st.overview.intro)), cards(st.overview.cards));
+  if (st.overview.brandsTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.overview.brandsTitle)}</h3>`);
+  if (st.overview.brandsText) parts.push(p(esc(st.overview.brandsText)));
+  parts.push(`<h2 class="${h2}">Care &amp; Maintenance</h2>`, p(esc(st.care.highlight)));
+  for (const sec of st.care.sections) {
+    parts.push(`<h3 class="${c.faqQuestion}">${esc(sec.title)}</h3>`);
+    parts.push(typeof sec.content === 'string' ? p(esc(sec.content)) : `<ul>${sec.content.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);
+  }
+  if (st.care.bottomHighlight) parts.push(p(esc(st.care.bottomHighlight)));
+  parts.push(`<h2 class="${h2}">Cost Guide</h2>`, p(st.cost.intro), cards(st.cost.factors));
+  parts.push(`<table><thead><tr>${st.cost.tableHeaders.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.cost.tableRows.map((r) => `<tr>${r.cells.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+  if (st.cost.footnote) parts.push(p(esc(st.cost.footnote)));
+  parts.push(p(esc(st.cost.highlight)));
+  parts.push(`<h2 class="${h2}">Design Inspiration</h2>`, p(esc(st.design.intro)), cards(st.design.cards));
+  if (st.design.listTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.design.listTitle)}</h3>`);
+  if (st.design.listItems) parts.push(`<ul>${st.design.listItems.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);
+  parts.push(`<h2 class="${h2}">${esc(st.fit.heading)}</h2>`);
+  const fitCards = st.fit.sections ? st.fit.sections.flatMap((x) => x.cards) : (st.fit.cards || []);
+  for (const fc of fitCards) parts.push(`<h3 class="${c.faqQuestion}">${esc(fc.title)}</h3><ul>${fc.items.map((i) => `<li class="${c.faqAnswer}">${esc(i)}</li>`).join('')}</ul>`);
+  parts.push(p(esc(st.fit.highlight)));
+  parts.push(`<h2 class="${h2}">Frequently Asked Questions</h2>`);
+  for (const f of st.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.question)}</h3><p class="${c.faqAnswer}">${esc(f.answer)}</p>`);
+  if (st.local) {
+    parts.push(`<h2 class="${h2}">${esc(st.local.heading)}</h2>`);
+    for (const para of st.local.paragraphs) parts.push(p(inline(para)));
+  }
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Bryant / Little Rock: <a href="tel:+15014818117" class="${c.inlineLink}">(501) 481-8117</a> · Rogers / NWA: <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a> · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for /commercial-countertops.
+function commercialBodyHtml() {
+  const c = cityStyles;
+  const k = COMMERCIAL;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(k.kicker)}</p>`, `<h1 class="${c.h1}">${esc(k.h1)}</h1>`, `<p class="${c.heroParagraph}">${esc(k.intro)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.projectTypesHeading)}</h2>`);
+  for (const t of k.projectTypes) parts.push(`<h3 class="${c.faqQuestion}">${esc(t.title)}</h3><p class="${c.faqAnswer}">${esc(t.desc)}</p>`);
+  for (const sec of k.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(para)}</p>`);
+  }
+  parts.push(`<h2 class="${h2}">${esc(k.locationsHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.locationsIntro)}</p>`);
+  for (const l of k.locations) parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(l.name)}</strong> · ${esc(l.address)} · ${esc(l.hours)} · <a href="${l.phoneHref}" class="${c.inlineLink}">${esc(l.phone)}</a> · <a href="${l.areaPath}" class="${c.inlineLink}">About this location</a></p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.faqHeading)}</h2>`);
+  for (const f of k.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.ctaHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.ctaText)} <a href="/builders" class="${c.inlineLink}">Contractor form</a> · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
 function render(route) {
   let html = template;
 
@@ -625,6 +667,40 @@ function render(route) {
       /<div id="root">\s*<\/div>/,
       `<div id="root">\n      ${cityBodyHtml(city)}\n    </div>`
     );
+  }
+
+  const stoneSlug = route.path.startsWith('/stones/') ? route.path.slice('/stones/'.length) : null;
+  const stone = stoneSlug ? stonePages[stoneSlug] : null;
+  if (stone) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: stone.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    };
+    // StonePageLayout removes this id before injecting its own copy.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${stoneBodyHtml(stone)}\n    </div>`);
+  }
+
+  if (route.path === COMMERCIAL_PATH) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: COMMERCIAL.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    };
+    const svcSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Commercial Countertop Fabrication and Installation',
+      serviceType: 'Commercial Stone Countertop Fabrication and Installation',
+      url: ORIGIN + COMMERCIAL_PATH,
+      provider: [{ '@id': `${ORIGIN}/#rogers` }, { '@id': `${ORIGIN}/#bryant` }],
+      areaServed: { '@type': 'State', name: 'Arkansas' },
+      description: COMMERCIAL.intro,
+    };
+    // CommercialCountertops.tsx removes these ids before injecting its own.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="commercial-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="commercial-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${commercialBodyHtml()}\n    </div>`);
   }
 
   if (route.path === '/areas') {

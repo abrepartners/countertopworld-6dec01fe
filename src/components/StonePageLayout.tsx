@@ -58,9 +58,32 @@ export interface StonePageData {
     highlight: string;
   };
   faq: FAQItem[];
+  // Always-visible section below the tabs: where to see the material in
+  // Arkansas and related builder/commercial pages. Paragraphs support inline
+  // links written as [label](/path).
+  local?: { heading: string; paragraphs: string[] };
 }
 
 /* ── Sub-components (Mythic Dark) ─────────────────── */
+
+// Render [label](/path) inline links as router Links.
+function InlineLinks({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} to={m[2]} className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors">
+        {m[1]}
+      </Link>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 function FAQAccordion({ items }: { items: FAQItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -193,6 +216,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
     });
 
     // Inject FAQ structured data for AEO/SEO
+    document.getElementById('faq-schema-ssr')?.remove();
     const existingScript = document.getElementById('faq-schema');
     if (existingScript) existingScript.remove();
     const script = document.createElement('script');
@@ -389,6 +413,15 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
             <FAQAccordion items={data.faq} />
         </div>
       </main>
+
+      {data.local && (
+        <section aria-labelledby="stone-local-heading" className="max-w-[900px] mx-auto px-6 pb-16">
+          <h2 id="stone-local-heading" className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">{data.local.heading}</h2>
+          {data.local.paragraphs.map((p, i) => (
+            <p key={i} className="text-[15px] text-cool-gray font-light leading-relaxed mb-4 last:mb-0"><InlineLinks text={p} /></p>
+          ))}
+        </section>
+      )}
 
       {/* CTA */}
       <section className="bg-granite text-vein-white py-16 px-6 text-center border-t border-stone-gold/15">

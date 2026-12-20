@@ -35,10 +35,10 @@ const SHOWROOMS = {
   },
   rogers: {
     name: "Rogers Showroom — Northwest Arkansas",
-    address: "1706 Commerce Dr, Rogers, AR 72756",
+    address: "1706 W Commerce Dr, Rogers, AR 72756",
     phone: "(479) 900-9119",
-    hours: "Mon–Fri 8am–5pm · Sat by appt",
-    mapQuery: "Countertop+World,1706+Commerce+Dr,Rogers,AR+72756",
+    hours: "Mon–Fri 8am–5pm",
+    mapQuery: "Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756",
   },
 };
 
@@ -104,7 +104,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "For Little Rock designers, builders, and commercial work",
         paragraphs: [
           "Little Rock has the deepest bench of designers, custom builders, and commercial general contractors in Arkansas, and much of our production capacity exists to serve them. We are members of the Home Builders Association of Greater Little Rock, a CBUSA vendor, and BBB Accredited. For projects that spec a brand by name, we hold six manufacturer certifications: Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec. Certified fabrication is what keeps those manufacturer warranties intact.",
-          "For commercial and multifamily work, in-house capacity is the whole story. Because our saws, routers, and install crews are ours, we can hold a construction schedule without waiting on a third party. Multi-unit and phased projects are quoted and sequenced against your timeline, not ours.",
+          "For commercial and multifamily work, in-house capacity is the whole story. Because our saws, routers, and install crews are ours, we can hold a construction schedule without waiting on a third party. Multi-unit and phased projects are quoted and sequenced against your timeline, not ours. See [commercial countertop fabrication](/commercial-countertops) for how commercial projects run.",
         ],
       },
       {
@@ -233,8 +233,9 @@ export const cityPages: Record<string, CityPageData> = {
     driveTime: "You're already here",
     // PROJECT SLOT: owner-confirmed Rogers project here.
     // NOTE: /areas/rogers is the only city page with existing GSC rankings
-    // (1,491 impressions, pos 9). Hero, localContext, meta, and FAQ are kept
-    // exactly as they ranked; sections below are additive only.
+    // (1,491 impressions, pos 9). Hero, localContext, and meta are kept
+    // exactly as they ranked; sections below are additive only. FAQ edits
+    // Weekday hours only; one commercial FAQ added.
     sections: [
       {
         heading: "A working fabrication shop, not a satellite office",
@@ -250,6 +251,36 @@ export const cityPages: Record<string, CityPageData> = {
           "The shop also runs a full OSHA silica program on every shift, with air monitoring, wet cutting, engineering controls, and PPE, and we are building a US Department of Labor Registered Apprenticeship Program to train fabricators here in Arkansas.",
         ],
       },
+      // Added 2026-12-20 (NWA keyword work): distinct, verifiable Rogers
+      // content. No counts, prices, turnaround or Saturday hours here.
+      {
+        heading: "Granite, quartz, and natural stone in one Rogers showroom",
+        paragraphs: [
+          "[Granite](/stones/natural-granite) and [engineered quartz](/stones/engineered-quartz) are the two countertop materials Northwest Arkansas homeowners ask about most, and the Rogers showroom lets you compare them side by side. Granite brings one-of-a-kind natural variation and strong heat resistance; quartz is non-porous, never needs sealing, and stays consistent from slab to slab.",
+          "The same showroom carries [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). If you are still deciding, the [stone types compared](/knowledge/stone-types-compared) guide is a good place to start before your visit.",
+        ],
+      },
+      {
+        heading: "Choosing the actual slab, not a sample",
+        paragraphs: [
+          "People searching for a stone or slab supplier in Northwest Arkansas usually want to see full slabs before they commit. In Rogers you can walk the slab yard, compare natural stone and quartz in person, and choose the exact slab for your project. That slab is then digitally templated to your cabinets, cut and edge-profiled in our Rogers shop, and installed by our NWA crew.",
+          "Bring what you have to the visit: rough dimensions, a cabinet plan, photos of the space, or a cabinet door or flooring sample if you are matching colors. The more we can see, the more useful the visit is.",
+        ],
+      },
+      {
+        heading: "Builders, general contractors, and commercial projects",
+        paragraphs: [
+          "The Rogers shop fabricates for Northwest Arkansas builders on single-family, spec, and multi-unit work. We are members of the Northwest Arkansas Home Builders Association and a CBUSA vendor. See the [builder and contractor program](/builders) for how builder accounts work.",
+          "For general contractors on commercial work, including multifamily, medical offices, restaurants, retail, and hospitality, see [commercial countertop fabrication](/commercial-countertops). Multi-unit and phased projects are sequenced against your construction schedule.",
+        ],
+      },
+      {
+        heading: "Visiting the Rogers showroom",
+        paragraphs: [
+          "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book) online.",
+          "The Rogers crew also installs in [Bentonville](/areas/bentonville), [Springdale](/areas/springdale), [Fayetteville](/areas/fayetteville), and the surrounding Benton and Washington County communities.",
+        ],
+      },
     ],
     nearbyAreas: [
       { name: "Bentonville", slug: "bentonville" },
@@ -259,7 +290,7 @@ export const cityPages: Record<string, CityPageData> = {
     faq: [
       {
         q: "Where is Countertop World in Rogers?",
-        a: "We're at 1706 Commerce Dr in Rogers — an 18,700 sq ft facility with 1,000+ slabs on-site. Easy access from I-49 and Highway 71B.",
+        a: "We're at 1706 W Commerce Dr in Rogers — an 18,700 sq ft facility with 1,000+ slabs on-site. Easy access from I-49 and Highway 71B.",
       },
       {
         q: "Is the Rogers location new?",
@@ -267,7 +298,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "What hours is the Rogers showroom open?",
-        a: "Monday through Friday 8am–5pm. Saturday visits available by appointment. Call (479) 900-9119 to schedule.",
+        a: "Monday through Friday, 8am–5pm. Call (479) 900-9119 to schedule a visit.",
       },
       {
         q: "Do you install countertops throughout NWA?",
@@ -279,7 +310,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Where is Countertop World's NWA showroom?",
-        a: "Our Northwest Arkansas showroom is at 1706 Commerce Dr, Rogers, AR 72756. We're open Monday–Friday 8am–5pm and Saturday 9am–1pm. The showroom features full stone slabs, edge profile samples, and finish comparisons. Call (479) 900-9119 to schedule a visit.",
+        a: "Our Northwest Arkansas showroom is at 1706 W Commerce Dr, Rogers, AR 72756. We're open Monday–Friday, 8am–5pm. The showroom features full stone slabs, edge profile samples, and finish comparisons. Call (479) 900-9119 to schedule a visit.",
       },
       {
         q: "What countertop materials are popular in Northwest Arkansas?",
@@ -288,6 +319,10 @@ export const cityPages: Record<string, CityPageData> = {
       {
         q: "Do you work with NWA builders and contractors?",
         a: "Yes. We partner with Northwest Arkansas builders and general contractors on new construction, spec homes, and multi-family developments. Our builder program offers volume pricing, priority scheduling, a 5 to 10 business day turnaround, and phased delivery for multi-unit projects. Contact us at (479) 900-9119 for builder pricing.",
+      },
+      {
+        q: "Do you fabricate commercial countertops in Northwest Arkansas?",
+        a: "Yes. From the Rogers shop we fabricate and install countertops for general contractors on multifamily, medical office, restaurant, retail, and hospitality projects across Northwest Arkansas, with phased delivery to match the construction schedule. Call (479) 900-9119 to discuss a bid.",
       },
       {
         q: "What makes Countertop World different from other NWA countertop shops?",

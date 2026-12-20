@@ -57,6 +57,15 @@ export default function BuildersPage() {
 
   useEffect(() => { setLoaded(true); }, []);
 
+  // Deep links such as /builders#builder-contact (used by the commercial
+  // page) land on the form. Runs after applyPageHead's scroll-to-top.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     const cleanupHead = applyPageHead({
       title: content.metaTitle,
@@ -101,7 +110,7 @@ export default function BuildersPage() {
         name: 'Countertop World',
         address: [
           { '@type': 'PostalAddress', streetAddress: '26096 Interstate 30', addressLocality: 'Bryant', addressRegion: 'AR', postalCode: '72022' },
-          { '@type': 'PostalAddress', streetAddress: '1706 Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
+          { '@type': 'PostalAddress', streetAddress: '1706 W Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
         ],
         telephone: ['(501) 481-8117', '(479) 900-9119'],
         url: 'https://countertopworldar.com/builders',
@@ -241,6 +250,7 @@ export default function BuildersPage() {
               <div className="text-center mb-16 md:mb-20">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Services</p>
                 <h2 id="services-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">{content.servicesHeading}</h2>
+                <p className="text-[14px] text-cool-gray font-light mt-4">General contractor on a commercial build? See <Link to="/commercial-countertops" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 transition-colors">commercial countertop fabrication</Link>.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {services.map((s, i) => (
@@ -453,7 +463,7 @@ export default function BuildersPage() {
               {SERVICE_REGIONS.map((region) => (
                 <div key={region.key}>
                   <h3 className="font-display text-[20px] text-vein-white font-medium tracking-tight mb-1">{region.name}</h3>
-                  <p className="text-[12px] text-cool-gray/70 font-light mb-5">{region.showroom}</p>
+                  <p className="text-[12px] text-cool-gray font-light mb-5">{region.showroom}</p>
                   <ul className="flex flex-wrap gap-3 list-none p-0 m-0">
                     {allCities.filter((c) => c.region === region.key).map((city) => (
                       <li key={city.slug}>
@@ -485,7 +495,7 @@ export default function BuildersPage() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
+                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756' },
                   { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', hours: 'Mon-Fri 8am-5pm / Sat 9am-1pm', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
                 ].map((loc, idx) => (
                   <article key={idx} className="border border-stone-gold/10 rounded-[12px] overflow-hidden group hover:border-stone-gold/25 transition-all duration-500 bg-granite">

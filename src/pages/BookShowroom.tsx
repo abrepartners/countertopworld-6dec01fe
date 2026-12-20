@@ -33,7 +33,7 @@ const CALENDARS = {
     id: 'nr2uPqa8ofKqFcSXjhsN',
     title: 'Rogers · With David',
     hours: 'By appointment',
-    address: '1706 Commerce Dr, Rogers, AR 72756',
+    address: '1706 W Commerce Dr, Rogers, AR 72756',
   },
 } as const satisfies Record<string, CalConfig>;
 
