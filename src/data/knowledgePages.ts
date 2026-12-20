@@ -1,4 +1,5 @@
 import claims from '@/data/claims.json';
+import { silicaGuide, silicaGuideReleased, SILICA_GUIDE_RELEASE, SILICA_GUIDE_SOURCES } from './silicaGuide';
 export interface KnowledgePage {
   slug: string;
   title: string;
@@ -7,8 +8,16 @@ export interface KnowledgePage {
   publishDate: string;
   updatedDate?: string;
   readTime: string;
-  heroImage: string;
-  heroImageAlt: string;
+  // Optional: text-only guides (no photo) omit the hero image.
+  heroImage?: string;
+  heroImageAlt?: string;
+  // Optional fields used by reviewed safety content (silicaGuide.ts).
+  ogImage?: string;
+  noindex?: boolean;
+  draftNotice?: string;
+  safetyCallout?: boolean;
+  reviewedOn?: string;
+  sources?: { title: string; publisher: string; url: string; note?: string }[];
   excerpt: string;
   category: 'pillar' | 'cluster';
   pillarSlug?: string;
@@ -1717,6 +1726,17 @@ export const knowledgePages: KnowledgePage[] = [
       { title: 'What Countertops Cost in Arkansas (2026)', href: '/blog/countertop-cost-arkansas-2026' },
       { title: 'Schedule a Consultation', href: '/book' },
     ],
+  },
+  // Phase 4 safety guide. Ships as a noindex draft until its release gate
+  // (src/data/silicaGuide.ts) is passed by people who reviewed the sources.
+  {
+    ...silicaGuide,
+    ogImage: 'https://countertopworldar.com/og/knowledge.png',
+    noindex: !silicaGuideReleased(),
+    draftNotice: silicaGuideReleased() ? undefined : 'Draft for review: the sources and safety content on this page have not yet been verified for publication.',
+    reviewedOn: silicaGuideReleased() ? SILICA_GUIDE_RELEASE.reviewedOn : undefined,
+    sources: SILICA_GUIDE_SOURCES,
+    safetyCallout: true,
   },
 ];
 

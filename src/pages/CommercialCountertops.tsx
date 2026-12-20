@@ -4,6 +4,7 @@ import { ArrowRight, MapPin, Phone, Clock } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { commercialContent as c, COMMERCIAL_PATH } from '../data/commercialContent';
 import SiteFooter from '../components/SiteFooter';
+import SafetyCallout from '../components/SafetyCallout';
 
 const SITE = 'https://countertopworldar.com';
 const linkCls = 'text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors';
@@ -106,6 +107,8 @@ export default function CommercialCountertops() {
             ))}
           </section>
         ))}
+
+        <SafetyCallout className="mb-16" />
 
         <section aria-labelledby="locations-heading" className="mb-16">
           <h2 id="locations-heading" className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-4 text-vein-white">{c.locationsHeading}</h2>

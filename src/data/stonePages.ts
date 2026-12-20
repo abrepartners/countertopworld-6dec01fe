@@ -112,7 +112,8 @@ export const stonePages: Record<string, StonePageData> = {
       "Countertop World fabricates and installs engineered quartz countertops for kitchens, baths, and commercial interiors. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
       "We hold manufacturer certifications from Cambria, Caesarstone, and Silestone, along with Dekton, Neolith, and Lapitec. If your designer or builder has specified one of those brands by name, certified fabrication is what keeps the manufacturer warranty intact.",
       "Quartz is consistent from slab to slab, which makes it a practical choice when tops need to match across a subdivision, an apartment building, or a run of commercial spaces. See our [builder and contractor program](/builders) and [commercial countertop fabrication](/commercial-countertops) for how those projects are scheduled.",
-      "Our technicians digitally template after cabinets are set, the tops are cut and edge-profiled in our own shop, and our crew installs them. Comparing options? Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) and [granite vs. quartz](/blog/granite-vs-quartz-countertops-arkansas), or see [natural granite](/stones/natural-granite)."
+      "Our technicians digitally template after cabinets are set, the tops are cut and edge-profiled in our own shop, and our crew installs them. Comparing options? Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) and [granite vs. quartz](/blog/granite-vs-quartz-countertops-arkansas), or see [natural granite](/stones/natural-granite) and [solid surface countertops](/solid-surface-countertops).",
+      "Some manufacturers now offer quartz-style surfaces with reduced crystalline silica content. If that matters for your project, ask which documented options we can quote, and read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication)."
     ]
   },
 },
@@ -510,7 +511,8 @@ export const stonePages: Record<string, StonePageData> = {
     "heading": "Porcelain countertops for homes and commercial spaces",
     "paragraphs": [
       "We hold manufacturer certifications from Dekton, Neolith, and Lapitec, the porcelain and sintered-stone brands we carry. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
-      "Porcelain's durability makes it a common choice for restaurants, hospitality, and retail as well as modern kitchens and outdoor spaces. See [commercial countertop fabrication](/commercial-countertops) and our [builder and contractor program](/builders), or read about [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas)."
+      "Porcelain's durability makes it a common choice for restaurants, hospitality, and retail as well as modern kitchens and outdoor spaces. See [commercial countertop fabrication](/commercial-countertops) and our [builder and contractor program](/builders), or read about [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas).",
+      "Porcelain and sintered surfaces can contain crystalline silica, and cutting them creates dust that needs to be controlled during fabrication. Our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication) explains what to ask about any material."
     ]
   },
 },

@@ -7,12 +7,21 @@
 //   - it has a non-empty <title> and meta description
 //   - the URL is not the source of a vercel.json redirect
 // Across all pages: titles and descriptions are unique.
-// Also: /areas/*, /stones/*, /builders, /areas and /commercial-countertops ship real body
+// Also: /areas/*, /stones/*, /builders, /areas, /commercial-countertops and the
+// /solid-surface-countertops and the silica guide (once released) ship real body
 // content (non-empty #root) and every internal <a href> in that static HTML
 // points at a sitemap URL, a known redirect-free path, or a tel:/# link.
 // Exits 1 with a list of problems; read-only, writes nothing.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { transform } from 'esbuild';
+
+// The silica guide is prerendered but kept out of the sitemap (noindex) until
+// its release gate passes; links to it are valid only while that holds.
+const guideSrc = readFileSync(join(import.meta.dirname, '..', 'src', 'data', 'silicaGuide.ts'), 'utf-8');
+const { code: guideJs } = await transform(guideSrc, { loader: 'ts', format: 'esm' });
+const { SILICA_GUIDE_PATH, silicaGuideReleased } = await import('data:text/javascript;base64,' + Buffer.from(guideJs).toString('base64'));
+const GATED_PATHS = new Set(silicaGuideReleased() ? [] : [SILICA_GUIDE_PATH]);
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
@@ -72,7 +81,7 @@ for (const p of paths) {
   if (desc) descs.set(desc, [...(descs.get(desc) || []), p]);
   if ((html.match(/<meta name="robots"[^>]*noindex/gi) || []).length) problems.push(`${p}: noindex on a sitemap URL`);
 
-  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p.startsWith('/areas/') || p.startsWith('/stones/');
+  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p === '/solid-surface-countertops' || p === '/knowledge/silica-silicosis-countertop-fabrication' || p.startsWith('/areas/') || p.startsWith('/stones/');
   if (mustHaveBody) {
     // #root content up to the crawler <noscript> nav (or </body>).
     const start = html.indexOf('<div id="root">');
@@ -84,6 +93,10 @@ for (const p of paths) {
       if (/^(tel:|mailto:|https?:|#)/.test(href)) continue;
       const clean = href.split('#')[0] || '/';
       if (redirectSources.has(clean)) problems.push(`${p}: static link to redirecting path ${href}`);
+      else if (GATED_PATHS.has(clean)) {
+        const gated = join(DIST, clean.slice(1), 'index.html');
+        if (!existsSync(gated) || !/<meta name="robots" content="noindex/.test(readFileSync(gated, 'utf-8'))) problems.push(`${p}: gated link ${href} is not a prerendered noindex page`);
+      }
       else if (!pathSet.has(clean)) problems.push(`${p}: static link to non-sitemap path ${href}`);
     }
   }

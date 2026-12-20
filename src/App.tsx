@@ -31,6 +31,7 @@ const BlogPostPage = lazy(() => import('./pages/BlogPost'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const ServiceAreasPage = lazy(() => import('./pages/ServiceAreas'));
 const CommercialCountertopsPage = lazy(() => import('./pages/CommercialCountertops'));
+const SolidSurfacePage = lazy(() => import('./pages/SolidSurface'));
 const KnowledgeCenter = lazy(() => import('./pages/KnowledgeCenter'));
 const KnowledgePage = lazy(() => import('./pages/KnowledgePage'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -813,6 +814,7 @@ export default function App() {
       <Route path="/stones/soapstone-onyx" element={<SoapstoneOnyxPage />} />
       <Route path="/builders" element={<BuildersPage />} />
       <Route path="/commercial-countertops" element={<CommercialCountertopsPage />} />
+      <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/book" element={<BookShowroom />} />
       <Route path="/blog" element={<Blog />} />

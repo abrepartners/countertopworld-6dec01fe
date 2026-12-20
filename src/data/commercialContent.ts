@@ -12,6 +12,8 @@
 //   - phased delivery / sequenced against your timeline: Little Rock copy
 //   - reserved slab lots + digital vein matching: Builders FAQ
 //   - certifications and associations: city pages
+// No company-specific safety-program claims here; the section links to the
+// general silica guide.
 // Deliberately NOT stated: inventory counts, turnaround times, prices,
 // response-time promises, or "no subcontractors". Keep it that way unless
 // the claim is approved in src/data/claims.json first.
@@ -52,11 +54,13 @@ export const commercialContent = {
       paragraphs: [
         'We fabricate [engineered quartz](/stones/engineered-quartz), [granite](/stones/natural-granite), [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). Send the specification sheet with your bid request, or bring the design team to either showroom to select slabs in person.',
         'We hold manufacturer certifications from Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec. When a project specifies one of those brands by name, certified fabrication is what keeps the manufacturer warranty intact.',
+        'We also fabricate [solid surface countertops](/solid-surface-countertops); send the specification sheet and we will confirm the options. Specifying a reduced-crystalline-silica product? Include the product name and its safety data sheet, and see our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication).',
       ],
     },
     {
       heading: 'Safety and industry memberships',
       paragraphs: [
+        'Fabricating stone, quartz, and porcelain creates respirable crystalline silica dust, which OSHA regulates. Our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication) explains the hazard and how OSHA and NIOSH say it should be controlled.',
         'We are members of the Northwest Arkansas Home Builders Association and the Home Builders Association of Greater Little Rock, a CBUSA vendor, and BBB Accredited.',
       ],
     },

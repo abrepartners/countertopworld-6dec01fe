@@ -29,6 +29,7 @@ export default function SiteFooter() {
             <li><Link to="/stones/quartzite" className="hover:text-vein-white transition-colors no-underline">Quartzite</Link></li>
             <li><Link to="/stones/porcelain" className="hover:text-vein-white transition-colors no-underline">Porcelain</Link></li>
             <li><Link to="/stones/soapstone-onyx" className="hover:text-vein-white transition-colors no-underline">Soapstone &amp; Onyx</Link></li>
+            <li><Link to="/solid-surface-countertops" className="hover:text-vein-white transition-colors no-underline">Solid Surface</Link></li>
             <li><Link to="/builders" className="hover:text-vein-white transition-colors no-underline">Builders</Link></li>
             <li><Link to="/commercial-countertops" className="hover:text-vein-white transition-colors no-underline">Commercial</Link></li>
             <li><Link to="/designers" className="hover:text-vein-white transition-colors no-underline">Designers</Link></li>

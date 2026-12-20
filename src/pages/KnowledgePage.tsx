@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronRight, ChevronDown, Clock, Calendar } fro
 import { applyPageHead } from '../lib/pageHead';
 import { getKnowledgePageBySlug } from '../data/knowledgePages';
 import SiteFooter from '../components/SiteFooter';
+import SafetyCallout from '../components/SafetyCallout';
 
 function PageFAQ({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -38,9 +39,22 @@ export default function KnowledgePage() {
       title: page.metaTitle,
       description: page.metaDescription,
       path: `/knowledge/${page.slug}`,
-      ogImage: `https://countertopworldar.com/og/knowledge-${page.slug}.png`,
+      ogImage: page.ogImage ?? `https://countertopworldar.com/og/knowledge-${page.slug}.png`,
       ogType: 'article',
     });
+
+    // Draft pages (e.g. safety content awaiting source review) stay out of
+    // search results until their release gate is passed.
+    let robots: HTMLMetaElement | null = null;
+    if (page.noindex) {
+      robots = document.createElement('meta');
+      robots.name = 'robots';
+      robots.content = 'noindex, follow';
+      document.head.appendChild(robots);
+    }
+    // Prerendered copies (only some guides have them) are replaced below.
+    document.getElementById('knowledge-schema-ssr')?.remove();
+    document.getElementById('knowledge-robots-ssr')?.remove();
 
     const script = document.createElement('script');
     script.type = 'application/ld+json';
@@ -51,12 +65,13 @@ export default function KnowledgePage() {
         '@type': 'Article',
         headline: page.title,
         description: page.metaDescription,
-        image: page.heroImage.startsWith('http') ? page.heroImage : `https://countertopworldar.com${page.heroImage}`,
+        ...(page.heroImage ? { image: page.heroImage.startsWith('http') ? page.heroImage : `https://countertopworldar.com${page.heroImage}` } : {}),
         datePublished: page.publishDate,
         dateModified: page.updatedDate || page.publishDate,
         author: { '@type': 'Organization', name: 'Countertop World', url: 'https://countertopworldar.com/' },
         publisher: { '@type': 'Organization', name: 'Countertop World', url: 'https://countertopworldar.com/' },
         mainEntityOfPage: `https://countertopworldar.com/knowledge/${page.slug}`,
+        ...(page.sources && page.sources.length ? { citation: page.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: s.publisher })) } : {}),
       },
     ];
     if (page.faq && page.faq.length > 0) {
@@ -73,7 +88,7 @@ export default function KnowledgePage() {
     script.textContent = JSON.stringify(schemaData);
     document.head.appendChild(script);
 
-    return () => { cleanup(); script.remove(); };
+    return () => { cleanup(); script.remove(); robots?.remove(); };
   }, [page]);
 
   if (!page) return <Navigate to="/knowledge" replace />;
@@ -110,14 +125,22 @@ export default function KnowledgePage() {
             <span className="text-stone-gold/20">·</span>
             <span className="flex items-center gap-1.5"><Clock size={13} /> {page.readTime}</span>
           </div>
+          {page.reviewedOn && (
+            <p className="text-[12px] text-cool-gray mt-3">Sources reviewed {new Date(page.reviewedOn + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+          )}
+          {page.draftNotice && (
+            <p role="note" className="text-[13px] text-vein-white bg-stone-gold/10 border border-stone-gold/30 rounded-[6px] px-4 py-3 mt-6">{page.draftNotice}</p>
+          )}
         </div>
       </header>
 
-      <div className="px-6 mb-12">
-        <div className="max-w-[720px] mx-auto aspect-[2/1] rounded-[12px] overflow-hidden border border-stone-gold/10">
-          <img src={page.heroImage} alt={page.heroImageAlt} className="w-full h-full object-cover brightness-[0.6]" loading="eager" />
+      {page.heroImage && (
+        <div className="px-6 mb-12">
+          <div className="max-w-[720px] mx-auto aspect-[2/1] rounded-[12px] overflow-hidden border border-stone-gold/10">
+            <img src={page.heroImage} alt={page.heroImageAlt} className="w-full h-full object-cover brightness-[0.6]" loading="eager" />
+          </div>
         </div>
-      </div>
+      )}
 
       <main className="max-w-[720px] mx-auto px-6 pb-20">
         <div className="text-[16px] text-cool-gray/80 font-light leading-relaxed italic mb-12 border-l-2 border-stone-gold/20 pl-6">
@@ -134,10 +157,27 @@ export default function KnowledgePage() {
           </section>
         ))}
 
+        {page.safetyCallout && <SafetyCallout showGuideLink={false} className="mt-12" />}
+
         {page.faq && page.faq.length > 0 && (
           <section className="mt-16">
             <h2 className="font-display text-[clamp(1.3rem,3vw,1.8rem)] font-light tracking-tight text-vein-white mb-2">Frequently Asked Questions</h2>
             <PageFAQ items={page.faq} />
+          </section>
+        )}
+
+        {page.sources && page.sources.length > 0 && (
+          <section className="mt-16" aria-labelledby="guide-sources-heading">
+            <h2 id="guide-sources-heading" className="font-display text-[clamp(1.3rem,3vw,1.8rem)] font-light tracking-tight text-vein-white mb-4">Sources</h2>
+            <ul className="list-none p-0 m-0 grid gap-3">
+              {page.sources.map((s) => (
+                <li key={s.url} className="text-[14px] text-cool-gray font-light leading-relaxed">
+                  <a href={s.url} className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/40 transition-colors">{s.title}</a>
+                  {' '}<span>({s.publisher})</span>
+                  {s.note && <span className="block text-[13px]">{s.note}</span>}
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

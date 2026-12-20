@@ -21,6 +21,8 @@ export type CityPageData = {
   localContext: string;
   driveTime: string;
   sections: CitySection[];
+  // Owner-approved safety callout (claims.json safetyStatement); Rogers and Bryant only.
+  safetyCallout?: boolean;
   nearbyAreas: { name: string; slug: string }[];
   faq: { q: string; a: string }[];
 };
@@ -149,6 +151,7 @@ export const cityPages: Record<string, CityPageData> = {
   },
   bryant: {
     slug: "bryant",
+    safetyCallout: true,
     cityName: "Bryant",
     region: "central",
     nearestShowroom: SHOWROOMS.bryant,
@@ -219,6 +222,7 @@ export const cityPages: Record<string, CityPageData> = {
   },
   rogers: {
     slug: "rogers",
+    safetyCallout: true,
     cityName: "Rogers",
     region: "nwa",
     nearestShowroom: SHOWROOMS.rogers,
@@ -257,7 +261,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "Granite, quartz, and natural stone in one Rogers showroom",
         paragraphs: [
           "[Granite](/stones/natural-granite) and [engineered quartz](/stones/engineered-quartz) are the two countertop materials Northwest Arkansas homeowners ask about most, and the Rogers showroom lets you compare them side by side. Granite brings one-of-a-kind natural variation and strong heat resistance; quartz is non-porous, never needs sealing, and stays consistent from slab to slab.",
-          "The same showroom carries [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). If you are still deciding, the [stone types compared](/knowledge/stone-types-compared) guide is a good place to start before your visit.",
+          "The same showroom carries [quartzite](/stones/quartzite), [marble](/stones/marble), [porcelain](/stones/porcelain), and [soapstone and onyx](/stones/soapstone-onyx). If you are still deciding, the [stone types compared](/knowledge/stone-types-compared) guide is a good place to start before your visit. We also fabricate [solid surface countertops](/solid-surface-countertops) for projects that call for a non-porous, repairable surface. For background on crystalline silica and how fabrication dust is controlled, read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication).",
         ],
       },
       {

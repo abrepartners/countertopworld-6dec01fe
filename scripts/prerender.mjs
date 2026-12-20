@@ -26,6 +26,9 @@ const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersConten
 const BUILDERS = getBuildersContent(CLAIMS);
 const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
 const { commercialContent: COMMERCIAL, COMMERCIAL_PATH } = await loadTsModule('src', 'data', 'commercialContent.ts');
+const { servicePages: SERVICE_PAGES, SERVICE_LOCATIONS } = await loadTsModule('src', 'data', 'servicePages.ts');
+const { silicaGuide: SILICA, SILICA_GUIDE_PATH, SILICA_GUIDE_SOURCES, SILICA_GUIDE_RELEASE, silicaGuideReleased } = await loadTsModule('src', 'data', 'silicaGuide.ts');
+const SILICA_RELEASED = silicaGuideReleased();
 // Class strings shared with CityPageLayout so the prerendered snapshot paints
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
@@ -55,6 +58,14 @@ const routes = [
     description: COMMERCIAL.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Commercial Countertops', path: COMMERCIAL_PATH }],
   },
+  // Text-only service pages (solid surface) from src/data/servicePages.ts.
+  ...Object.values(SERVICE_PAGES).map((sp) => ({
+    path: sp.path,
+    title: sp.metaTitle,
+    description: sp.metaDescription,
+    ogImage: sp.ogImage,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: sp.breadcrumbName, path: sp.path }],
+  })),
   {
     path: '/designers',
     title: 'Designer & Architect Countertop Fabrication in Arkansas | Countertop World',
@@ -114,6 +125,15 @@ const routes = [
     description: 'Which countertop materials survive Arkansas heat, humidity, and freeze-thaw cycles outdoors? Granite, quartzite, porcelain — ranked by durability, cost, and maintenance.',
     ogImage: '/materials/hero-quartzite.webp',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: 'Outdoor Countertops', path: '/blog/outdoor-kitchen-countertops-arkansas' }],
+  },
+  // Knowledge Center — silica guide (text-only; noindex draft until its
+  // release gate in src/data/silicaGuide.ts is passed).
+  {
+    path: SILICA_GUIDE_PATH,
+    title: SILICA.metaTitle,
+    description: SILICA.metaDescription,
+    ogImage: `${ORIGIN}/og/knowledge.png`,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Silica and Silicosis', path: SILICA_GUIDE_PATH }],
   },
   // Knowledge Center
   {
@@ -338,6 +358,7 @@ const CRAWL_LINKS = [
   ['/stones/soapstone-onyx', 'Soapstone and Onyx'],
   ['/builders', 'Builders'],
   ['/commercial-countertops', 'Commercial Countertops'],
+  ['/solid-surface-countertops', 'Solid Surface Countertops'],
   ['/designers', 'Designers'],
   ['/book', 'Book a Visit'],
   ['/knowledge', 'Knowledge Center'],
@@ -353,6 +374,10 @@ const template = rawTemplate.replace('</body>', `${noscriptNav}\n  </body>`);
 writeFileSync(join(DIST, 'index.html'), template);
 
 function resolveImage(route) {
+  // An explicit absolute ogImage wins (same rule as src/lib/pageHead.ts).
+  // Only the service pages and the silica guide pass one; stone heroImage paths are relative and
+  // keep resolving to their /og/ cards as before.
+  if (typeof route.ogImage === 'string' && route.ogImage.startsWith('http')) return route.ogImage;
   const slug = route.path === '/' ? 'home' : route.path.slice(1).replace(/\//g, '-');
   return `${ORIGIN}/og/${slug}.png`;
 }
@@ -439,6 +464,7 @@ function cityBodyHtml(city) {
     parts.push(`<h2 class="${h2}">${esc(section.heading)}</h2>`);
     for (const p of section.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(p)}</p>`);
   }
+  if (city.safetyCallout) parts.push(safetyCalloutHtml());
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
     parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3>`);
@@ -489,10 +515,12 @@ function buildersBodyHtml() {
   parts.push(`<h2 class="${h2}">${esc(b.benefitsHeading)}</h2>`);
   for (const x of b.benefits) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
   parts.push(`<h2 class="${h2}">${esc(b.servicesHeading)}</h2>`);
+  parts.push(`<p class="${c.sectionParagraph}">General contractor on a commercial build? See <a href="/commercial-countertops" class="${c.inlineLink}">commercial countertop fabrication</a>.</p>`);
   for (const x of b.services) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
   parts.push(`<h2 class="${h2}">${esc(b.stepsHeading)}</h2>`);
   parts.push(`<ol>${b.steps.map((x) => `<li class="${c.sectionParagraph}"><strong>${esc(x.title)}</strong> ${esc(x.desc)}</li>`).join('')}</ol>`);
   parts.push(`<p class="${c.sectionParagraph}">Materials: ${b.materials.map((m) => `<a href="${m.link}" class="${c.inlineLink}">${esc(m.name)}</a>`).join(' · ')}</p>`);
+  parts.push(safetyCalloutHtml());
   parts.push(`<h2 class="${h2}">${esc(b.faqHeading)}</h2>`);
   for (const f of b.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
   parts.push(`<h2 class="${h2}">${esc(b.areasHeading)}</h2>`);
@@ -563,11 +591,66 @@ function commercialBodyHtml() {
     parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
     for (const para of sec.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(para)}</p>`);
   }
+  parts.push(safetyCalloutHtml());
   parts.push(`<h2 class="${h2}">${esc(k.locationsHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.locationsIntro)}</p>`);
   for (const l of k.locations) parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(l.name)}</strong> · ${esc(l.address)} · ${esc(l.hours)} · <a href="${l.phoneHref}" class="${c.inlineLink}">${esc(l.phone)}</a> · <a href="${l.areaPath}" class="${c.inlineLink}">About this location</a></p>`);
   parts.push(`<h2 class="${h2}">${esc(k.faqHeading)}</h2>`);
   for (const f of k.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
   parts.push(`<h2 class="${h2}">${esc(k.ctaHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.ctaText)} <a href="/builders" class="${c.inlineLink}">Contractor form</a> · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Owner-approved safety statement (claims.json), verbatim, once per page.
+function safetyCalloutHtml(withGuideLink = true) {
+  const c = cityStyles;
+  const link = withGuideLink ? ` <a href="/knowledge/silica-silicosis-countertop-fabrication" class="${c.inlineLink}">Read our guide to silica, silicosis and countertop fabrication</a>` : '';
+  return `<aside aria-label="Shop safety"><p class="${c.sectionParagraph}">${esc(CLAIMS.safetyStatement)}${link}</p></aside>`;
+}
+
+// Static, crawlable HTML for the silica guide (section bodies are our own
+// trusted HTML from src/data/silicaGuide.ts).
+function silicaBodyHtml() {
+  const c = cityStyles;
+  const g = SILICA;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">Knowledge Center</p>`, `<h1 class="${c.h1}">${esc(g.title)}</h1>`);
+  if (!SILICA_RELEASED) parts.push(`<p class="${c.sectionParagraph}" role="note"><strong>Draft for review: the sources and safety content on this page have not yet been verified for publication.</strong></p>`);
+  else parts.push(`<p class="${c.sectionParagraph}">Sources reviewed ${esc(SILICA_GUIDE_RELEASE.reviewedOn)}</p>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(g.excerpt)}</p>`);
+  for (const sec of g.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.body.split('\n\n')) parts.push(`<p class="${c.sectionParagraph}">${para}</p>`);
+  }
+  parts.push(safetyCalloutHtml(false));
+  parts.push(`<h2 class="${h2}">Frequently Asked Questions</h2>`);
+  for (const f of g.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">Sources</h2>`, `<ul>${SILICA_GUIDE_SOURCES.map((s) => `<li class="${c.sectionParagraph}"><a href="${s.url}" class="${c.inlineLink}">${esc(s.title)}</a> (${esc(s.publisher)})</li>`).join('')}</ul>`);
+  parts.push(`<h2 class="${h2}">Related guides</h2>`, `<p class="${c.sectionParagraph}">${g.relatedLinks.map((l) => `<a href="${l.href}" class="${c.inlineLink}">${esc(l.title)}</a>`).join(' · ')}</p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for the text-only service pages.
+function serviceBodyHtml(sp) {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(sp.kicker)}</p>`, `<h1 class="${c.h1}">${esc(sp.h1)}</h1>`, `<p class="${c.heroParagraph}">${esc(sp.intro)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(sp.cardsHeading)}</h2>`);
+  for (const t of sp.cards) parts.push(`<h3 class="${c.faqQuestion}">${esc(t.title)}</h3><p class="${c.faqAnswer}">${esc(t.desc)}</p>`);
+  if (sp.cardsNote) parts.push(`<p class="${c.sectionParagraph}">${esc(sp.cardsNote)}</p>`);
+  for (const sec of sp.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(para)}</p>`);
+  }
+  parts.push(`<h2 class="${h2}">${esc(sp.locationsHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(sp.locationsIntro)}</p>`);
+  for (const l of SERVICE_LOCATIONS) parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(l.name)}</strong> · ${esc(l.address)} · ${esc(l.hours)} · <a href="${l.phoneHref}" class="${c.inlineLink}">${esc(l.phone)}</a> · <a href="${l.areaPath}" class="${c.inlineLink}">About this location</a></p>`);
+  parts.push(`<h2 class="${h2}">${esc(sp.faqHeading)}</h2>`);
+  for (const f of sp.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  const ctas = [sp.ctaPrimary, sp.ctaSecondary].filter(Boolean).map((x) => `<a href="${x.href}" class="${c.inlineLink}">${esc(x.label)}</a>`).join(' · ');
+  parts.push(`<h2 class="${h2}">${esc(sp.ctaHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(sp.ctaText)} ${ctas}</p>`, `<p class="${c.sectionParagraph}">${inline(sp.ctaFootnote)}</p>`);
   parts.push('</article>', '</div>');
   return parts.join('\n      ');
 }
@@ -701,6 +784,55 @@ function render(route) {
     // CommercialCountertops.tsx removes these ids before injecting its own.
     html = html.replace('</head>', `    <script type="application/ld+json" id="commercial-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="commercial-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
     html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${commercialBodyHtml()}\n    </div>`);
+  }
+
+  if (route.path === SILICA_GUIDE_PATH) {
+    const g = SILICA;
+    const schema = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: g.title,
+        description: g.metaDescription,
+        datePublished: g.publishDate,
+        dateModified: g.updatedDate || g.publishDate,
+        author: { '@type': 'Organization', name: 'Countertop World', url: `${ORIGIN}/` },
+        publisher: { '@type': 'Organization', name: 'Countertop World', url: `${ORIGIN}/` },
+        mainEntityOfPage: ORIGIN + SILICA_GUIDE_PATH,
+        citation: SILICA_GUIDE_SOURCES.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: s.publisher })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ];
+    // KnowledgePage.tsx removes these ids before adding its own copies.
+    const robots = SILICA_RELEASED ? '' : '    <meta name="robots" content="noindex, follow" id="knowledge-robots-ssr">\n';
+    html = html.replace('</head>', `${robots}    <script type="application/ld+json" id="knowledge-schema-ssr">${JSON.stringify(schema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${silicaBodyHtml()}\n    </div>`);
+  }
+
+  const sp = SERVICE_PAGES[route.path];
+  if (sp) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: sp.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    };
+    const svcSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: sp.schema.name,
+      serviceType: sp.schema.serviceType,
+      url: ORIGIN + sp.path,
+      provider: [{ '@id': `${ORIGIN}/#rogers` }, { '@id': `${ORIGIN}/#bryant` }],
+      areaServed: { '@type': 'State', name: 'Arkansas' },
+      description: sp.intro,
+    };
+    // ServicePageLayout removes these ids before injecting its own copies.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="${sp.idPrefix}-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="${sp.idPrefix}-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${serviceBodyHtml(sp)}\n    </div>`);
   }
 
   if (route.path === '/areas') {

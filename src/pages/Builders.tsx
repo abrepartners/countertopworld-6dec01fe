@@ -12,6 +12,7 @@ import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import { getBuildersContent } from '../data/buildersContent';
+import SafetyCallout from '../components/SafetyCallout';
 import { cityPages, SERVICE_REGIONS } from '../data/cityPages';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -365,6 +366,13 @@ export default function BuildersPage() {
             </div>
           </section>
         </Reveal>
+
+        {/* ── Safety (owner-approved statement) ── */}
+        <div className="px-6 lg:px-10 bg-obsidian pt-4">
+          <div className="max-w-[800px] mx-auto">
+            <SafetyCallout />
+          </div>
+        </div>
 
         {/* ── FAQ ── */}
         <Reveal>

@@ -35,5 +35,7 @@
     "template to install in about two weeks",
     "two-to-three week fabrication window"
   ],
-  "turnaroundTitle": "5 to 10 Business Day Turnaround"
+  "turnaroundTitle": "5 to 10 Business Day Turnaround",
+  "safetyStatement": "We invest in the people who make your countertops. Our 2026 OSHA Consultation air monitoring results at both facilities came in below the silica action level for the activities sampled.",
+  "_safetyStatementNote": "Owner-approved exact public wording; use VERBATIM only, once per page, in the safety callout (src/components/SafetyCallout.tsx and scripts/prerender.mjs). Do not paraphrase, extend, add raw results, or add other safety-performance claims without new written approval."
 }
