@@ -21,7 +21,9 @@ async function loadTsModule(...pathFromRoot) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const { cityPages } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
+const BUILDERS = getBuildersContent(CLAIMS);
 // Class strings shared with CityPageLayout so the prerendered snapshot paints
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
@@ -73,8 +75,8 @@ const routes = [
   },
   {
     path: '/builders',
-    title: 'Builder & Contractor Countertop Services | Countertop World — Bryant & Rogers, AR',
-    description: `Arkansas stone fabrication for builders and contractors. ${CLAIMS.turnaroundPhrase}, volume pricing, laser templating, and in-house installation. Granite, Quartz, Marble, Quartzite countertops. Two locations: Bryant and Rogers.`,
+    title: BUILDERS.metaTitle,
+    description: BUILDERS.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Builders & Contractors', path: '/builders' }],
   },
   {
@@ -313,61 +315,21 @@ const routes = [
     ogImage: '/og/knowledge-questions-to-ask-countertop-fabricator.png',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Questions to Ask', path: '/knowledge/questions-to-ask-countertop-fabricator' }],
   },
-  // City / Service Area pages
+  // City / Service Area pages — titles and descriptions come straight from
+  // src/data/cityPages.ts (the same fields CityPageLayout sends to
+  // applyPageHead), so the prerendered head can never drift from the app.
   {
     path: '/areas',
-    title: 'Service Areas | Countertop World',
-    description: 'Countertop World installs granite, quartz, marble, and quartzite across Arkansas. Our Bryant showroom serves Little Rock, Conway, and Hot Springs. Our Rogers showroom serves Bentonville, Fayetteville, and Springdale.',
+    title: SERVICE_AREAS_PAGE.metaTitle,
+    description: SERVICE_AREAS_PAGE.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }],
   },
-  {
-    path: '/areas/little-rock',
-    title: 'Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Little Rock countertop fabrication and installation. Granite, quartz, marble, and quartzite — cut and installed by our own crew. Free estimates. Bryant showroom is 15 minutes south.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Little Rock', path: '/areas/little-rock' }],
-  },
-  {
-    path: '/areas/bryant',
-    title: 'Countertops in Bryant, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Bryant countertop fabrication and installation. Visit our flagship showroom on I-30 with 1,000+ slabs, Sasso-Lux finishing, and in-house installation. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Bryant', path: '/areas/bryant' }],
-  },
-  {
-    path: '/areas/rogers',
-    title: 'Countertops in Rogers, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Rogers countertop fabrication and installation from our brand-new 18,700 sq ft facility on Commerce Dr. 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Rogers', path: '/areas/rogers' }],
-  },
-  {
-    path: '/areas/bentonville',
-    title: 'Countertops in Bentonville, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Bentonville countertop fabrication and installation. Our Rogers showroom is 10 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Bentonville', path: '/areas/bentonville' }],
-  },
-  {
-    path: '/areas/fayetteville',
-    title: 'Countertops in Fayetteville, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Fayetteville countertop fabrication and installation. Our Rogers showroom is 25 minutes north with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Fayetteville', path: '/areas/fayetteville' }],
-  },
-  {
-    path: '/areas/springdale',
-    title: 'Countertops in Springdale, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Springdale countertop fabrication and installation. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Springdale', path: '/areas/springdale' }],
-  },
-  {
-    path: '/areas/conway',
-    title: 'Countertops in Conway, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Conway countertop fabrication and installation. Our Bryant showroom is 30 minutes south with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Conway', path: '/areas/conway' }],
-  },
-  {
-    path: '/areas/hot-springs',
-    title: 'Countertops in Hot Springs, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Hot Springs countertop fabrication and installation. Our Bryant showroom is 50 minutes east with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Hot Springs', path: '/areas/hot-springs' }],
-  },
+  ...Object.values(cityPages).map((city) => ({
+    path: `/areas/${city.slug}`,
+    title: city.metaTitle,
+    description: city.metaDescription,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: city.cityName, path: `/areas/${city.slug}` }],
+  })),
   // Legal / compliance
   {
     path: '/privacy-policy',
@@ -404,14 +366,7 @@ const CRAWL_LINKS = [
   ['/knowledge', 'Knowledge Center'],
   ['/blog', 'Blog'],
   ['/areas', 'Service Areas'],
-  ['/areas/little-rock', 'Countertops in Little Rock, AR'],
-  ['/areas/bryant', 'Countertops in Bryant, AR'],
-  ['/areas/conway', 'Countertops in Conway, AR'],
-  ['/areas/hot-springs', 'Countertops in Hot Springs, AR'],
-  ['/areas/rogers', 'Countertops in Rogers, AR'],
-  ['/areas/bentonville', 'Countertops in Bentonville, AR'],
-  ['/areas/fayetteville', 'Countertops in Fayetteville, AR'],
-  ['/areas/springdale', 'Countertops in Springdale, AR'],
+  ...Object.values(cityPages).map((c) => [`/areas/${c.slug}`, `Countertops in ${c.cityName}, AR`]),
 ];
 const noscriptNav = `<noscript><nav aria-label="Site links">${CRAWL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('\n')}</nav></noscript>`;
 const template = rawTemplate.replace('</body>', `${noscriptNav}\n  </body>`);
@@ -513,13 +468,65 @@ function cityBodyHtml(city) {
     parts.push(`<p class="${c.faqAnswer}">${esc(f.a)}</p>`);
   }
   parts.push(
-    `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a></p>`,
+    `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`,
   );
   parts.push(
     `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a free estimate in ${esc(city.cityName)}.</p>`,
   );
   parts.push('</article>');
   parts.push('</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for the /areas index (same idea as cityBodyHtml).
+function areasBodyHtml() {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">Service Areas</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(SERVICE_AREAS_PAGE.h1)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(SERVICE_AREAS_PAGE.intro)}</p>`);
+  for (const region of SERVICE_REGIONS) {
+    const tel = region.phoneHref.replace(/^tel:/, '');
+    parts.push(`<h2 class="${h2}">${esc(region.name)}</h2>`);
+    parts.push(`<p class="${c.showroomLine}">${esc(region.showroom)}: ${esc(region.address)} · <a href="tel:${tel}" class="${c.inlineLink}">${esc(region.phone)}</a></p>`);
+    const cities = Object.values(cityPages).filter((city) => city.region === region.key);
+    parts.push(`<ul>${cities.map((city) => `<li class="${c.sectionParagraph}"><a href="/areas/${city.slug}" class="${c.inlineLink}">Countertops in ${esc(city.cityName)}, AR</a> — ${esc(city.driveTime)}</li>`).join('')}</ul>`);
+  }
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">${esc(SERVICE_AREAS_PAGE.outro)} <a href="/book" class="${c.inlineLink}">Book a showroom visit</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for /builders, from the same copy module the React
+// page renders. The lead form is not reproduced (it needs JS); the static
+// snapshot points to the phone numbers and /book instead.
+function buildersBodyHtml() {
+  const c = cityStyles;
+  const b = BUILDERS;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(b.kicker)}</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(b.h1Lead)} ${esc(b.h1Accent)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(b.heroSubtitle)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.benefitsHeading)}</h2>`);
+  for (const x of b.benefits) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.servicesHeading)}</h2>`);
+  for (const x of b.services) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.stepsHeading)}</h2>`);
+  parts.push(`<ol>${b.steps.map((x) => `<li class="${c.sectionParagraph}"><strong>${esc(x.title)}</strong> ${esc(x.desc)}</li>`).join('')}</ol>`);
+  parts.push(`<p class="${c.sectionParagraph}">Materials: ${b.materials.map((m) => `<a href="${m.link}" class="${c.inlineLink}">${esc(m.name)}</a>`).join(' · ')}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.faqHeading)}</h2>`);
+  for (const f of b.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.areasHeading)}</h2>`);
+  parts.push(`<p class="${c.sectionParagraph}">${esc(b.areasSubtitle)}</p>`);
+  for (const region of SERVICE_REGIONS) {
+    const cities = Object.values(cityPages).filter((city) => city.region === region.key);
+    parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(region.name)}:</strong> ${cities.map((city) => `<a href="/areas/${city.slug}" class="${c.inlineLink}">${esc(city.cityName)}, AR</a>`).join(' · ')}</p>`);
+  }
+  parts.push(`<p class="${c.sectionParagraph}"><a href="/areas" class="${c.inlineLink}">All service areas</a></p>`);
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">${SERVICE_REGIONS.map((r) => `${esc(r.showroom.replace(/^Served from our /, '').replace(/ showroom$/, ''))}: <a href="${r.phoneHref}" class="${c.inlineLink}">${esc(r.phone)}</a>`).join(' · ')} · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
   return parts.join('\n      ');
 }
 
@@ -618,6 +625,28 @@ function render(route) {
       /<div id="root">\s*<\/div>/,
       `<div id="root">\n      ${cityBodyHtml(city)}\n    </div>`
     );
+  }
+
+  if (route.path === '/areas') {
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${areasBodyHtml()}\n    </div>`);
+  }
+
+  if (route.path === '/builders') {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: BUILDERS.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    };
+    // Builders.tsx removes this id before injecting its own copy.
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json" id="builders-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n  </head>`
+    );
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${buildersBodyHtml()}\n    </div>`);
   }
 
   return html;

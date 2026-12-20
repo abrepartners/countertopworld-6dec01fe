@@ -1,5 +1,5 @@
 {
-  "_comment": "SINGLE SOURCE OF TRUTH for CW business facts. Change facts HERE. scripts/check-claims.mjs fails the build if any bannedStale phrase still exists anywhere in src/ or scripts/. Turnaround set to 5 to 10 business days 2026-10-01 per David's written iMessage (2026-09-30 4:22pm: 'The goal is 5 to 10 business days'). Change only with David's written approval. 2026-12-12: turnaroundAdj added; every template-to-install mention now reads from this file (cityPages.ts keeps a literal because prerender loads it dependency-free; check-claims verifies it matches).",
+  "_comment": "SINGLE SOURCE OF TRUTH for CW business facts. Change facts HERE. scripts/check-claims.mjs fails the build if any bannedStale phrase still exists anywhere in src/ or scripts/. Turnaround (5 to 10 business days) is owner-approved; change only with the owner's written approval. 2026-12-12: turnaroundAdj added; every template-to-install mention now reads from this file (cityPages.ts keeps a literal because prerender loads it dependency-free; check-claims verifies it matches).",
   "turnaroundDays": "5 to 10 business days",
   "turnaroundPhrase": "5 to 10 business day turnaround",
   "turnaroundAdj": "5 to 10 business day",

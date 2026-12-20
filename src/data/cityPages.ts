@@ -42,6 +42,40 @@ const SHOWROOMS = {
   },
 };
 
+// Showroom regions for the /areas index, the Builders "Where we build" block,
+// and the static /areas + /builders HTML in prerender.mjs. Moved from
+// ServiceAreas.tsx (2026-12-20) so every surface reads one list.
+export const SERVICE_REGIONS = [
+  {
+    key: "central" as const,
+    name: "Central Arkansas",
+    showroom: "Served from our Bryant showroom",
+    address: SHOWROOMS.bryant.address,
+    phone: SHOWROOMS.bryant.phone,
+    phoneHref: "tel:+15014818117",
+  },
+  {
+    key: "nwa" as const,
+    name: "Northwest Arkansas",
+    showroom: "Served from our Rogers showroom",
+    address: SHOWROOMS.rogers.address,
+    phone: SHOWROOMS.rogers.phone,
+    phoneHref: "tel:+14799009119",
+  },
+];
+
+// /areas index head + copy (shared with prerender.mjs).
+export const SERVICE_AREAS_PAGE = {
+  metaTitle: "Service Areas | Countertop World",
+  metaDescription:
+    "Countertop World installs granite, quartz, marble, and quartzite across Arkansas. Our Bryant showroom serves Little Rock, Conway, and Hot Springs. Our Rogers showroom serves Bentonville, Fayetteville, and Springdale.",
+  h1: "Where We Work",
+  intro:
+    "Two showrooms, one crew, statewide reach. Our Bryant shop covers Central Arkansas and our Rogers shop covers Northwest Arkansas. Every countertop is measured, cut, and installed by our own team.",
+  outro:
+    "Outside these cities? We install across the entire state of Arkansas. Tell us where you are and we will route you to the right showroom.",
+};
+
 export const cityPages: Record<string, CityPageData> = {
   "little-rock": {
     slug: "little-rock",
@@ -57,7 +91,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Little Rock homeowners remodeling in Hillcrest, The Heights, Pleasant Valley, Chenal Valley, and West Little Rock trust Countertop World for stone fabrication. We serve the entire metro — from Maumelle to Sherwood to Jacksonville — with in-house measuring, cutting, and installation.",
     driveTime: "~15 min from downtown LR",
-    // PROJECT SLOT: David-confirmed Little Rock project here.
+    // PROJECT SLOT: owner-confirmed Little Rock project here.
     sections: [
       {
         heading: "The metro's countertops, cut 15 minutes down I-30",
@@ -127,7 +161,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Bryant and Saline County homeowners have the advantage of living minutes from our flagship facility. From new builds in Hurricane Creek to kitchen remodels in Salem and Benton, we serve the entire Saline County corridor with same-week templating availability.",
     driveTime: "You're already here",
-    // PROJECT SLOT: David-confirmed Bryant / Saline County project here.
+    // PROJECT SLOT: owner-confirmed Bryant / Saline County project here.
     sections: [
       {
         heading: "This is where the company lives",
@@ -197,7 +231,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Rogers homeowners in Pinnacle Hills, Pleasant Crossing, Blossom Way, and the Lake Atalanta corridor are minutes from our newest showroom. We serve Rogers, Lowell, Cave Springs, and the surrounding area with dedicated NWA install crews.",
     driveTime: "You're already here",
-    // PROJECT SLOT: David-confirmed Rogers project here.
+    // PROJECT SLOT: owner-confirmed Rogers project here.
     // NOTE: /areas/rogers is the only city page with existing GSC rankings
     // (1,491 impressions, pos 9). Hero, localContext, meta, and FAQ are kept
     // exactly as they ranked; sections below are additive only.
@@ -279,7 +313,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Bentonville's growth from downtown to Centerton and Bella Vista means more kitchens, more builds, and more demand for quality stone. Whether you're renovating a home near the Square, building new in Osage Creek, or upgrading a property in Cave Springs, our Rogers facility is right around the corner.",
     driveTime: "~10 min from downtown Bentonville",
-    // PROJECT SLOT: David-confirmed Bentonville project here.
+    // PROJECT SLOT: owner-confirmed Bentonville project here.
     sections: [
       {
         heading: "A fabricator built for Bentonville's pace",
@@ -349,7 +383,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "From Craftsman bungalows in Washington-Willow to new builds south of Wedington, Fayetteville homeowners need stone that fits the home — not just the trend. We serve Fayetteville, Farmington, Elkins, Greenland, and the entire south NWA corridor.",
     driveTime: "~25 min via I-49",
-    // PROJECT SLOT: David-confirmed Fayetteville project here.
+    // PROJECT SLOT: owner-confirmed Fayetteville project here.
     sections: [
       {
         heading: "Fayetteville houses are not cookie-cutter, and templates prove it",
@@ -419,7 +453,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Springdale is one of NWA's fastest-growing cities, and new construction from Har-Ber to Elm Springs means steady demand for quality countertops. We serve Springdale, Tontitown, Johnson, Bethel Heights, and the surrounding area from our Rogers facility.",
     driveTime: "~15 min via I-49",
-    // PROJECT SLOT: David-confirmed Springdale project here.
+    // PROJECT SLOT: owner-confirmed Springdale project here.
     sections: [
       {
         heading: "No runaround, just countertops",
@@ -489,7 +523,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Conway's steady growth — from established neighborhoods near Hendrix to new developments along Dave Ward Drive — means kitchens and bathrooms that need quality stone. We serve Conway, Greenbrier, Vilonia, and the Faulkner County corridor with our Central Arkansas install crew.",
     driveTime: "~30 min via I-40",
-    // PROJECT SLOT: David-confirmed Conway / Faulkner County project here.
+    // PROJECT SLOT: owner-confirmed Conway / Faulkner County project here.
     sections: [
       {
         heading: "A college town that keeps building",
@@ -559,7 +593,7 @@ export const cityPages: Record<string, CityPageData> = {
     localContext:
       "Hot Springs blends lakefront properties, historic homes on Bathhouse Row, and new construction in HSV and Diamondhead. Each style needs different stone — and we carry the range. We serve Hot Springs, Hot Springs Village, Lake Hamilton, Jessieville, and Garland County.",
     driveTime: "~50 min via US-70",
-    // PROJECT SLOT: David-confirmed Hot Springs / lake house project here.
+    // PROJECT SLOT: owner-confirmed Hot Springs / lake house project here.
     sections: [
       {
         heading: "Lake houses ask more of their countertops",
