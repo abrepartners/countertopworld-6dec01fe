@@ -21,7 +21,7 @@ async function loadTsModule(...pathFromRoot) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = await loadTsModule('src', 'data', 'cityPages.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
 const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
@@ -448,6 +448,15 @@ function plain(s) {
 // shared cityStyles module), so the pre-hydration paint is styled — dark
 // background, correct type — instead of a bare unstyled wall of text. The
 // content stays fully visible to crawlers; no display/visibility tricks.
+// Owner-approved private showroom appointment callout (static twin of
+// src/components/PrivateAppointmentCallout.tsx). The lead form needs JS, so
+// the static CTA names the form and the Rogers phone number.
+function privateAppointmentHtml() {
+  const c = cityStyles;
+  const P = PRIVATE_APPOINTMENT;
+  return `<aside aria-labelledby="private-appointment-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="private-appointment-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.lead)} ${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong> through the form on this page, or call <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a>.</p></aside>`;
+}
+
 function cityBodyHtml(city) {
   const c = cityStyles;
   const s = city.nearestShowroom;
@@ -468,6 +477,7 @@ function cityBodyHtml(city) {
     parts.push(`<h2 class="${h2}">${esc(section.heading)}</h2>`);
     for (const p of section.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(p)}</p>`);
   }
+  if (city.privateAppointment) parts.push(privateAppointmentHtml());
   if (city.workforceCallout) parts.push(workforceCalloutHtml());
   if (city.safetyCallout) parts.push(safetyCalloutHtml());
   if (city.centralShowroomService) parts.push(centralShowroomServiceHtml(s));

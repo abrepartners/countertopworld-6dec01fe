@@ -314,7 +314,8 @@ export const stonePages: Record<string, StonePageData> = {
     "heading": "Seeing marble in person in Arkansas",
     "paragraphs": [
       "Marble varies more from slab to slab than almost any other countertop material, so it is worth seeing in person before you commit. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
-      "Our technicians digitally template the space, the slab is fabricated in our own shop, and our crew installs it. Before you decide, read [is marble right for your kitchen?](/knowledge/is-marble-right-for-your-kitchen) and compare it with [quartzite](/stones/quartzite), which gives a similar look with a harder surface."
+      "Our technicians digitally template the space, the slab is fabricated in our own shop, and our crew installs it. Before you decide, read [is marble right for your kitchen?](/knowledge/is-marble-right-for-your-kitchen) and compare it with [quartzite](/stones/quartzite), which gives a similar look with a harder surface.",
+      "Planning marble for a luxury remodel or a custom home in Northwest Arkansas? See how we handle [remodels in older Fayetteville homes](/areas/fayetteville) and [custom homes in Bentonville](/areas/bentonville), including full-height backsplashes and mitered edges."
     ]
   },
 },
@@ -413,7 +414,8 @@ export const stonePages: Record<string, StonePageData> = {
     "heading": "Choosing quartzite in Rogers or Bryant",
     "paragraphs": [
       "Quartzite is a natural stone, and each slab has its own movement and color, so most customers choose the exact slab in person. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
-      "Our technicians digitally template after cabinets are set, the slab is cut and finished in our own shop, and our crew installs it. Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) if you are deciding between the two, or see [natural granite](/stones/natural-granite) and [marble](/stones/marble)."
+      "Our technicians digitally template after cabinets are set, the slab is cut and finished in our own shop, and our crew installs it. Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) if you are deciding between the two, or see [natural granite](/stones/natural-granite) and [marble](/stones/marble).",
+      "Quartzite is a common choice for statement islands and waterfall panels in custom homes. If you are building in [Bentonville](/areas/bentonville) or remodeling in [Fayetteville](/areas/fayetteville), bring your plans to the Rogers showroom and choose the slabs with the layout in hand."
     ]
   },
 },
@@ -511,7 +513,7 @@ export const stonePages: Record<string, StonePageData> = {
     "heading": "Porcelain countertops for homes and commercial spaces",
     "paragraphs": [
       "We hold manufacturer certifications from Dekton, Neolith, and Lapitec, the porcelain and sintered-stone brands we carry. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
-      "Porcelain's durability makes it a common choice for restaurants, hospitality, and retail as well as modern kitchens and outdoor spaces. See [commercial countertop fabrication](/commercial-countertops) and our [builder and contractor program](/builders), or read about [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas).",
+      "Porcelain's durability makes it a common choice for restaurants, hospitality, and retail as well as modern kitchens and outdoor spaces. See [commercial countertop fabrication](/commercial-countertops) and our [builder and contractor program](/builders), or read about [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas). For modern custom homes, see [countertops in Bentonville](/areas/bentonville).",
       "Porcelain and sintered surfaces can contain crystalline silica, and cutting them creates dust that needs to be controlled during fabrication. Our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication) explains what to ask about any material."
     ]
   },

@@ -28,6 +28,9 @@ export type CityPageData = {
   safetyCallout?: boolean;
   // Owner-approved workforce callout (claims.json workforceStatement); Rogers and Bryant only.
   workforceCallout?: boolean;
+  // Owner-approved private showroom appointment callout (PRIVATE_APPOINTMENT);
+  // NWA pages for custom homes and luxury remodels only.
+  privateAppointment?: boolean;
   nearbyAreas: { name: string; slug: string }[];
   faq: { q: string; a: string }[];
 };
@@ -47,6 +50,32 @@ const SHOWROOMS = {
     hours: "Mon–Fri 8am–5pm",
     mapQuery: "Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756",
   },
+};
+
+// Private showroom appointments at Rogers. Owner-approved wording:
+// "White-glove service for custom homes and luxury remodels.
+// Private VIP appointments available Saturdays by appointment only." plus
+// the NWA positioning line "Beautiful spaces begin with exceptional
+// craftsmanship. Custom stone fabrication for Northwest Arkansas's finest
+// homes. White-glove service. Private VIP Saturday appointments." The first
+// two sentences are the callout heading and lead; the service and Saturday
+// part is carried by `body`. Use verbatim, once per page, on the NWA pages
+// that set privateAppointment (Bentonville, Fayetteville, Rogers) only, and
+// never in H1s or meta titles.
+// Saturday is NOT a walk-in day: do not add it to SHOWROOMS.rogers.hours or
+// to any openingHours schema. Requests go through the page's existing lead
+// form (#city-contact), and staff confirm a time. No booking calendar,
+// guaranteed availability, or extra concierge services are promised.
+export const PRIVATE_APPOINTMENT = {
+  kicker: "Rogers Showroom · Private Appointments",
+  heading: "Beautiful spaces begin with exceptional craftsmanship.",
+  lead: "Custom stone fabrication for Northwest Arkansas’s finest homes.",
+  body: "White-glove service for custom homes and luxury remodels. Private VIP appointments available Saturdays by appointment only.",
+  howTo:
+    "Bring your plans, elevations, cabinet drawings, or your designer. Use the form on this page to request a private appointment and tell us which days suit you, including Saturday. Saturdays are not walk-in hours; our Rogers team will contact you to confirm a time.",
+  hours: "Regular showroom hours are Monday through Friday, 8am to 5pm.",
+  cta: "Request a Private Showroom Appointment",
+  anchor: "#city-contact",
 };
 
 // Showroom regions for the /areas index, the Builders "Where we build" block,
@@ -311,6 +340,7 @@ export const cityPages: Record<string, CityPageData> = {
     slug: "rogers",
     workforceCallout: true,
     safetyCallout: true,
+    privateAppointment: true,
     cityName: "Rogers",
     region: "nwa",
     nearestShowroom: SHOWROOMS.rogers,
@@ -367,6 +397,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "Visiting the Rogers showroom",
         paragraphs: [
           "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book) online.",
+          "Rogers is also our Northwest Arkansas hub for custom homes and luxury remodels. Bring plans, elevations, or your designer, and we will review island layout, seams, and details such as waterfall panels and full-height backsplashes before you choose the slab. See what that looks like for [custom homes in Bentonville](/areas/bentonville) and [remodels in Fayetteville](/areas/fayetteville).",
           "The Rogers crew also installs in [Bentonville](/areas/bentonville), [Springdale](/areas/springdale), [Fayetteville](/areas/fayetteville), and the surrounding Benton and Washington County communities.",
         ],
       },
@@ -387,7 +418,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "What hours is the Rogers showroom open?",
-        a: "Monday through Friday, 8am–5pm. Call (479) 900-9119 to schedule a visit.",
+        a: "Monday through Friday, 8am–5pm. Saturday is not a walk-in day: private VIP appointments are available Saturdays by appointment only. Request one through the form on this page or call (479) 900-9119, and our team will confirm a time.",
       },
       {
         q: "Do you install countertops throughout NWA?",
@@ -427,37 +458,49 @@ export const cityPages: Record<string, CityPageData> = {
     slug: "bentonville",
     cityName: "Bentonville",
     region: "nwa",
+    privateAppointment: true,
     nearestShowroom: SHOWROOMS.rogers,
     metaTitle:
       "Countertops in Bentonville, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Bentonville countertop fabrication and installation. Our Rogers showroom is 10 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Countertops for Bentonville custom homes and remodels: quartzite, marble, quartz, porcelain, waterfall islands and full-height backsplashes. Rogers showroom 10 min away.",
     heroSubtitle:
-      "Bentonville homeowners are 10 minutes from our Rogers showroom — 18,700 sq ft of slabs, fabrication equipment, and a team that handles everything from template to install.",
+      "Custom homes and luxury remodels in Bentonville start 10 minutes away at our Rogers showroom, where you choose the actual slab and our own team templates, fabricates, and installs it.",
     localContext:
       "Bentonville's growth from downtown to Centerton and Bella Vista means more kitchens, more builds, and more demand for quality stone. Whether you're renovating a home near the Square, building new in Osage Creek, or upgrading a property in Cave Springs, our Rogers facility is right around the corner.",
     driveTime: "~10 min from downtown Bentonville",
     // PROJECT SLOT: owner-confirmed Bentonville project here.
+    // 2026-12-20 custom residential update: plan-stage and design-detail
+    // content uses only capabilities already published on this site
+    // (laser templating, CNC, mitered and waterfall work, full stone
+    // backsplashes, honed/leathered finishes, designer and builder programs).
+    // No projects, clients, prices, or turnaround promises added.
     sections: [
       {
-        heading: "A fabricator built for Bentonville's pace",
+        heading: "Custom homes start with the plans",
         paragraphs: [
-          "Bentonville is one of the fastest-building cities in Arkansas. Subdivisions push out toward Centerton, infill goes up near downtown, and remodels follow every resale. All of that construction needs countertops on a schedule, and schedule is where most countertop vendors fall apart, because they broker out the cutting or the install and lose control of the timeline.",
-          "We keep the whole line in-house. Our Rogers facility, about 10 minutes from downtown Bentonville, handles digital templating, sawjet and CNC fabrication, edge profiling, and installation with our own W-2 crews. One shop, one schedule, no subcontractor handoffs. That is the practical reason builders and homeowners in a boom market use us.",
+          "On a custom home, the countertop decisions that matter most are made on paper, long before anyone templates: how long the island runs, where the seams fall, whether a waterfall panel or a full-height backsplash needs another slab, and how the cooktop and sink sit in the veining. Bring your plans and elevations to the Rogers showroom, about 10 minutes from downtown Bentonville, and we will walk through them with you, your builder, or your designer before you commit to a stone.",
+          "Then you choose the actual slabs, not a sample. For a statement island or a bookmatched backsplash, that usually means looking at slabs side by side to see how the pattern carries across a seam or a mitered corner. Once cabinets are set, our technicians laser template the space and the file drives the CNC in our Rogers shop. Our guide to [how countertops are fabricated](/knowledge/countertop-fabrication-process) covers each step.",
         ],
       },
       {
-        heading: "Builder, spec, and multifamily work",
+        heading: "Islands, waterfalls, mitered edges, and full-height backsplashes",
         paragraphs: [
-          "We are members of the Northwest Arkansas Home Builders Association and a CBUSA vendor, and we fabricate for single-family builds, spec homes, and multi-unit projects. In-house capacity means multi-unit work can be sequenced and delivered in phases against your construction calendar rather than all at once or all late.",
-          "For projects that spec a brand, we hold manufacturer certifications from Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec. Certified fabrication protects the manufacturer warranty on every top we cut, which matters when you are handing keys to a buyer.",
+          "Bentonville's newer custom builds lean modern: large islands, clean lines, and stone that keeps going past the countertop. A [waterfall island](/knowledge/waterfall-countertop-island-guide) carries the slab down the sides to the floor, which takes extra material and precise corner mitering. A mitered edge joins two pieces at 45 degrees so a slab reads thicker than it is. A full-height backsplash cut from the same slab keeps the pattern running up the wall. Each is a design decision first and an edge choice second, so plan it with the slab, not after it.",
+          "Material shapes the result. [Quartzite](/stones/quartzite) and [marble](/stones/marble) bring natural movement that suits a feature island, [porcelain](/stones/porcelain) suits minimal kitchens and large panels, and [engineered quartz](/stones/engineered-quartz) gives consistency where you want it. Honed and leathered finishes are worth seeing in person before you choose from a photo. Full-height panels and long overhangs can need added support, so we raise that with your builder early.",
         ],
       },
       {
-        heading: "Homeowners: your slab is 10 minutes away",
+        heading: "One shop from template to install",
         paragraphs: [
-          "If you are remodeling near the Square or finishing a new build, the Rogers yard is close enough to visit on a lunch break. Walk the slab rows and tag the exact piece of [quartzite](/stones/quartzite), [engineered quartz](/stones/engineered-quartz), [granite](/stones/natural-granite), or [marble](/stones/marble) for your kitchen. On new construction, templating happens after your cabinets are set, so coordinate the visit early and the template late. Your measurements are captured at template and confirmed on the quote before we cut.",
-          "Bentonville's newer builds lean modern, and the material mix reflects it: large-format [porcelain](/stones/porcelain) for clean minimal kitchens, honed and leathered finishes instead of high polish, and waterfall islands that need precise miter work. That kind of fabrication is exactly what a CNC shop is for, and it is worth seeing the finish options in person before you commit to a look from a photo.",
+          "Custom work is where brokered countertops fall apart, because the cutting or the install is handed to someone else and the details get lost. We keep the whole line in-house. Our Rogers facility handles digital templating, sawjet and CNC fabrication, edge profiling, and installation with our own W-2 crews. One shop, one schedule, no subcontractor handoffs.",
+        ],
+      },
+      {
+        heading: "For custom builders, architects, and designers",
+        paragraphs: [
+          "We fabricate for Northwest Arkansas builders on custom, spec, and multi-unit work, and we are members of the Northwest Arkansas Home Builders Association and a CBUSA vendor. For projects that spec a brand, we hold manufacturer certifications from Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec, which protects the manufacturer warranty. See the [builder and contractor program](/builders).",
+          "Architects and interior designers can send drawings and material specs for review, then bring clients to Rogers to choose the exact slab together. See [working with designers](/designers).",
         ],
       },
     ],
@@ -476,12 +519,16 @@ export const cityPages: Record<string, CityPageData> = {
         a: "Yes. Our NWA crew installs throughout Benton County — Bentonville, Centerton, Bella Vista, Cave Springs, Gravette, and Pea Ridge. All from our Rogers facility.",
       },
       {
-        q: "What countertop materials are popular in Bentonville?",
-        a: "Engineered quartz and quartzite are the top choices in Bentonville's newer builds. We also see strong demand for marble in luxury kitchens and leathered granite in transitional designs. Visit the showroom to compare.",
+        q: "Can I bring my house plans to the showroom?",
+        a: "Yes. Bring plans, elevations, cabinet drawings, or your builder or designer. Request a private showroom appointment through the form on this page, and our Rogers team will contact you to confirm a time.",
+      },
+      {
+        q: "Can you build a waterfall island or a full-height backsplash?",
+        a: "Yes. Waterfall panels, mitered edges, and full-height stone backsplashes are fabricated in our Rogers shop. They take extra material and careful slab selection, so bring your plans early and we will help you plan slab count and seam placement before you choose.",
       },
       {
         q: "Do you work with Bentonville builders?",
-        a: "Yes. We partner with builders across NWA for new construction and multi-unit projects. We are NWAHBA members and a CBUSA vendor, with in-house fabrication and our own install crews. Call (479) 900-9119.",
+        a: "Yes. We partner with builders across NWA for custom homes, new construction, and multi-unit projects. We are NWAHBA members and a CBUSA vendor, with in-house fabrication and our own install crews. Call (479) 900-9119.",
       },
       {
         q: "When do you template on a new build?",
@@ -497,17 +544,21 @@ export const cityPages: Record<string, CityPageData> = {
     slug: "fayetteville",
     cityName: "Fayetteville",
     region: "nwa",
+    privateAppointment: true,
     nearestShowroom: SHOWROOMS.rogers,
     metaTitle:
       "Countertops in Fayetteville, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Fayetteville countertop fabrication and installation. Our Rogers showroom is 25 minutes north with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Countertops for Fayetteville remodels and custom homes: quartzite, marble, granite and quartz, templated to older walls. Choose slabs in Rogers, 25 min up I-49.",
     heroSubtitle:
-      "Fayetteville's mix of historic character homes and new construction calls for a fabricator who can handle both. Our Rogers showroom is 25 minutes up I-49.",
+      "Fayetteville's historic homes and custom builds deserve stone that fits the house. Choose your slab at our Rogers showroom, 25 minutes up I-49, and our own crews template, fabricate, and install it.",
     localContext:
       "From Craftsman bungalows in Washington-Willow to new builds south of Wedington, Fayetteville homeowners need stone that fits the home — not just the trend. We serve Fayetteville, Farmington, Elkins, Greenland, and the entire south NWA corridor.",
     driveTime: "~25 min via I-49",
     // PROJECT SLOT: owner-confirmed Fayetteville project here.
+    // 2026-12-20 custom residential update: luxury remodel and designer
+    // content uses only capabilities already published on this site. No
+    // projects, clients, prices, or turnaround promises added.
     sections: [
       {
         heading: "Fayetteville houses are not cookie-cutter, and templates prove it",
@@ -517,17 +568,29 @@ export const cityPages: Record<string, CityPageData> = {
         ],
       },
       {
+        heading: "Luxury remodels: stone that suits the house",
+        paragraphs: [
+          "A high-end remodel in an established Fayetteville home is a different job from a new build. The stone has to sit well with original trim, older windows, and walls that are rarely square, and it often has to look like it was always there. Natural stone usually earns its place: [quartzite](/stones/quartzite) for movement with a hard surface, [marble](/stones/marble) for the classic look with its tradeoffs explained up front, and [granite](/stones/natural-granite) in a honed or leathered finish for a softer, less glossy look.",
+          "The details are what make a remodel read as custom: a full-height backsplash cut from the same slab and fitted around windows and outlets, mitered edges that give a slab a heavier profile, or an island with a [waterfall panel](/knowledge/waterfall-countertop-island-guide). We plan seams and pattern flow with you at slab selection, and laser templating captures the room as built so the stone fits walls that were never straight.",
+        ],
+      },
+      {
+        heading: "Working with your designer, architect, or remodeler",
+        paragraphs: [
+          "Most luxury remodels involve more than one professional. Interior designers and architects can send drawings and specs for review and bring clients to Rogers to choose the slab together; see [working with designers](/designers). Remodelers and custom builders can use our [builder and contractor program](/builders). Either way, the same shop templates, fabricates, and installs, so one team owns the result.",
+        ],
+      },
+      {
         heading: "Remodels, done in the right order",
         paragraphs: [
-          "Most of our Fayetteville work is remodel work, and remodels live or die on sequence. Cabinets first, always. Once your cabinets are set and level, we digitally template the space. Fabrication happens at our Rogers facility, and then our install crew comes back to set the tops. Exact dimensions are captured at template and confirmed on your quote, so there are no surprises between the measurement and the install.",
-          "If you are updating a rental near campus or a family home in Wilson Park, the material conversation is different for each. [Engineered quartz](/stones/engineered-quartz) takes daily abuse without maintenance. [Granite](/stones/natural-granite) and [quartzite](/stones/quartzite) bring natural variation that suits older homes. [Marble](/stones/marble) is beautiful and honest about its tradeoffs. We will tell you which is which.",
+          "Remodels live or die on sequence. Cabinets first, always. Once your cabinets are set and level, we digitally template the space. Fabrication happens at our Rogers facility, and then our install crew comes back to set the tops. Exact dimensions are captured at template and confirmed on your quote, so there are no surprises between the measurement and the install.",
+          "Smaller scopes follow the same process. A bathroom vanity, a bar top, or a rental near campus gets the same in-house template, fabrication, and install as a full kitchen, and [engineered quartz](/stones/engineered-quartz) is a durable, easy-care choice where turnover is high.",
         ],
       },
       {
         heading: "The I-49 trip is the easy part",
         paragraphs: [
-          "Our Rogers showroom is about 25 minutes up I-49, a straight shot with 1,000+ slabs waiting at the end of it. Most Fayetteville customers make that drive once, tag their slab, and never need to come back. The template trip and the install trip happen at your house on our schedule with yours. We cover all of south Washington County from the same shop: Fayetteville, Farmington, Greenland, and Elkins.",
-          "For landlords and investors near campus, it is worth asking about smaller-scope work while you are at it. Bathroom vanities and bar tops are quick projects for a shop this size, and durable, easy-clean surfaces are the right call for rental turnover. The same in-house crew handles a vanity top with the same process as a full kitchen.",
+          "Our Rogers showroom is about 25 minutes up I-49, a straight shot with 1,000+ slabs waiting at the end of it. Most Fayetteville customers make that drive once, choose their slab, and never need to come back. The template trip and the install trip happen at your house. We cover all of south Washington County from the same shop: Fayetteville, Farmington, Greenland, and Elkins.",
         ],
       },
     ],
@@ -548,6 +611,14 @@ export const cityPages: Record<string, CityPageData> = {
       {
         q: "Can you work with older home layouts in Fayetteville?",
         a: "Absolutely. Laser templating means we can handle unusual angles, non-standard depths, and tight spaces common in Fayetteville's older neighborhoods. The stone fits right the first time.",
+      },
+      {
+        q: "Can you do a full-height stone backsplash in an older home?",
+        a: "Yes. A full-height backsplash from the same slab is templated with the countertops, so window and outlet openings and out-of-square walls are measured as built. It takes extra material, so plan for it when you choose the slab.",
+      },
+      {
+        q: "Can I bring my designer or architect to the showroom?",
+        a: "Yes. Bring your designer, architect, or remodeler and your drawings. Request a private showroom appointment through the form on this page, and our Rogers team will contact you to confirm a time.",
       },
       {
         q: "Do you template before or after cabinets are installed?",
