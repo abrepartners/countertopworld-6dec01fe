@@ -33,6 +33,9 @@ const SILICA_RELEASED = silicaGuideReleased();
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
 const { WORKFORCE_LINKS } = await loadTsModule('src', 'data', 'workforce.ts');
+// Loaded separately (not merged into the cityPages import above) so this patch
+// applies independently of the NWA private-appointment patch.
+const { CENTRAL_SHOWROOM_SERVICE } = await loadTsModule('src', 'data', 'cityPages.ts');
 const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
 
@@ -467,6 +470,7 @@ function cityBodyHtml(city) {
   }
   if (city.workforceCallout) parts.push(workforceCalloutHtml());
   if (city.safetyCallout) parts.push(safetyCalloutHtml());
+  if (city.centralShowroomService) parts.push(centralShowroomServiceHtml(s));
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
     parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3>`);
@@ -481,6 +485,15 @@ function cityBodyHtml(city) {
   parts.push('</article>');
   parts.push('</div>');
   return parts.join('\n      ');
+}
+
+// Owner-approved Bryant private appointment callout (static twin of
+// src/components/ShowroomServiceCallout.tsx). The lead form needs JS, so the
+// static CTA gives the showroom phone number.
+function centralShowroomServiceHtml(showroom) {
+  const c = cityStyles;
+  const P = CENTRAL_SHOWROOM_SERVICE;
+  return `<aside aria-labelledby="showroom-service-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="showroom-service-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong>: call <a href="tel:${showroom.phone.replace(/[^0-9]/g, '')}" class="${c.inlineLink}">${esc(showroom.phone)}</a>.</p></aside>`;
 }
 
 // Static, crawlable HTML for the /areas index (same idea as cityBodyHtml).

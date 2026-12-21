@@ -20,6 +20,9 @@ export type CityPageData = {
   heroSubtitle: string;
   localContext: string;
   driveTime: string;
+  // Owner-approved Bryant white-glove / private appointment callout
+  // (CENTRAL_SHOWROOM_SERVICE); Central Arkansas pages only.
+  centralShowroomService?: boolean;
   sections: CitySection[];
   // Owner-approved safety callout (claims.json safetyStatement); Rogers and Bryant only.
   safetyCallout?: boolean;
@@ -85,6 +88,7 @@ export const cityPages: Record<string, CityPageData> = {
     slug: "little-rock",
     cityName: "Little Rock",
     region: "central",
+    centralShowroomService: true,
     nearestShowroom: SHOWROOMS.bryant,
     metaTitle:
       "Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World",
@@ -109,6 +113,13 @@ export const cityPages: Record<string, CityPageData> = {
         paragraphs: [
           "Little Rock has the deepest bench of designers, custom builders, and commercial general contractors in Arkansas, and much of our production capacity exists to serve them. We are members of the Home Builders Association of Greater Little Rock, a CBUSA vendor, and BBB Accredited. For projects that spec a brand by name, we hold six manufacturer certifications: Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec. Certified fabrication is what keeps those manufacturer warranties intact.",
           "For commercial and multifamily work, in-house capacity is the whole story. Because our saws, routers, and install crews are ours, we can hold a construction schedule without waiting on a third party. Multi-unit and phased projects are quoted and sequenced against your timeline, not ours. See [commercial countertop fabrication](/commercial-countertops) for how commercial projects run.",
+        ],
+      },
+      {
+        heading: "Custom homes and luxury remodels in Little Rock",
+        paragraphs: [
+          "A custom kitchen in Chenal Valley or a whole-house remodel in The Heights is judged on details: how the island reads from the room, where the seams land, and whether the stone carries past the countertop. Those decisions are best made with the plans on the table, before the stone is chosen. We talk through island size, slab count, and seam placement with you, and your designer or builder, before a slab is chosen.",
+          "The details we fabricate in-house include [waterfall islands](/knowledge/waterfall-countertop-island-guide), mitered edges that make a slab read thicker, and full-height backsplashes cut from the same slab as the counters. [Quartzite](/stones/quartzite) and [marble](/stones/marble) bring the movement a feature island deserves, and honed and leathered finishes are worth seeing in person before you decide. Designers and architects can start with [working with designers](/designers); custom builders can see the [builder and contractor program](/builders).",
         ],
       },
       {
@@ -157,6 +168,7 @@ export const cityPages: Record<string, CityPageData> = {
     safetyCallout: true,
     cityName: "Bryant",
     region: "central",
+    centralShowroomService: true,
     nearestShowroom: SHOWROOMS.bryant,
     metaTitle:
       "Countertops in Bryant, AR | Granite, Quartz & Marble — Countertop World",
@@ -616,12 +628,17 @@ export const cityPages: Record<string, CityPageData> = {
         q: "Can you handle new construction in Conway?",
         a: "Yes. We work with builders throughout Central Arkansas for new construction and remodel projects. Builder accounts get volume pricing and priority scheduling. Call (501) 481-8117.",
       },
+      {
+        q: "Do you install at Greers Ferry Lake?",
+        a: "Yes. Our crews install at homes and lake houses around Greers Ferry Lake, served from our Bryant shop. Slab selection is at our Bryant showroom; templating and installation happen on site.",
+      },
     ],
   },
   "hot-springs": {
     slug: "hot-springs",
     cityName: "Hot Springs",
     region: "central",
+    centralShowroomService: true,
     nearestShowroom: SHOWROOMS.bryant,
     metaTitle:
       "Countertops in Hot Springs, AR | Granite, Quartz & Marble — Countertop World",
@@ -646,6 +663,13 @@ export const cityPages: Record<string, CityPageData> = {
         paragraphs: [
           "Our shop is in Bryant, about 50 minutes east on US-70, and the process is built so you only make that drive once. Trip one is yours: walk the yard, compare full slabs in person, and tag your stone. The remaining trips are ours. We come to Garland County to digitally template after your cabinets are set, and we come back to install when your tops are finished. Exact dimensions are captured at template and confirmed on your quote.",
           "The distance does not change who does the work. Templating, sawjet cutting, CNC routing, edge profiling, and installation are all done by Countertop World W-2 employees. No subcontractors, whether the job is five minutes from the shop or fifty.",
+        ],
+      },
+      {
+        heading: "Second homes on Lake Hamilton and Lake Ouachita",
+        paragraphs: [
+          "If your lake house is a second home, that changes how a countertop project should be planned. Template and install both need the cabinets set and someone to let the crew in, so line up those dates with your builder, contractor, or whoever looks after the house while you are away. Most clients choose their slab in a single visit to Bryant, and a private showroom appointment, including on a Saturday, can make that visit easier to fit around time at the lake.",
+          "Inside, a lake house kitchen often sees more guests in a few weeks than a primary home does in months. Durable [quartzite](/stones/quartzite) and [granite](/stones/natural-granite) (sealed periodically) and low-maintenance [engineered quartz](/stones/engineered-quartz) all suit that kind of use. For covered patios and outdoor kitchens, stick with granite or [porcelain](/stones/porcelain), as covered above. Our guide to [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas) goes further.",
         ],
       },
       {
@@ -675,7 +699,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "How does scheduling work with the drive?",
-        a: "You make one trip to Bryant to pick your slab. After that, we come to you: a template trip once your cabinets are set, and an install trip when your tops are fabricated. Dates are confirmed at quote, and the distance does not add cost or steps for you.",
+        a: "You make one trip to Bryant to pick your slab. After that, we come to you: a template trip once your cabinets are set, and an install trip when your tops are fabricated. Dates are confirmed at quote.",
       },
       {
         q: "Do outdoor countertops need special care here?",
@@ -690,3 +714,24 @@ export const cityPages: Record<string, CityPageData> = {
 };
 
 export const cityPageSlugs = Object.keys(cityPages);
+
+// Bryant private showroom appointments (Central Arkansas pages). Bryant
+// offers the same white-glove service and
+// private appointments as Rogers, and Saturdays are by appointment only.
+// Heading and body reuse owner-approved wording verbatim ("Beautiful spaces
+// begin with exceptional craftsmanship." and "White-glove service for custom
+// homes and luxury remodels. Private VIP appointments available Saturdays by
+// appointment only."). The NWA-specific line ("...Northwest Arkansas's finest
+// homes") is not used here. Requests go through the page's existing lead form
+// (#city-contact, routed to the Bryant team); staff confirm a time. No booking
+// calendar, guaranteed availability or extra concierge services are promised.
+export const CENTRAL_SHOWROOM_SERVICE = {
+  kicker: "Bryant Showroom · Private Appointments",
+  heading: "Beautiful spaces begin with exceptional craftsmanship.",
+  body: "White-glove service for custom homes and luxury remodels. Private VIP appointments available Saturdays by appointment only.",
+  howTo:
+    "Bring your plans, elevations, cabinet drawings, or your designer. Use the form on this page to request a private appointment and tell us which days suit you, including Saturday. Saturdays are not walk-in hours; our Bryant team will contact you to confirm a time.",
+  hours: "Regular showroom hours are Monday through Friday, 8am to 5pm.",
+  cta: "Request a Private Showroom Appointment",
+  anchor: "#city-contact",
+};

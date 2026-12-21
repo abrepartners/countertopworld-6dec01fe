@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
 import SmsConsent from './SmsConsent';
+import ShowroomServiceCallout from './ShowroomServiceCallout';
 import {
   ArrowLeft, ArrowRight, MapPin, Clock, Phone, Star,
   Shield, Gem, Ruler, ChevronDown,
@@ -278,6 +279,8 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
             </div>
           </section>
         </Reveal>
+
+        {data.centralShowroomService && <ShowroomServiceCallout />}
 
         {/* Materials */}
         <Reveal>
