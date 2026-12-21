@@ -472,7 +472,7 @@ function cityPhotoGalleryHtml(city) {
 
 // Static twin of src/components/CityHeroPhotos.tsx. No lazy loading here: a lazy
 // image makes the browser lay the page out before the CSS arrives, which counts
-// as a layout shift. The photos are small (6 to 47 KB each on a phone).
+// as a layout shift. The photos are small: about 50 KB each at the size a phone picks.
 function cityHeroPhotosHtml(city) {
   const photos = getHeroPhotos(city.slug);
   if (!photos.length) return '';
