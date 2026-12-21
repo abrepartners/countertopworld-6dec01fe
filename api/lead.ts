@@ -8,6 +8,9 @@
 //   GHL_TOKEN          — CW's Private Integration Token (starts with "pit-")
 //   GHL_LOCATION_ID    — CW's GHL sub-account ID
 
+import { is_preview, make_pick, save_fields, VISIT_STEPS } from "./_calendar";
+import { SHOWROOMS } from "../src/lib/visit";
+
 export const config = { runtime: "edge" };
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
@@ -35,6 +38,7 @@ const MARKETING_NEW_LEAD_STAGE_ID = "7691dba2-aa85-4219-b5f3-f5f3672d22dd";
 // keep the original form visible to whoever reads it.
 const FORM_LABELS: Record<string, string> = {
   homepage: "Homepage estimate form",
+  book: "Booking page",
   builders: "Builders page form",
   designers: "Designers page form",
   city: "City page estimate form",
@@ -55,7 +59,12 @@ type LeadPayload = {
   phone?: string;
   clientType?: string;
   preferredLocation?: string;
+  companyName?: string;
   scope?: string;
+  // Booking page questions (same answers as the Facebook lead form).
+  project_type?: string;
+  timeline?: string;
+  measurements?: string;
   details?: string;
   // City landing page the lead came from (set by CityPageLayout forms).
   source_city?: string;
@@ -80,6 +89,11 @@ type LeadPayload = {
   referrer_email?: string;
   referral_code?: string;
   gift_card?: string;
+  // What they want: "visit" (book a showroom visit) or "info" (information first).
+  intent?: string;
+  // Bot checks: milliseconds the page was open, and a field people never see.
+  form_ms?: string;
+  reference_note?: string;
   // SMS opt-in checkbox ("on" when ticked; absent when not).
   sms_consent?: string;
   // Marketing attribution — forwarded from the website's attribution capture.
@@ -204,7 +218,19 @@ export function form_key(p: LeadPayload): string {
   if (path.startsWith("/areas/") || p.source_city) return "city";
   if (path.startsWith("/teams")) return "teams-consult";
   if (path.startsWith("/refer")) return "referral";
+  if (path.startsWith("/book")) return "book";
   return "homepage";
+}
+
+// The path this lead takes. Only the website lead forms ask, so anything
+// else (referrals, teams, older cached pages) has no path and gets no follow-up
+// emails. A likely bot is still saved, but never emailed.
+export function lead_path(p: LeadPayload): "visit" | "info" | "bot-check" | undefined {
+  if (!["homepage", "book", "city", "builders", "designers"].includes(form_key(p))) return undefined;
+  if (p.intent !== "visit" && p.intent !== "info") return undefined;
+  const ms = Number(p.form_ms);
+  if (p.reference_note || !(ms >= 3000)) return "bot-check";
+  return p.intent;
 }
 
 export function form_label(p: LeadPayload): string {
@@ -240,6 +266,9 @@ export function tags_for(p: LeadPayload): string[] {
   else if (ct.includes("designer") || ct.includes("architect"))
     out.add("designer");
   else out.add("retail");
+
+  const path = lead_path(p);
+  if (path) out.add(path === "bot-check" ? path : `intent:${path}`);
 
   // Attribution-derived tags — makes it easy to filter GHL contact lists by paid
   // source for Customer Match audience sync + reporting.
@@ -457,6 +486,18 @@ export default async function handler(req: Request): Promise<Response> {
     body.route_basis = route.basis;
   }
 
+  // Preview sites share the live CRM. Without ?test_event_code= nothing is saved
+  // and nobody is alerted; the visitor still sees real open times.
+  if (is_preview() && !body.test_event_code) {
+    const room = showroom_label(body);
+    const path = lead_path(body);
+    const pick_token =
+      room && path && path !== "bot-check"
+        ? await make_pick({ token, locationId }, { contactId: "preview", showroom: room as "Bryant" | "Rogers", dry: true })
+        : undefined;
+    return ok({ ok: true, dry_run: true, pick_token });
+  }
+
   const { firstName, lastName } = split_name(body.name);
   // Shared id for client Pixel <-> server CAPI dedupe; returned to the client.
   const eventId = crypto.randomUUID();
@@ -469,6 +510,9 @@ export default async function handler(req: Request): Promise<Response> {
   // surface alongside the contact in the CRM.
   const noteLines: string[] = [`Website form: ${formLabel}`];
   if (body.clientType) noteLines.push(`Client type: ${body.clientType}`);
+  if (body.companyName) noteLines.push(`Company: ${body.companyName}`);
+  if (body.intent === "visit") noteLines.push("Wants to: book a showroom visit");
+  if (body.intent === "info") noteLines.push("Wants to: get information first");
   if (body.preferredLocation)
     noteLines.push(`Preferred showroom: ${body.preferredLocation}`);
   if (body.source_city) noteLines.push(`Source city: ${body.source_city}`);
@@ -494,6 +538,9 @@ export default async function handler(req: Request): Promise<Response> {
           : `Routed to: ${route.showroom} (ZIP ${route.zip || "missing"} is outside the mapped counties; please confirm the showroom)`,
       );
   }
+  if (body.project_type) noteLines.push(`Updating: ${body.project_type}`);
+  if (body.timeline) noteLines.push(`Wants it installed: ${body.timeline}`);
+  if (body.measurements) noteLines.push(`Measurements: ${body.measurements}`);
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
   noteLines.push(
@@ -533,6 +580,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (lastName) contactPayload.lastName = lastName;
   if (body.email) contactPayload.email = body.email;
   if (body.phone) contactPayload.phone = body.phone;
+  if (body.companyName) contactPayload.companyName = body.companyName;
   if (formKey === "referral") {
     if (body.new_address) contactPayload.address1 = body.new_address.trim();
     if (body.new_city) contactPayload.city = body.new_city.trim();
@@ -612,6 +660,31 @@ export default async function handler(req: Request): Promise<Response> {
     }
   }
 
+  // The pick link books a visit without retyping anything. It goes on the contact
+  // before the opportunity, because the opportunity starts the CRM follow-up.
+  let pickToken: string | undefined;
+  const path = lead_path(body);
+  if (contactId && path) {
+    try {
+      const room = showroom as "Bryant" | "Rogers" | undefined;
+      if (room && path !== "bot-check")
+        pickToken = await make_pick({ token, locationId }, { contactId, showroom: room, dry: false });
+      await save_fields({ token, locationId }, contactId, {
+        cw_intent: path,
+        cw_visit_step: VISIT_STEPS.sent,
+        cw_pick_token: pickToken ?? "",
+        cw_showroom: room ?? "",
+        cw_showroom_address: room ? `${SHOWROOMS[room].street}, ${SHOWROOMS[room].city}` : "",
+        cw_showroom_phone: room ? SHOWROOMS[room].phone : "",
+        ...(body.project_type ? { cw_project_type: body.project_type } : {}),
+        ...(body.timeline ? { cw_timeline: body.timeline } : {}),
+        ...(body.measurements ? { cw_measurements: body.measurements } : {}),
+      });
+    } catch {
+      /* best-effort: the lead is saved, and the page falls back to the calendar */
+    }
+  }
+
   // Every website lead opens an opportunity so it shows in a pipeline:
   //   builders / designers -> Builder/Developer (B2B) at "Application Submitted"
   //   team water requests  -> Marketing Pipeline at "New Lead"
@@ -667,5 +740,5 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   await fireMetaLead(req, body, eventId);
-  return ok({ ok: true, duplicate, opportunity, event_id: eventId });
+  return ok({ ok: true, duplicate, opportunity, event_id: eventId, pick_token: pickToken });
 }

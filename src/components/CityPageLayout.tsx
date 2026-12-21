@@ -11,6 +11,10 @@ import {
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
+import IntentChoice, { type Intent } from '../components/IntentChoice';
+import ProjectQuestions from '../components/ProjectQuestions';
+import LeadNextStep, { type SentLead } from '../components/LeadNextStep';
+import BotTrap from '../components/BotTrap';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import type { CityPageData } from '../data/cityPages';
@@ -65,6 +69,8 @@ const steps = [
 export default function CityPageLayout({ data }: { data: CityPageData }) {
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [intent, setIntent] = useState<Intent>('visit');
+  const [sentLead, setSentLead] = useState<SentLead>();
 
   useEffect(() => {
     const cleanupHead = applyPageHead({
@@ -135,12 +141,21 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
     const formData = new FormData(form);
     formData.append('clientType', 'Homeowner');
     formData.append('preferredLocation', data.region === 'nwa' ? 'Rogers' : 'Bryant');
+    formData.append('intent', intent);
     formData.append('source_city', data.cityName);
-    submitLead(formData, 'city').then(({ ok, eventId }) => {
-      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+    submitLead(formData, 'city').then(({ ok, eventId, pickToken, dryRun }) => {
+      if (ok) {
+        if (!dryRun) trackLead({ eventId });
+        setSentLead({
+          name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
+          showroom: data.region === 'nwa' ? 'Rogers' : 'Bryant', token: pickToken, at: new Date(),
+        });
+        setFormStatus('success');
+        form.reset();
+      }
       else setFormStatus('error');
     });
-  }, [data]);
+  }, [data, intent]);
 
   const benefits = [
     { Icon: Gem, title: `1,000+ slabs on-site.`, desc: `Visit the showroom and pick the exact slab that goes in your ${data.cityName} kitchen. New inventory arrives weekly.` },
@@ -383,17 +398,8 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   Book a complimentary design consultation for your {data.cityName} project.
                 </h2>
               </div>
-              {formStatus === 'success' ? (
-                <div className="text-center py-16 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
-                  <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">Thank you!</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day.</p>
-                  <div className="flex justify-center gap-4 flex-wrap">
-                    <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
-                      <Phone size={14} /> {data.nearestShowroom.phone}
-                    </a>
-                  </div>
-                </div>
+              {formStatus === 'success' && sentLead ? (
+                <LeadNextStep lead={sentLead} />
               ) : (
                 <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
                   <div className="bg-granite/60 rounded-[12px] border border-stone-gold/10 p-5">
@@ -403,13 +409,15 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                     </div>
                     <p className="text-[12px] text-cool-gray font-light">This form is tagged for {data.cityName} — you'll be connected with our {data.region === 'nwa' ? 'Rogers' : 'Bryant'} team.</p>
                   </div>
+                  <IntentChoice value={intent} onChange={setIntent} />
                   <div className="flex flex-col md:flex-row gap-8">
                     <div className="w-full"><label htmlFor="c-name" className="sr-only">Name</label><input id="c-name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
-                    <div className="w-full"><label htmlFor="c-phone" className="sr-only">Phone</label><input id="c-phone" name="phone" type="tel" placeholder="Phone" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                    <div className="w-full"><label htmlFor="c-phone" className="sr-only">Phone</label><input id="c-phone" name="phone" type="tel" placeholder={intent === 'visit' ? 'Phone' : 'Phone (optional)'} required={intent === 'visit'} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   </div>
                   <div><label htmlFor="c-email" className="sr-only">Email</label><input id="c-email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
-                  <div><label htmlFor="c-scope" className="sr-only">Project scope</label><input id="c-scope" name="scope" type="text" placeholder="Project scope (e.g., Kitchen remodel, new build, bathroom vanity)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                  <ProjectQuestions clientType="Homeowner" />
                   <div><label htmlFor="c-details" className="sr-only">Details</label><textarea id="c-details" name="details" placeholder="Tell us about your project..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
+                  <BotTrap />
                   <SmsConsent />
                   <div className="mt-4 text-center">
                     <button type="submit" className="inline-flex items-center justify-center px-8 py-3.5 rounded-[6px] text-[14px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500">
@@ -450,7 +458,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
 
       <SiteFooter />
 
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <a href="#city-contact" onClick={e => { e.preventDefault(); document.getElementById('city-contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] text-[13px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500 no-underline">
             Book a Complimentary Consultation

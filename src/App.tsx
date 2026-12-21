@@ -8,6 +8,11 @@ import {
 import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
 import { submitLead } from './lib/lead';
+import IntentChoice, { type Intent } from './components/IntentChoice';
+import ProjectQuestions, { ShowroomChoice, type ClientType } from './components/ProjectQuestions';
+import type { ShowroomKey } from './lib/visit';
+import LeadNextStep, { type SentLead } from './components/LeadNextStep';
+import BotTrap from './components/BotTrap';
 import { trackLead } from './lib/tracking';
 import { telHref } from './lib/utils';
 import SmsConsent from './components/SmsConsent';
@@ -524,6 +529,8 @@ function Portfolio() {
 function Visit() {
   const [clientType, setClientType] = useState('Homeowner');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [intent, setIntent] = useState<Intent>('visit');
+  const [sentLead, setSentLead] = useState<SentLead>();
   const locations = [
     { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
     { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
@@ -554,16 +561,8 @@ function Visit() {
       <Reveal><div id="contact" className="py-28 md:py-36 px-6 lg:px-10 bg-obsidian border-t border-stone-gold/10">
         <div className="max-w-[800px] mx-auto">
           <div className="text-center mb-16"><p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Contact</p><h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-vein-white tracking-tight leading-tight">Book a complimentary design consultation.</h2></div>
-          {formStatus === 'success' ? (
-            <div className="text-center py-16 animate-fade-in">
-              <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
-              <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">Thank you!</h3>
-              <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day. In the meantime, you are welcome to call us directly.</p>
-              <div className="flex justify-center gap-4 flex-wrap">
-                <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119</a>
-                <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117</a>
-              </div>
-            </div>
+          {formStatus === 'success' && sentLead ? (
+            <LeadNextStep lead={sentLead} />
           ) : (
           <form className="flex flex-col gap-8" onSubmit={(e) => {
             e.preventDefault();
@@ -571,23 +570,34 @@ function Visit() {
             const form = e.currentTarget;
             const formData = new FormData(form);
             formData.append('clientType', clientType);
+            formData.append('intent', intent);
             // Append marketing attribution captured on first page load — GCLID,
             // UTMs, etc. The edge function writes them to GHL as custom fields +
             // contact notes so the native GHL↔Google Ads integration can fire
             // offline conversions with the original click ID.
-            submitLead(formData, 'homepage').then(({ ok, eventId }) => {
-      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
-      else setFormStatus('error');
-    });
+            submitLead(formData, 'homepage').then(({ ok, eventId, pickToken, dryRun }) => {
+              if (ok) {
+                if (!dryRun) trackLead({ eventId });
+                setSentLead({
+                  name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
+                  showroom: formData.get('preferredLocation') as ShowroomKey, token: pickToken, at: new Date(),
+                });
+                setFormStatus('success');
+                form.reset();
+              }
+              else setFormStatus('error');
+            });
           }}>
+            <IntentChoice value={intent} onChange={setIntent} />
             <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">I am a:</legend>
               <div className="flex flex-wrap gap-3" role="radiogroup">{['Homeowner', 'Builder / Contractor', 'Designer / Architect'].map((type) => <button key={type} type="button" role="radio" aria-checked={clientType === type} onClick={() => setClientType(type)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${clientType === type ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{type}</button>)}</div>
             </fieldset>
             <ShowroomChoice />
-            <div className="flex flex-col md:flex-row gap-8"><div className="w-full"><label htmlFor="name" className="sr-only">Name</label><input id="name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div><div className="w-full"><label htmlFor="phone" className="sr-only">Phone</label><input id="phone" name="phone" type="tel" placeholder="Phone" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div></div>
+            <div className="flex flex-col md:flex-row gap-8"><div className="w-full"><label htmlFor="name" className="sr-only">Name</label><input id="name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div><div className="w-full"><label htmlFor="phone" className="sr-only">Phone</label><input id="phone" name="phone" type="tel" placeholder={intent === 'visit' ? 'Phone' : 'Phone (optional)'} required={intent === 'visit'} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div></div>
             <div><label htmlFor="email" className="sr-only">Email</label><input id="email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
-            <div><label htmlFor="scope" className="sr-only">Project scope</label><input id="scope" name="scope" type="text" placeholder="Project scope (e.g., Kitchen remodel, new build, commercial)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+            <ProjectQuestions clientType={clientType as ClientType} />
             <div><label htmlFor="details" className="sr-only">Project details</label><textarea id="details" name="details" placeholder="Tell us more about your project..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
+            <BotTrap />
             <SmsConsent />
             <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending…' : 'Submit inquiry'}</PillButton></div>
             {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
@@ -601,7 +611,6 @@ function Visit() {
 
 /* ── FOOTER ── */
 import SiteFooter from './components/SiteFooter';
-import ShowroomChoice from './components/ShowroomChoice';
 
 /* ── HOMEPAGE FAQ ── */
 const homeFaqItems = [
@@ -774,7 +783,7 @@ function HomePage() {
       <main id="main-content"><Hero /><About /><ChapterDivider /><Materials /><ChapterDivider label="tailored for you" /><WhoWeServe /><ChapterDivider /><Process /><Portfolio /><ChapterDivider label="what people are saying" /><Reviews /><ChapterDivider label="recognized by" /><Credentials /><ChapterDivider label="come see us" /><Visit /></main>
       <HomepageFAQ />
       <SiteFooter />
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Book a Complimentary Consultation</PillButton></div></div>
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Book a Complimentary Consultation</PillButton></div></div>
     </div>
   );
 }

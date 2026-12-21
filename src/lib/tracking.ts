@@ -23,27 +23,14 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
   }
 }
 
-// Fired when a booking is actually COMPLETED in the GHL calendar widget on
-// /book (detected via the widget's `set-sticky-contacts` postMessage, which it
-// sends to the parent page only from its submission-success handler).
-//
-// Lead is the primary signal — the Meta retail ads optimize to the pixel LEAD
-// event. Schedule is kept as a secondary breadcrumb, now fired at the honest
-// moment (booking completed, not page load), so the legacy ad set optimizing
-// to SCHEDULE also starts receiving real signal until it is migrated to LEAD.
-export function trackBookingComplete() {
+// A visit booked by someone whose Lead was already counted when their form went
+// through. Counts the visit only, never a second Lead.
+export function trackVisitBooked() {
   if (typeof window === 'undefined') return;
-
-  if (window.fbq) {
-    window.fbq('track', 'Lead');
-    window.fbq('track', 'Schedule');
-  }
-
+  if (window.fbq) window.fbq('track', 'Schedule');
   if (window.gtag) {
-    window.gtag('event', 'generate_lead', { value: 0, currency: 'USD' });
-    window.gtag('event', 'conversion', {
-      send_to: 'AW-6873435929/booking',
-    });
+    window.gtag('event', 'showroom_visit_booked');
+    window.gtag('event', 'conversion', { send_to: 'AW-6873435929/booking' });
   }
 }
 
