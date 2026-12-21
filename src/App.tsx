@@ -523,7 +523,6 @@ function Portfolio() {
 /* ── VISIT + CONTACT ── */
 function Visit() {
   const [clientType, setClientType] = useState('Homeowner');
-  const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
     { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
@@ -572,7 +571,6 @@ function Visit() {
             const form = e.currentTarget;
             const formData = new FormData(form);
             formData.append('clientType', clientType);
-            formData.append('preferredLocation', location);
             // Append marketing attribution captured on first page load — GCLID,
             // UTMs, etc. The edge function writes them to GHL as custom fields +
             // contact notes so the native GHL↔Google Ads integration can fire
@@ -585,9 +583,7 @@ function Visit() {
             <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">I am a:</legend>
               <div className="flex flex-wrap gap-3" role="radiogroup">{['Homeowner', 'Builder / Contractor', 'Designer / Architect'].map((type) => <button key={type} type="button" role="radio" aria-checked={clientType === type} onClick={() => setClientType(type)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${clientType === type ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{type}</button>)}</div>
             </fieldset>
-            <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">Preferred showroom:</legend>
-              <div className="flex gap-3" role="radiogroup">{['Rogers', 'Bryant'].map((loc) => <button key={loc} type="button" role="radio" aria-checked={location === loc} onClick={() => setLocation(loc)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${location === loc ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{loc === 'Rogers' ? 'Rogers / NWA' : 'Bryant / Little Rock'}</button>)}</div>
-            </fieldset>
+            <ShowroomChoice />
             <div className="flex flex-col md:flex-row gap-8"><div className="w-full"><label htmlFor="name" className="sr-only">Name</label><input id="name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div><div className="w-full"><label htmlFor="phone" className="sr-only">Phone</label><input id="phone" name="phone" type="tel" placeholder="Phone" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div></div>
             <div><label htmlFor="email" className="sr-only">Email</label><input id="email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
             <div><label htmlFor="scope" className="sr-only">Project scope</label><input id="scope" name="scope" type="text" placeholder="Project scope (e.g., Kitchen remodel, new build, commercial)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
@@ -605,6 +601,7 @@ function Visit() {
 
 /* ── FOOTER ── */
 import SiteFooter from './components/SiteFooter';
+import ShowroomChoice from './components/ShowroomChoice';
 
 /* ── HOMEPAGE FAQ ── */
 const homeFaqItems = [
