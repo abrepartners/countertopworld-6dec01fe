@@ -6,10 +6,19 @@
 
 import { getAttribution } from './attribution';
 
-export type LeadResult = { ok: boolean; eventId?: string };
+export type LeadResult = {
+  ok: boolean;
+  eventId?: string;
+  /** Lets this person book an open showroom time without typing their details again. */
+  pickToken?: string;
+  /** Preview site: nothing was saved, so nothing should be counted either. */
+  dryRun?: boolean;
+};
 
 export async function submitLead(formData: FormData, formName: string): Promise<LeadResult> {
   formData.append('form_name', formName);
+  // How long the page was open before it was sent. Bots post in under 3 seconds.
+  formData.append('form_ms', String(Math.round(performance.now())));
   const attr = getAttribution();
   for (const [k, v] of Object.entries(attr)) {
     if (v) formData.append(k, v);
@@ -22,7 +31,8 @@ export async function submitLead(formData: FormData, formName: string): Promise<
   try {
     const r = await fetch('/api/lead', { method: 'POST', body: formData });
     const d = await r.json().catch(() => ({}) as Record<string, unknown>);
-    return { ok: r.ok && d?.ok === true, eventId: typeof d?.event_id === 'string' ? d.event_id : undefined };
+    const text = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
+    return { ok: r.ok && d?.ok === true, eventId: text(d?.event_id), pickToken: text(d?.pick_token), dryRun: d?.dry_run === true };
   } catch {
     return { ok: false };
   }

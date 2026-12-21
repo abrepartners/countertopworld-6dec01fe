@@ -47,6 +47,14 @@ export function trackBookingComplete() {
   }
 }
 
+// A visit booked by someone whose Lead was already counted when their form went
+// through. Counts the visit only, never a second Lead.
+export function trackVisitBooked() {
+  if (typeof window === 'undefined') return;
+  if (window.fbq) window.fbq('track', 'Schedule');
+  if (window.gtag) window.gtag('event', 'showroom_visit_booked');
+}
+
 export function trackViewContent(contentName?: string) {
   if (typeof window === 'undefined') return;
 

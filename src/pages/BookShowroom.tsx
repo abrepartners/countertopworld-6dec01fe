@@ -5,6 +5,7 @@ import { ArrowLeft, MapPin, Clock } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { appendAttributionToUrl } from '../lib/attribution';
 import { trackBookingComplete } from '../lib/tracking';
+import VisitPicker, { CallLine, VisitHeading, visitBody } from '../components/VisitPicker';
 
 // GoHighLevel calendar widgets. Three options total — Bryant splits into a
 // weekday round-robin and a Saturday-only calendar owned by David, since
@@ -40,7 +41,18 @@ const CALENDARS = {
 type Location = 'bryant' | 'rogers';
 type BryantSub = 'bryant_weekday' | 'bryant_saturday';
 
+// Links in our follow-up emails: /book?t=<who>&s=<time they tapped, in seconds>.
+function emailedPick() {
+  if (typeof window === 'undefined') return undefined;
+  const q = new URLSearchParams(window.location.search);
+  const token = q.get('t');
+  if (!token) return undefined;
+  const s = Number(q.get('s'));
+  return { token, start: s > 0 ? new Date(s * 1000).toISOString() : undefined };
+}
+
 export default function BookShowroom() {
+  const [pick] = useState(emailedPick);
   const [location, setLocation] = useState<Location>('bryant');
   const bryantSub: BryantSub = 'bryant_weekday'; // Saturday option removed 2026-08-27 per Thomas
 
@@ -95,6 +107,27 @@ export default function BookShowroom() {
     () => appendAttributionToUrl(`https://api.leadconnectorhq.com/widget/booking/${cal.id}`),
     [cal.id],
   );
+
+  if (pick) {
+    return (
+      <>
+      <main className="min-h-[80vh] bg-obsidian text-vein-white px-6 py-20 md:py-28">
+        <VisitPicker
+          token={pick.token}
+          preselected={pick.start}
+          intro={(showroom) => (
+            <>
+              <VisitHeading>{pick.start ? 'Confirm your time.' : 'Pick your time.'}</VisitHeading>
+              {showroom && <p className={`${visitBody} mb-6`}>Countertop World, {showroom} showroom</p>}
+            </>
+          )}
+          footer={(showroom) => <CallLine showroom={showroom} />}
+        />
+      </main>
+      <SiteFooter />
+      </>
+    );
+  }
 
   return (
     <>

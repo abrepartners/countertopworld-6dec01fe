@@ -9,6 +9,9 @@ import {
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
+import IntentChoice, { type Intent } from '../components/IntentChoice';
+import LeadNextStep, { type SentLead } from '../components/LeadNextStep';
+import BotTrap from '../components/BotTrap';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import { telHref } from '../lib/utils';
@@ -56,6 +59,8 @@ export default function DesignersPage() {
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [intent, setIntent] = useState<Intent>('visit');
+  const [sentLead, setSentLead] = useState<SentLead>();
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => { setLoaded(true); }, []);
@@ -135,11 +140,20 @@ export default function DesignersPage() {
     const formData = new FormData(form);
     formData.append('clientType', 'Designer / Architect');
     formData.append('preferredLocation', location);
-    submitLead(formData, 'designers').then(({ ok, eventId }) => {
-      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+    formData.append('intent', intent);
+    submitLead(formData, 'designers').then(({ ok, eventId, pickToken, dryRun }) => {
+      if (ok) {
+        if (!dryRun) trackLead({ eventId });
+        setSentLead({
+          name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
+          showroom: location === 'Rogers' ? 'Rogers' : 'Bryant', token: pickToken, at: new Date(),
+        });
+        setFormStatus('success');
+        form.reset();
+      }
       else setFormStatus('error');
     });
-  }, [location]);
+  }, [location, intent]);
 
   const metrics = [
     { value: 'Only', label: 'Sasso-Lux in Arkansas' },
@@ -431,16 +445,8 @@ export default function DesignersPage() {
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Get Started</p>
                 <h2 id="contact-heading" className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-vein-white tracking-tight leading-tight">Start a project with Countertop World.</h2>
               </div>
-              {formStatus === 'success' ? (
-                <div className="text-center py-16 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
-                  <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">We will be in touch.</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, you are welcome to call us directly.</p>
-                  <div className="flex justify-center gap-4 flex-wrap">
-                    <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117 Bryant</a>
-                    <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119 Rogers</a>
-                  </div>
-                </div>
+              {formStatus === 'success' && sentLead ? (
+                <LeadNextStep lead={sentLead} />
               ) : (
                 <form ref={formRef} className="flex flex-col gap-8" onSubmit={handleSubmit}>
                   <div className="bg-granite/60 rounded-[12px] border border-stone-gold/10 p-5">
@@ -450,6 +456,7 @@ export default function DesignersPage() {
                     </div>
                     <p className="text-[12px] text-cool-gray font-light">This form is pre-tagged for designer inquiries. You will receive a dedicated project manager and priority spec review.</p>
                   </div>
+                  <IntentChoice value={intent} onChange={setIntent} />
                   <fieldset className="flex flex-col gap-3 border-none p-0">
                     <legend className="text-[12px] text-cool-gray font-light tracking-wide">Preferred showroom:</legend>
                     <div className="flex gap-3" role="radiogroup">
@@ -471,6 +478,7 @@ export default function DesignersPage() {
                   </div>
                   <div><label htmlFor="d-scope" className="sr-only">Project description</label><input id="d-scope" name="scope" type="text" placeholder="Project type (e.g., residential kitchen, commercial lobby, bath remodel)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   <div><label htmlFor="d-details" className="sr-only">Details</label><textarea id="d-details" name="details" placeholder="Tell us about the project — materials, finishes, edge profiles, or specs you have in mind..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
+                  <BotTrap />
                   <SmsConsent />
                   <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending...' : 'Submit inquiry'}</PillButton></div>
                   {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
