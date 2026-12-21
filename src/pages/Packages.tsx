@@ -201,7 +201,7 @@ const FAQ = [
   },
   {
     q: 'Where are your showrooms?',
-    a: 'Two Arkansas locations: 26096 Interstate 30, Bryant, AR 72022 and 1706 Commerce Dr, Rogers, AR 72756. Open Monday through Saturday.',
+    a: 'Two Arkansas locations: 26096 Interstate 30, Bryant, AR 72022 and 1706 W Commerce Dr, Rogers, AR 72756. Open Monday through Friday; Saturdays by appointment only.',
   },
 ];
 
@@ -732,7 +732,7 @@ export default function Packages() {
           </Link>
         </div>
         <p className="mt-12 text-cool-gray text-[13px]">
-          Two showrooms · Bryant, AR · Rogers, AR · Open M–Sat
+          Two showrooms · Bryant, AR · Rogers, AR · Open M–F · Sat by appointment only
         </p>
       </section>
     </main>

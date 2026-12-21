@@ -26,7 +26,7 @@ const CALENDARS = {
   bryant_saturday: {
     id: 'lqA2vLmq9ao8E1vPdVt0',
     title: 'Saturday · With David',
-    hours: 'Sat 9am–1pm',
+    hours: 'By appointment only',
     address: '26096 Interstate 30, Bryant, AR 72022',
   },
   rogers: {
