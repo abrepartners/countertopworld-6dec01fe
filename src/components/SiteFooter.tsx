@@ -45,6 +45,7 @@ export default function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-cool-gray font-light list-none p-0 m-0">
             <li><Link to="/areas/little-rock" className="hover:text-vein-white transition-colors no-underline">Little Rock</Link></li>
             <li><Link to="/areas/bryant" className="hover:text-vein-white transition-colors no-underline">Bryant</Link></li>
+            <li><Link to="/areas/benton" className="hover:text-vein-white transition-colors no-underline">Benton</Link></li>
             <li><Link to="/areas/rogers" className="hover:text-vein-white transition-colors no-underline">Rogers</Link></li>
             <li><Link to="/areas/bentonville" className="hover:text-vein-white transition-colors no-underline">Bentonville</Link></li>
             <li><Link to="/areas/fayetteville" className="hover:text-vein-white transition-colors no-underline">Fayetteville</Link></li>

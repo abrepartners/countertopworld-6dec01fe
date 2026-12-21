@@ -95,6 +95,7 @@ const pages = [
   { slug: 'areas-bentonville', title: 'Countertops in\nBentonville, AR', subtitle: '~10 min from Rogers Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-fayetteville', title: 'Countertops in\nFayetteville, AR', subtitle: '~25 min via I-49', tag: 'SERVICE AREA' },
   { slug: 'areas-springdale', title: 'Countertops in\nSpringdale, AR', subtitle: '~15 min from Rogers Showroom', tag: 'SERVICE AREA' },
+  { slug: 'areas-benton', title: 'Countertops in\nBenton, AR', subtitle: '~10 min from Bryant Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-conway', title: 'Countertops in\nConway, AR', subtitle: '~30 min from Bryant Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-hot-springs', title: 'Countertops in\nHot Springs, AR', subtitle: '~50 min from Bryant Showroom', tag: 'SERVICE AREA' },
   // Legal / compliance

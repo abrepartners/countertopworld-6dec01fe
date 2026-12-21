@@ -192,7 +192,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "This is where the company lives",
         paragraphs: [
           "Every countertop company has a service area page for its home town. This one is different, because Bryant is not a town we drive to. It is where Countertop World started in 2017, where David McDougall and Chad Crank built the shop, and where every Central Arkansas countertop we make gets cut. The showroom, the slab yard, the sawjet, the CNC router, the edge profilers, and the install crews all work out of 26096 Interstate 30.",
-          "If you live in Bryant, Benton, or anywhere in Saline County, that means the largest stone fabrication operation in Central Arkansas is a few minutes from your driveway. Short trips for you, short trips for us, and no shipping your project out of town.",
+          "If you live in Bryant, [Benton](/areas/benton), or anywhere in Saline County, that means the largest stone fabrication operation in Central Arkansas is a few minutes from your driveway. Short trips for you, short trips for us, and no shipping your project out of town.",
         ],
       },
       {
@@ -210,6 +210,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
     ],
     nearbyAreas: [
+      { name: "Benton", slug: "benton" },
       { name: "Little Rock", slug: "little-rock" },
       { name: "Hot Springs", slug: "hot-springs" },
       { name: "Conway", slug: "conway" },
@@ -238,6 +239,71 @@ export const cityPages: Record<string, CityPageData> = {
       {
         q: "Do you serve Benton and Saline County?",
         a: "Yes. We serve the entire Saline County area — Bryant, Benton, Salem, Bauxite, Alexander, and surrounding communities. Most addresses in the area are within 10 minutes of our showroom.",
+      },
+    ],
+  },
+  benton: {
+    slug: "benton",
+    cityName: "Benton",
+    region: "central",
+    centralShowroomService: true,
+    nearestShowroom: SHOWROOMS.bryant,
+    metaTitle:
+      "Countertops in Benton, AR | Granite, Quartz & Marble — Countertop World",
+    metaDescription:
+      "Granite and quartz countertops for Benton homes, cut and installed by our own crews. Choose your slab at our Bryant showroom, minutes up I-30. Free estimates.",
+    heroSubtitle:
+      "Choose your slab at our Bryant showroom, a few minutes up I-30 from Benton, and our own crews template, fabricate, and install it.",
+    localContext:
+      "Benton is the Saline County seat and our closest neighbor. Our Bryant shop serves Benton and the rest of Saline County, including Salem, Bauxite, and Alexander.",
+    driveTime: "~10 min via I-30",
+    // PROJECT SLOT: owner-confirmed Benton project, photos, and a Benton
+    // customer review go here when available.
+    sections: [
+      {
+        heading: "Granite in Benton, chosen from real slabs",
+        paragraphs: [
+          "Shopping for granite often ends at a sample board. Ours ends in a slab yard a few minutes up I-30, where [granite](/stones/natural-granite) is stocked as full slabs, so the color, movement, and natural markings you see are the ones that end up on your cabinets. Granite takes heat well, and as a natural stone it needs a fresh seal from time to time; we explain the care for your specific slab when you pick it.",
+          "Not set on granite? Look at [engineered quartz](/stones/engineered-quartz), [quartzite](/stones/quartzite), and [porcelain](/stones/porcelain) on the same visit, or read our overview of the [types of countertop materials](/knowledge/stone-types-compared) first.",
+        ],
+      },
+      {
+        heading: "Planning a Benton kitchen, bath, or new build",
+        paragraphs: [
+          "Most projects are a kitchen remodel, a bathroom vanity or two, or a new build where the countertops are one line in the builder's schedule. For a remodel, bring rough measurements or photos to the showroom and we can talk through layout, edge profile, and seams before anyone measures. For new construction, we coordinate with your builder so templating happens once the cabinets are set. Builders can use our [builder and contractor program](/builders), and designers can bring clients and drawings; see [working with designers](/designers).",
+          "On a larger custom kitchen, details like [waterfall panels](/knowledge/waterfall-countertop-island-guide) and full-height backsplashes are decided at slab selection, because they change how many slabs the job needs.",
+        ],
+      },
+    ],
+    nearbyAreas: [
+      { name: "Bryant", slug: "bryant" },
+      { name: "Little Rock", slug: "little-rock" },
+      { name: "Hot Springs", slug: "hot-springs" },
+    ],
+    faq: [
+      {
+        q: "How far is Countertop World from Benton?",
+        a: "The Bryant showroom is a few minutes up I-30 from Benton, about 10 minutes from most of town.",
+      },
+      {
+        q: "Do you install countertops in Benton?",
+        a: "Yes. Our own install crews work throughout Benton and across Saline County, including Salem, Bauxite, and Alexander.",
+      },
+      {
+        q: "Should I choose granite or quartz?",
+        a: "Choose granite if you cook with hot pans and want a one-of-a-kind slab; it needs periodic sealing. Choose engineered quartz if you would rather never seal and want a consistent look. Seeing both in the yard usually settles it.",
+      },
+      {
+        q: "Can I bring remodel plans or a builder's drawings?",
+        a: "Yes. Bring drawings, rough measurements, or photos, and your designer or builder if you like. Final dimensions come from a digital template once your cabinets are installed.",
+      },
+      {
+        q: "Is this page for Benton County in Northwest Arkansas?",
+        a: "No. This page is for the city of Benton in Saline County, served by our Bryant showroom. Benton County in Northwest Arkansas, including Bentonville and Rogers, is served by our Rogers showroom; see our Bentonville and Rogers pages.",
+      },
+      {
+        q: "Can I come in on a Saturday?",
+        a: "Yes, by appointment. Saturdays at the Bryant showroom are not walk-in hours, so ask for a Saturday through the form on this page and we will confirm a time. On weekdays we are open 8am to 5pm.",
       },
     ],
   },
