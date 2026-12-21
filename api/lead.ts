@@ -8,6 +8,8 @@
 //   GHL_TOKEN          — CW's Private Integration Token (starts with "pit-")
 //   GHL_LOCATION_ID    — CW's GHL sub-account ID
 
+import { heardOptions, listedRoles } from "../src/data/careers.ts";
+
 export const config = { runtime: "edge" };
 
 const GHL_BASE = "https://services.leadconnectorhq.com";
@@ -30,6 +32,9 @@ const RETAIL_NEW_LEAD_STAGE_ID = "18f8206a-7d74-4df3-9b07-adebb7c2cf3b";
 const MARKETING_PIPELINE_ID = "Mb6dugd4FXfxAYznw53u";
 const MARKETING_NEW_LEAD_STAGE_ID = "7691dba2-aa85-4219-b5f3-f5f3672d22dd";
 
+const RECRUITING_PIPELINE_ID = "le0ocdiAqmnoeo8oj8o1";
+const RECRUITING_INQUIRY_STAGE_ID = "7ce900a9-b15a-4717-81b0-518515837a71";
+
 // Which website form sent the lead. The label goes into the opportunity name,
 // so the CRM's lead alert email can use {{opportunity.name}} as its subject and
 // keep the original form visible to whoever reads it.
@@ -41,6 +46,7 @@ const FORM_LABELS: Record<string, string> = {
   "teams-consult": "Teams page design consult",
   "teams-water": "Teams page water request",
   referral: "Referral card form",
+  careers: "Careers application",
 };
 
 // Meta Conversions API (server-side Pixel). The pixel ID defaults to the CW
@@ -50,6 +56,14 @@ const META_PIXEL_ID = process.env.META_PIXEL_ID || "792842851522941";
 const META_API_VERSION = "v21.0";
 
 type LeadPayload = {
+  first_name?: string;
+  last_name?: string;
+  shop?: string;
+  heard?: string;
+  employee_name?: string;
+  adult?: string;
+  built_answer?: string;
+  sales_answer?: string;
   name?: string;
   email?: string;
   phone?: string;
@@ -199,6 +213,7 @@ export function form_key(p: LeadPayload): string {
   const explicit = (p.form_name ?? "").trim().toLowerCase();
   if (explicit && FORM_LABELS[explicit]) return explicit;
   const path = (p.landing_path ?? "").toLowerCase();
+  if (path === "/careers" || path.startsWith("/careers/") || path.startsWith("/careers?")) return "careers";
   if (path.startsWith("/builders")) return "builders";
   if (path.startsWith("/designers")) return "designers";
   if (path.startsWith("/areas/") || p.source_city) return "city";
@@ -224,6 +239,13 @@ function showroom_label(p: LeadPayload): string | undefined {
 // Derive tags from the form selections so GHL routing + the review workflow
 // target the right pipeline / location.
 export function tags_for(p: LeadPayload): string[] {
+  if (form_key(p) === "careers") {
+    const slugify = (value: string) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const tags = ["applicant", "form:careers", `role:${p.role || "general"}`, `shop:${p.shop}`, `heard:${p.heard}`];
+    if (p.utm_source) tags.push(`utm:${slugify(p.utm_source)}`);
+    if (p.test_event_code) tags.push("test-delete");
+    return tags;
+  }
   const out = new Set<string>(["source:website", `form:${form_key(p)}`]);
   const loc = (p.preferredLocation ?? "").toLowerCase();
   if (loc.includes("roger") || loc.includes("nwa")) out.add("rogers-nwa");
@@ -423,6 +445,86 @@ async function existing_contact_id(
   }
 }
 
+async function careers_application(body: LeadPayload, token: string, locationId: string): Promise<Response> {
+  const role = listedRoles.find(item => item.slug === body.role);
+  const shop = ["Bryant", "Rogers", "Either"].find(value => value.toLowerCase() === body.shop);
+  const heard = heardOptions.find(item => item.value === body.heard);
+  const firstName = body.first_name?.trim();
+  const lastName = body.last_name?.trim();
+  if (!firstName || !lastName || !body.email?.trim() || !body.phone?.trim() ||
+      (!role && body.role !== "general") || !shop || !heard ||
+      !["Yes", "No"].includes(body.adult ?? "") || (body.built_answer?.length ?? 0) > 500) {
+    return bad(400, "invalid application");
+  }
+  const roleTitle = role?.title ?? "General application";
+  const tags = tags_for(body);
+  const notes = [
+    "Website form: Careers application",
+    `Role: ${roleTitle} (${body.role})`,
+    `Shop: ${shop}`,
+    `How did you hear about us: ${heard.label}`,
+    ...(body.heard === "employee" ? [`Employee's name: ${body.employee_name || "(not given)"}`] : []),
+    `Are you 18 or older: ${body.adult}`,
+    `Built, fixed or learned: ${body.built_answer || "(not given)"}`,
+    ...(role?.salesRole ? [`New app or system: ${body.sales_answer || "(not given)"}`] : []),
+    `SMS opt-in checkbox: ${body.sms_consent === "on" ? "checked" : "not checked"}`,
+    ...["landing_path", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].flatMap(key => {
+      const value = body[key as keyof LeadPayload];
+      return value ? [`${key}: ${value}`] : [];
+    }),
+  ];
+  const contact = { firstName, lastName, email: body.email.trim(), phone: body.phone.trim(), tags };
+  const headers = ghl_headers(token);
+  let contactId: string | undefined;
+  let duplicate = false;
+  try {
+    const response = await fetch(`${GHL_BASE}/contacts/`, {
+      method: "POST", headers,
+      body: JSON.stringify({ ...contact, locationId, source: "countertopworldar.com/careers" }),
+    });
+    const text = await response.text();
+    if (response.ok) {
+      contactId = JSON.parse(text)?.contact?.id;
+    } else if (response.status === 400 && text.toLowerCase().includes("duplicate")) {
+      duplicate = true;
+      contactId = await existing_contact_id(text, token, locationId, body);
+      if (!contactId) return bad(502, "application contact not found");
+      const existing = await fetch(`${GHL_BASE}/contacts/${contactId}`, { headers });
+      if (!existing.ok) return bad(502, "application contact unavailable");
+      const data = await existing.json();
+      const existingTags: unknown = data?.contact?.tags;
+      // A returning sales contact would trigger sales workflows on a recruiting opportunity.
+      // Preserve that record and fail closed instead of removing its sales history.
+      if (!Array.isArray(existingTags) || existingTags.some(tag =>
+        typeof tag !== "string" || !/^(applicant|form:careers|role:[a-z0-9-]+|shop:(bryant|rogers|either)|heard:[a-z0-9-]+|utm:[a-z0-9-]*|test-delete)$/.test(tag))) {
+        return bad(409, "application needs shop assistance");
+      }
+      const updated = await fetch(`${GHL_BASE}/contacts/${contactId}`, {
+        method: "PUT", headers, body: JSON.stringify(contact),
+      });
+      if (!updated.ok) return bad(502, "application contact update failed");
+    } else return bad(502, "application contact failed");
+    if (!contactId) return bad(502, "application contact not confirmed");
+
+    const note = await fetch(`${GHL_BASE}/contacts/${contactId}/notes`, {
+      method: "POST", headers, body: JSON.stringify({ body: notes.join("\n") }),
+    });
+    if (!note.ok) return bad(502, "application details not saved");
+    const opportunity = await fetch(`${GHL_BASE}/opportunities/`, {
+      method: "POST", headers,
+      body: JSON.stringify({
+        pipelineId: RECRUITING_PIPELINE_ID, pipelineStageId: RECRUITING_INQUIRY_STAGE_ID,
+        locationId, contactId, name: `Careers application: ${roleTitle} (${shop}) ${firstName} ${lastName}`,
+        status: "open", source: "countertopworldar.com/careers",
+      }),
+    });
+    if (!opportunity.ok) return bad(502, "application opportunity not saved");
+    return ok({ ok: true, duplicate, opportunity: true });
+  } catch {
+    return bad(502, "application could not be saved");
+  }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "POST") return bad(405, "method not allowed");
 
@@ -447,6 +549,8 @@ export default async function handler(req: Request): Promise<Response> {
   } catch {
     return bad(400, "invalid request body");
   }
+
+  if (form_key(body) === "careers") return careers_application(body, token, locationId);
 
   // Referrals route by the new customer's ZIP. This overrides anything the
   // browser sent as preferredLocation, so the routing rule lives in one place.

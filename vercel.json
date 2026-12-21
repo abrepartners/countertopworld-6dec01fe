@@ -342,16 +342,6 @@
       "permanent": true
     },
     {
-      "source": "/careers",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/careers/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/team",
       "destination": "/",
       "permanent": true

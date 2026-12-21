@@ -81,7 +81,7 @@ for (const p of paths) {
   if (desc) descs.set(desc, [...(descs.get(desc) || []), p]);
   if ((html.match(/<meta name="robots"[^>]*noindex/gi) || []).length) problems.push(`${p}: noindex on a sitemap URL`);
 
-  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p === '/solid-surface-countertops' || p === '/knowledge/silica-silicosis-countertop-fabrication' || p.startsWith('/areas/') || p.startsWith('/stones/');
+  const mustHaveBody = p === '/careers' || p.startsWith('/careers/') || p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p === '/solid-surface-countertops' || p === '/knowledge/silica-silicosis-countertop-fabrication' || p.startsWith('/areas/') || p.startsWith('/stones/');
   if (mustHaveBody) {
     // #root content up to the crawler <noscript> nav (or </body>).
     const start = html.indexOf('<div id="root">');

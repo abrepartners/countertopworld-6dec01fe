@@ -339,4 +339,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <!-- Careers: generated from src/data/careers.ts -->
+  <url><loc>https://countertopworldar.com/careers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://countertopworldar.com/careers/sales-consultant-bryant</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://countertopworldar.com/careers/sales-consultant-rogers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://countertopworldar.com/careers/apprentice-fabricator</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://countertopworldar.com/careers/outside-sales-builder-rep</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://countertopworldar.com/careers/fabricator-installer-templater</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- End careers -->
 </urlset>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function SiteFooter() {
+export default function SiteFooter({ careers = false }: { careers?: boolean }) {
   return (
     <footer className="py-20 px-6 lg:px-10 bg-granite border-t border-stone-gold/10" role="contentinfo">
       <div className="max-w-[1440px] mx-auto">
@@ -17,7 +17,7 @@ export default function SiteFooter() {
           <div className="flex flex-col sm:flex-row gap-12 sm:gap-16 text-[13px] font-light text-cool-gray">
             <address className="not-italic"><h4 className="font-mono text-stone-gold/80 font-medium mb-4 text-[10px] tracking-[3px] uppercase">Northwest Arkansas</h4><p className="mb-1">1706 W Commerce Dr</p><p className="mb-3">Rogers, AR 72756</p><a href="tel:+14799009119" className="text-vein-white font-medium hover:text-stone-gold transition-colors">(479) 900-9119</a></address>
             <address className="not-italic"><h4 className="font-mono text-stone-gold/80 font-medium mb-4 text-[10px] tracking-[3px] uppercase">Central Arkansas</h4><p className="mb-1">26096 Interstate 30</p><p className="mb-3">Bryant, AR 72022</p><a href="tel:+15014818117" className="text-vein-white font-medium hover:text-stone-gold transition-colors">(501) 481-8117</a></address>
-            <div><h4 className="font-mono text-stone-gold/80 font-medium mb-4 text-[10px] tracking-[3px] uppercase">Hours</h4><p className="mb-1">Monday – Friday</p><p className="mb-1">8:00 am – 5:00 pm</p><p className="mt-3">Saturday 9 to 1, luxury appointments only</p></div>
+            <div><h4 className="font-mono text-stone-gold/80 font-medium mb-4 text-[10px] tracking-[3px] uppercase">Hours</h4><p className="mb-1">{careers ? 'Monday to Friday' : 'Monday – Friday'}</p><p className="mb-1">{careers ? '8:00 am to 5:00 pm' : '8:00 am – 5:00 pm'}</p><p className="mt-3">Saturday 9 to 1, luxury appointments only</p></div>
           </div>
         </div>
         <nav aria-label="Footer navigation" className="pb-10 mb-10 border-b border-stone-gold/10">
@@ -33,6 +33,7 @@ export default function SiteFooter() {
             <li><Link to="/builders" className="hover:text-vein-white transition-colors no-underline">Builders</Link></li>
             <li><Link to="/commercial-countertops" className="hover:text-vein-white transition-colors no-underline">Commercial</Link></li>
             <li><Link to="/designers" className="hover:text-vein-white transition-colors no-underline">Designers</Link></li>
+            <li><Link to="/careers" className="hover:text-vein-white transition-colors no-underline">Careers</Link></li>
             <li><Link to="/book" className="hover:text-vein-white transition-colors no-underline">Book a Visit</Link></li>
             <li><Link to="/knowledge" className="hover:text-vein-white transition-colors no-underline">Knowledge Center</Link></li>
             <li><Link to="/blog" className="hover:text-vein-white transition-colors no-underline">Blog</Link></li>
@@ -58,12 +59,12 @@ export default function SiteFooter() {
         <p className="text-[11px] text-cool-gray/60 font-light leading-relaxed mb-6 max-w-3xl">
           By providing your number you agree to receive SMS from Countertop World LLC. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to cancel, HELP for help.{' '}
           <Link to="/privacy-policy" className="text-stone-gold/80 hover:text-stone-gold transition-colors no-underline">Privacy Policy</Link>
-          {' · '}
+          {careers ? ', ' : ' · '}
           <Link to="/sms-terms" className="text-stone-gold/80 hover:text-stone-gold transition-colors no-underline">SMS Terms</Link>
         </p>
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-cool-gray font-light">
           <p>&copy; {new Date().getFullYear()} Countertop World, LLC. All rights reserved.</p>
-          <div className="flex items-center gap-6"><span>BBB A+ Accredited</span><span className="text-stone-gold/30">·</span><span>4.4 ★ · 109+ Reviews</span><span className="text-stone-gold/30">·</span><span>Family-owned since 2017</span></div>
+          <div className={careers ? 'flex flex-wrap items-center justify-center gap-x-6 gap-y-2' : 'flex items-center gap-6'}><span>BBB A+ Accredited</span><span className="text-stone-gold/30">{careers ? ',' : '·'}</span><span>{careers ? '4.4 ★, 109+ Reviews' : '4.4 ★ · 109+ Reviews'}</span><span className="text-stone-gold/30">{careers ? ',' : '·'}</span><span>Family-owned since 2017</span></div>
         </div>
       </div>
     </footer>
