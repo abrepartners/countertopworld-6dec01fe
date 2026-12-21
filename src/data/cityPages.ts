@@ -93,7 +93,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Little Rock countertop fabrication and installation. Granite, quartz, marble, and quartzite — cut and installed by our own crew. Free estimates. Bryant showroom is 15 minutes south.",
+      "Granite and quartz countertops in Little Rock, fabricated and installed by our own crews. Marble and quartzite too. Free estimates. Bryant showroom is 15 minutes south.",
     heroSubtitle:
       "Arkansas's capital city deserves countertops cut by Arkansas's largest fabricator. Our Bryant showroom is a straight shot down I-30 — 15 minutes from downtown Little Rock.",
     localContext:
@@ -120,6 +120,13 @@ export const cityPages: Record<string, CityPageData> = {
         paragraphs: [
           "A custom kitchen in Chenal Valley or a whole-house remodel in The Heights is judged on details: how the island reads from the room, where the seams land, and whether the stone carries past the countertop. Those decisions are best made with the plans on the table, before the stone is chosen. We talk through island size, slab count, and seam placement with you, and your designer or builder, before a slab is chosen.",
           "The details we fabricate in-house include [waterfall islands](/knowledge/waterfall-countertop-island-guide), mitered edges that make a slab read thicker, and full-height backsplashes cut from the same slab as the counters. [Quartzite](/stones/quartzite) and [marble](/stones/marble) bring the movement a feature island deserves, and honed and leathered finishes are worth seeing in person before you decide. Designers and architects can start with [working with designers](/designers); custom builders can see the [builder and contractor program](/builders).",
+        ],
+      },
+      {
+        heading: "Quartz and granite countertops for Little Rock kitchens",
+        paragraphs: [
+          "For a Little Rock kitchen, the choice usually comes down to two materials. [Engineered quartz](/stones/engineered-quartz) suits busy family kitchens and rental properties: it never needs sealing, and its color stays consistent from slab to slab. [Granite](/stones/natural-granite) suits cooks who set hot pans down and owners who want a one-of-a-kind slab, with periodic sealing as the trade-off. Both are in stock in the Bryant yard, a short drive down I-30, so you can [compare countertop materials](/knowledge/stone-types-compared) side by side before you decide.",
+          "Whichever you choose, the installers are ours. Templating, fabrication, and installation for Little Rock projects are handled by our own crews, not subcontractors, so the shop that cut the stone answers for the install.",
         ],
       },
       {
