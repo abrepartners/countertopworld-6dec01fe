@@ -25,6 +25,7 @@ async function loadTsModule(...pathFromRoot) {
 }
 
 const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES, HERO_PHOTO_CAPTION, getHeroPhotos } = await loadTsModule('src', 'data', 'cityPhotos.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
 const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
@@ -460,17 +461,47 @@ function privateAppointmentHtml() {
   return `<aside aria-labelledby="private-appointment-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="private-appointment-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.lead)} ${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong> through the form on this page, or call <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a>.</p></aside>`;
 }
 
+function cityPhotoGalleryHtml(city) {
+  const photos = CITY_PHOTOS[city.slug];
+  if (!photos?.length) return '';
+  const c = cityStyles;
+  const title = CITY_PHOTO_TITLES[city.slug] ?? HERO_PHOTO_CAPTION;
+  const images = photos.map((photo) => `<div class="${c.galleryCell}"><img src="${esc(photo.src800)}" srcset="${esc(photo.src800)} 800w, ${esc(photo.src1600)} 1600w" sizes="${c.gallerySizes}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async" alt="${esc(photo.alt)}" class="${c.galleryImage}"></div>`).join('\n');
+  return `<section aria-labelledby="city-photos-heading" class="${c.gallerySection}"><div class="${c.inner}"><p class="${c.kicker}">${CITY_PHOTO_KICKERS[city.slug] ?? 'REAL PROJECTS'}</p><h2 id="city-photos-heading" class="${c.sectionHeading}">${esc(title)}</h2><div class="${c.galleryGrid}">${images}</div></div></section>`;
+}
+
+// Static twin of src/components/CityHeroPhotos.tsx. No lazy loading here: a lazy
+// image makes the browser lay the page out before the CSS arrives, which counts
+// as a layout shift. The photos are small: about 50 KB each at the size a phone picks.
+function cityHeroPhotosHtml(city) {
+  const photos = getHeroPhotos(city.slug);
+  if (!photos.length) return '';
+  const c = cityStyles;
+  const images = photos.map((p, i) => `<img src="${p.src}" srcset="${p.srcSet}" sizes="${c.heroPhotoSizes}" width="${p.width}" height="${p.height}" loading="eager" fetchpriority="${i === 0 ? 'high' : 'low'}" decoding="async" alt="${esc(p.alt)}" class="${c.heroPhoto}">`).join('\n');
+  return `<div class="${c.heroStack}">${images}<p class="${c.heroCaption}">${esc(HERO_PHOTO_CAPTION)}</p></div>`;
+}
+
+// Same lucide icons the React buttons use, so button widths (and wrapping on
+// phones) match and the photos do not jump when React takes over.
+const svgIcon = (paths) => `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON_ARROW = svgIcon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>');
+const ICON_PHONE = svgIcon('<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>');
+
 function cityBodyHtml(city) {
   const c = cityStyles;
   const s = city.nearestShowroom;
   const tel = e164(s.phone);
   const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
   const parts = [];
-  parts.push(`<div class="${c.pageWrap}">`);
-  parts.push(`<article class="${c.inner}">`);
+  parts.push(`<div class="${c.heroShell}">`);
+  parts.push(`<section class="${c.heroSection}"><div class="${c.heroGrid}"><div class="${c.heroText}">`);
   parts.push(`<p class="${c.kicker}">Service Area</p>`);
-  parts.push(`<h1 class="${c.h1}">Countertops in ${esc(city.cityName)}, Arkansas</h1>`);
-  parts.push(`<p class="${c.heroParagraph}">${inline(city.heroSubtitle)}</p>`);
+  parts.push(`<h1 class="${c.heroH1}">Countertops in ${esc(city.cityName)}, <br><span class="${c.heroH1Accent}">Arkansas.</span></h1>`);
+  parts.push(`<p class="${c.heroLead}">${inline(city.heroSubtitle)}</p>`);
+  parts.push(`<div class="${c.heroButtons}"><a href="/book" class="${c.heroPrimaryButton}">Schedule a visit ${ICON_ARROW}</a><a href="tel:${tel}" class="${c.heroPhoneButton}">${ICON_PHONE} ${esc(s.phone)}</a></div>`);
+  parts.push(`</div>${cityHeroPhotosHtml(city)}</div></section>`);
+  parts.push(`<div class="${c.staticBody}">`);
+  parts.push(`<article class="${c.inner}">`);
   parts.push(
     `<p class="${c.showroomLine}"><strong>${esc(s.name)}</strong> · ${esc(s.address)} · <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> · ${esc(s.hours)} · From ${esc(city.cityName)}: ${esc(city.driveTime)}</p>`,
   );
@@ -483,6 +514,8 @@ function cityBodyHtml(city) {
   if (city.privateAppointment) parts.push(privateAppointmentHtml());
   if (city.workforceCallout) parts.push(workforceCalloutHtml());
   if (city.safetyCallout) parts.push(safetyCalloutHtml());
+  const gallery = cityPhotoGalleryHtml(city);
+  if (gallery) parts.push(gallery);
   if (city.centralShowroomService) parts.push(centralShowroomServiceHtml(s));
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
@@ -496,6 +529,7 @@ function cityBodyHtml(city) {
     `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a complimentary design consultation for your ${esc(city.cityName)} project.</p>`,
   );
   parts.push('</article>');
+  parts.push('</div>');
   parts.push('</div>');
   return parts.join('\n      ');
 }
@@ -767,6 +801,28 @@ function render(route) {
   const citySlug = route.path.startsWith('/areas/') ? route.path.slice('/areas/'.length) : null;
   const city = citySlug ? cityPages[citySlug] : null;
   if (city) {
+    html = html.replace(
+      /<meta name="geo\.placename" content="[^"]*"\s*\/?>/,
+      `<meta name="geo.placename" content="${esc(city.cityName)}, Arkansas">`
+    );
+    // City pages do not use the homepage video poster. Preload the city's first
+    // big photo in its place.
+    const lead = getHeroPhotos(city.slug)[0];
+    if (lead) {
+      const poster = /<link rel="preload" as="image" href="\/video\/cw-hero-poster\.webp"[^>]*>/;
+      if (!poster.test(html)) throw new Error('prerender: homepage poster preload not found; update the city photo preload');
+      html = html.replace(poster, `<link rel="preload" as="image" href="${lead.src}" imagesrcset="${lead.srcSet}" imagesizes="${cityStyles.heroPhotoSizes}" fetchpriority="high">`);
+    }
+    if (city.region === 'nwa') {
+      html = html.replace(
+        /<meta name="geo\.position" content="[^"]*"\s*\/?>/,
+        '<meta name="geo.position" content="36.3320;-94.1185">'
+      );
+      html = html.replace(
+        /<meta name="ICBM" content="[^"]*"\s*\/?>/,
+        '<meta name="ICBM" content="36.3320, -94.1185">'
+      );
+    }
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
