@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>qa</title><meta name=robots content=noindex><style>body{margin:0;background:#444;color:#fff;font:12px monospace}#g{display:flex;flex-wrap:wrap;gap:8px}.c{position:relative;overflow:hidden;background:#fff}iframe{border:0;transform-origin:0 0}pre{margin:4px;font-size:13px;white-space:pre-wrap}</style><pre id=o>running</pre><div id=g></div><script>
+const q=new URLSearchParams(location.search),W=+(q.get('w')||390),H=+(q.get('h')||844),S=+(q.get('s')||.5),Y=+(q.get('y')||0),F=q.get('full'),V=+(q.get('vh')||844);
+const C=(q.get('c')||'rogers,bentonville,fayetteville,springdale,little-rock,bryant,benton,conway,hot-springs').split(',');
+const o=document.getElementById('o'),g=document.getElementById('g'),t=ms=>new Promise(r=>setTimeout(r,ms));let out='';
+(async()=>{for(const c of C){const d=document.createElement('div');d.className='c';d.style.cssText=`width:${W*S}px;height:${H*S}px`;const f=document.createElement('iframe');f.width=W;f.height=H;f.style.transform=`scale(${S})`;d.append(f);g.append(d);
+await new Promise(r=>{f.onload=r;f.src='/areas/'+c+'?utm_source=internal_qa'});await t(1200);const w=f.contentWindow,D=w.document;
+const obs=type=>new Promise(r=>{let e=[];try{new w.PerformanceObserver(l=>e.push(...l.getEntries())).observe({type,buffered:true})}catch(x){}setTimeout(()=>r(e),200)});
+const L=(await obs('largest-contentful-paint')).pop(),cls=(await obs('layout-shift')).reduce((a,e)=>a+e.value,0);
+const im=[...D.querySelectorAll('section[aria-labelledby=city-hero] img')];im.forEach(i=>i.loading='eager');await t(500);
+const B=s=>{const e=D.querySelector(s);return e?Math.round(e.getBoundingClientRect().bottom):'-'};
+const res=w.performance.getEntriesByType('resource');const kb=res.filter(r=>/\.(webp|png|jpg)/.test(r.name)).slice(0,3).map(r=>r.name.split('/').pop()+' '+Math.round(r.encodedBodySize/1024)+'KB').join(', ');
+out+=`${c}: photos ${im.length} loaded ${im.filter(i=>i.complete&&i.naturalWidth).length} alt ${im.filter(i=>i.alt).length} | sideways ${D.documentElement.scrollWidth>w.innerWidth?'YES':'no'} | call button bottom ${B('section[aria-labelledby=city-hero] a[href^="tel:"]')} photo1 top ${im[0]?Math.round(im[0].getBoundingClientRect().top):'-'} w ${im[0]?Math.round(im[0].getBoundingClientRect().width):'-'} | form ${!!D.querySelector('form input[name=email]')} | LCP ${L?Math.round(L.startTime)+'ms '+L.element?.tagName:'?'} CLS ${cls.toFixed(3)} | h1 ${JSON.stringify(D.querySelector('h1')?.innerText)} | ${kb}\n`;
+if(Y)w.scrollTo(0,Y);o.textContent=out;}
+o.textContent=out+'DONE'})()</script>
