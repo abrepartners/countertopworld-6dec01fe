@@ -17,8 +17,7 @@ export default function CityHeroPhotos({ slug }: { slug: string }) {
           sizes={cityStyles.heroPhotoSizes}
           width={photo.width}
           height={photo.height}
-          loading={i === 0 ? 'eager' : 'lazy'}
-          fetchPriority={i === 0 ? 'high' : 'auto'}
+          fetchPriority={i === 0 ? 'high' : 'low'}
           decoding="async"
           alt={photo.alt}
           className={cityStyles.heroPhoto}
