@@ -25,6 +25,7 @@ async function loadTsModule(...pathFromRoot) {
 }
 
 const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES } = await loadTsModule('src', 'data', 'cityPhotos.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
 const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
@@ -460,6 +461,15 @@ function privateAppointmentHtml() {
   return `<aside aria-labelledby="private-appointment-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="private-appointment-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.lead)} ${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong> through the form on this page, or call <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a>.</p></aside>`;
 }
 
+function cityPhotoGalleryHtml(city) {
+  const photos = CITY_PHOTOS[city.slug];
+  if (!photos?.length) return '';
+  const c = cityStyles;
+  const title = CITY_PHOTO_TITLES[city.slug] ?? `Recent work near ${city.cityName}`;
+  const images = photos.map((photo) => `<div class="${c.galleryCell}"><img src="${esc(photo.src800)}" srcset="${esc(photo.src800)} 800w, ${esc(photo.src1600)} 1600w" sizes="${c.gallerySizes}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async" alt="${esc(photo.alt)}" class="${c.galleryImage}"></div>`).join('\n');
+  return `<section aria-labelledby="city-photos-heading" class="${c.gallerySection}"><div class="${c.inner}"><p class="${c.kicker}">${CITY_PHOTO_KICKERS[city.slug] ?? 'REAL PROJECTS'}</p><h2 id="city-photos-heading" class="${c.sectionHeading}">${esc(title)}</h2><div class="${c.galleryGrid}">${images}</div></div></section>`;
+}
+
 function cityBodyHtml(city) {
   const c = cityStyles;
   const s = city.nearestShowroom;
@@ -483,6 +493,8 @@ function cityBodyHtml(city) {
   if (city.privateAppointment) parts.push(privateAppointmentHtml());
   if (city.workforceCallout) parts.push(workforceCalloutHtml());
   if (city.safetyCallout) parts.push(safetyCalloutHtml());
+  const gallery = cityPhotoGalleryHtml(city);
+  if (gallery) parts.push(gallery);
   if (city.centralShowroomService) parts.push(centralShowroomServiceHtml(s));
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
@@ -767,6 +779,20 @@ function render(route) {
   const citySlug = route.path.startsWith('/areas/') ? route.path.slice('/areas/'.length) : null;
   const city = citySlug ? cityPages[citySlug] : null;
   if (city) {
+    html = html.replace(
+      /<meta name="geo\.placename" content="[^"]*"\s*\/?>/,
+      `<meta name="geo.placename" content="${esc(city.cityName)}, Arkansas">`
+    );
+    if (city.region === 'nwa') {
+      html = html.replace(
+        /<meta name="geo\.position" content="[^"]*"\s*\/?>/,
+        '<meta name="geo.position" content="36.3320;-94.1185">'
+      );
+      html = html.replace(
+        /<meta name="ICBM" content="[^"]*"\s*\/?>/,
+        '<meta name="ICBM" content="36.3320, -94.1185">'
+      );
+    }
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

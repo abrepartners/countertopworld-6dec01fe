@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
+import CityPhotoGallery from './CityPhotoGallery';
 import SmsConsent from './SmsConsent';
 import ShowroomServiceCallout from './ShowroomServiceCallout';
 import {
@@ -255,6 +256,8 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
             </div>
           </section>
         )}
+
+        <CityPhotoGallery slug={data.slug} cityName={data.cityName} />
 
         {/* Benefits */}
         <Reveal>

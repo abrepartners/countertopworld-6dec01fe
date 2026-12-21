@@ -33,6 +33,13 @@ export const cityStyles = {
   inlineLink:
     "text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors",
 
+  // Gallery: an 800px container, 24px gaps, and 24px page padding below desktop.
+  gallerySection: "py-20 md:py-28 bg-obsidian",
+  galleryGrid: "grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-6",
+  galleryCell: "aspect-[4/3] overflow-hidden rounded-[12px] bg-granite",
+  galleryImage: "block w-full h-full object-cover",
+  gallerySizes: "(min-width: 1024px) 251px, (min-width: 848px) 388px, (min-width: 480px) calc(50vw - 36px), calc(100vw - 48px)",
+
   // FAQ (mirrors the FAQ list type styles).
   faqQuestion: "text-[15px] font-medium text-vein-white mt-8 mb-2",
   faqAnswer: "text-[14px] text-cool-gray leading-relaxed mb-4",
