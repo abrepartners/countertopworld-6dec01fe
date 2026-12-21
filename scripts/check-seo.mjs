@@ -7,6 +7,7 @@
 //   - it has a non-empty <title> and meta description
 //   - the URL is not the source of a vercel.json redirect
 // Across all pages: titles and descriptions are unique.
+// Every city page has a geo.placename starting with its city name.
 // Also: /areas/*, /stones/*, /builders, /areas, /commercial-countertops and the
 // /solid-surface-countertops and the silica guide (once released) ship real body
 // content (non-empty #root) and every internal <a href> in that static HTML
@@ -24,6 +25,9 @@ const { SILICA_GUIDE_PATH, silicaGuideReleased } = await import('data:text/javas
 const GATED_PATHS = new Set(silicaGuideReleased() ? [] : [SILICA_GUIDE_PATH]);
 
 const ROOT = join(import.meta.dirname, '..');
+const citySrc = readFileSync(join(ROOT, 'src', 'data', 'cityPages.ts'), 'utf-8');
+const { code: cityJs } = await transform(citySrc, { loader: 'ts', format: 'esm' });
+const { cityPages } = await import('data:text/javascript;base64,' + Buffer.from(cityJs).toString('base64'));
 const DIST = join(ROOT, 'dist');
 const ORIGIN = 'https://countertopworldar.com';
 const problems = [];
@@ -100,6 +104,13 @@ for (const p of paths) {
       else if (!pathSet.has(clean)) problems.push(`${p}: static link to non-sitemap path ${href}`);
     }
   }
+}
+for (const city of Object.values(cityPages)) {
+  const p = `/areas/${city.slug}`;
+  const file = join(DIST, p.slice(1), 'index.html');
+  if (!existsSync(file)) { problems.push(`${p}: missing prerendered city page`); continue; }
+  const placename = attr(readFileSync(file, 'utf-8'), /<meta name="geo\.placename" content="([^"]*)"/);
+  if (!placename?.startsWith(city.cityName)) problems.push(`${p}: geo.placename ${placename} must start with ${city.cityName}`);
 }
 for (const [t, ps] of titles) if (ps.length > 1) problems.push(`duplicate <title> "${t}" on ${ps.join(', ')}`);
 for (const [d, ps] of descs) if (ps.length > 1) problems.push(`duplicate description on ${ps.join(', ')}`);
