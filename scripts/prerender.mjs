@@ -470,12 +470,14 @@ function cityPhotoGalleryHtml(city) {
   return `<section aria-labelledby="city-photos-heading" class="${c.gallerySection}"><div class="${c.inner}"><p class="${c.kicker}">${CITY_PHOTO_KICKERS[city.slug] ?? 'REAL PROJECTS'}</p><h2 id="city-photos-heading" class="${c.sectionHeading}">${esc(title)}</h2><div class="${c.galleryGrid}">${images}</div></div></section>`;
 }
 
-// Static twin of src/components/CityHeroPhotos.tsx.
+// Static twin of src/components/CityHeroPhotos.tsx. No lazy loading here: a lazy
+// image makes the browser lay the page out before the CSS arrives, which counts
+// as a layout shift. The photos are small (6 to 47 KB each on a phone).
 function cityHeroPhotosHtml(city) {
   const photos = getHeroPhotos(city.slug);
   if (!photos.length) return '';
   const c = cityStyles;
-  const images = photos.map((p, i) => `<img src="${p.src}" srcset="${p.srcSet}" sizes="${c.heroPhotoSizes}" width="${p.width}" height="${p.height}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} decoding="async" alt="${esc(p.alt)}" class="${c.heroPhoto}">`).join('\n');
+  const images = photos.map((p, i) => `<img src="${p.src}" srcset="${p.srcSet}" sizes="${c.heroPhotoSizes}" width="${p.width}" height="${p.height}" loading="eager" fetchpriority="${i === 0 ? 'high' : 'low'}" decoding="async" alt="${esc(p.alt)}" class="${c.heroPhoto}">`).join('\n');
   return `<div class="${c.heroStack}">${images}<p class="${c.heroCaption}">${esc(HERO_PHOTO_CAPTION)}</p></div>`;
 }
 
