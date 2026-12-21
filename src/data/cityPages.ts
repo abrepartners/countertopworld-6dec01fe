@@ -107,9 +107,9 @@ export const SERVICE_AREAS_PAGE = {
     "Countertop World installs granite, quartz, marble, and quartzite across Arkansas. Our Bryant showroom serves Little Rock, Conway, and Hot Springs. Our Rogers showroom serves Bentonville, Fayetteville, and Springdale.",
   h1: "Where We Work",
   intro:
-    "Two showrooms, one crew, statewide reach. Our Bryant shop covers Central Arkansas and our Rogers shop covers Northwest Arkansas. Every countertop is measured, cut, and installed by our own team.",
+    "Two showrooms, one crew. Our Bryant shop covers Central Arkansas and our Rogers shop covers Northwest Arkansas. Every countertop is measured, cut, and installed by our own team.",
   outro:
-    "Outside these cities? We install across the entire state of Arkansas. Tell us where you are and we will route you to the right showroom.",
+    "Beyond these cities, our crews regularly template and install in Searcy, Heber Springs, and Stuttgart, and at Grand Lake in Oklahoma (Grove, Ketchum, and Langley). We have also completed projects in Eureka Springs, Jasper, and Mountain Home, and around Table Rock Lake and Holiday Island. Somewhere else? Tell us where you are and we will let you know which showroom serves it.",
 };
 
 export const cityPages: Record<string, CityPageData> = {
