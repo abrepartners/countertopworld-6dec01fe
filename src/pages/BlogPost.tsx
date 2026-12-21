@@ -157,10 +157,10 @@ export default function BlogPostPage() {
 
         <div className="mt-16 p-8 rounded-[12px] bg-stone-gold/5 border border-stone-gold/15 text-center">
           <h3 className="font-display text-[22px] font-light text-vein-white mb-3">Ready to see the stone in person?</h3>
-          <p className="text-[14px] text-cool-gray font-light mb-6">Walk through 1,000+ slabs at our Bryant or Rogers showroom. Free estimates for every project.</p>
+          <p className="text-[14px] text-cool-gray font-light mb-6">Walk through 1,000+ slabs at our Bryant or Rogers showroom. Complimentary in-showroom consultation for every project.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/book" className="inline-flex items-center px-7 py-3 rounded-[6px] bg-stone-gold text-obsidian text-[13px] font-semibold tracking-wide hover:bg-stone-gold-light transition-colors no-underline">Book a showroom visit</Link>
-            <Link to="/#contact" className="inline-flex items-center px-7 py-3 rounded-[6px] border border-stone-gold/30 text-vein-white text-[13px] font-medium hover:border-stone-gold hover:bg-stone-gold/5 transition-colors no-underline">Request free quote</Link>
+            <Link to="/#contact" className="inline-flex items-center px-7 py-3 rounded-[6px] border border-stone-gold/30 text-vein-white text-[13px] font-medium hover:border-stone-gold hover:bg-stone-gold/5 transition-colors no-underline">Request a quote</Link>
           </div>
         </div>
       </main>

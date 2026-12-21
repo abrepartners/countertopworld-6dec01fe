@@ -373,7 +373,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
               <div className="text-center mb-14">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Get Started</p>
                 <h2 id="city-contact-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight leading-tight">
-                  Get a free estimate in {data.cityName}.
+                  Book a complimentary design consultation for your {data.cityName} project.
                 </h2>
               </div>
               {formStatus === 'success' ? (
@@ -406,7 +406,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   <SmsConsent />
                   <div className="mt-4 text-center">
                     <button type="submit" className="inline-flex items-center justify-center px-8 py-3.5 rounded-[6px] text-[14px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500">
-                      {formStatus === 'submitting' ? 'Sending...' : 'Get my free estimate'}
+                      {formStatus === 'submitting' ? 'Sending...' : 'Request my consultation'}
                     </button>
                   </div>
                   {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
@@ -446,7 +446,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
       <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <a href="#city-contact" onClick={e => { e.preventDefault(); document.getElementById('city-contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] text-[13px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500 no-underline">
-            Get a Free Estimate
+            Book a Complimentary Consultation
           </a>
         </div>
       </div>

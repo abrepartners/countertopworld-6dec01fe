@@ -493,7 +493,7 @@ function cityBodyHtml(city) {
     `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`,
   );
   parts.push(
-    `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a free estimate in ${esc(city.cityName)}.</p>`,
+    `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a complimentary design consultation for your ${esc(city.cityName)} project.</p>`,
   );
   parts.push('</article>');
   parts.push('</div>');

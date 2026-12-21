@@ -162,7 +162,7 @@ export const stonePages: Record<string, StonePageData> = {
       { cells: ['Marble', '$75 – $250+', 'High', 'Good'] },
       { cells: ['Quartzite', '$70 – $200+', 'Moderate', 'Excellent'] },
     ],
-    highlight: 'Granite offers exceptional value — especially at the mid-range where you get stunning natural beauty at a competitive price. Contact us for a free quote.',
+    highlight: 'Granite offers exceptional value — especially at the mid-range where you get stunning natural beauty at a competitive price. Contact us for a quote.',
   },
   design: {
     intro: "Granite's natural variation makes it incredibly versatile across design styles.",

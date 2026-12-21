@@ -425,7 +425,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
 
       {/* CTA */}
       <section className="bg-granite text-vein-white py-16 px-6 text-center border-t border-stone-gold/15">
-        <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-light mb-3">Get a free quote for {data.stoneInterest.toLowerCase()}</h2>
+        <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-light mb-3">Get a quote for {data.stoneInterest.toLowerCase()}</h2>
         <p className="text-cool-gray text-[15px] mb-8 font-light">Tell us about your project and we'll get back to you within one business day.</p>
         <div className="flex justify-center gap-6 flex-wrap mb-8">
           <a href="tel:+15014818117" className="bg-stone-gold/5 border border-stone-gold/15 rounded-[12px] px-7 py-5 text-vein-white no-underline hover:bg-stone-gold/10 transition-colors">
@@ -439,7 +439,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
         </div>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/#contact" className="inline-flex items-center px-8 py-3.5 rounded-[6px] bg-stone-gold text-obsidian text-[14px] font-semibold tracking-wide hover:bg-stone-gold-light transition-colors no-underline">
-            Request Free Quote
+            Request a Quote
           </Link>
           <Link to="/book" className="inline-flex items-center px-8 py-3.5 rounded-[6px] border border-stone-gold/30 text-vein-white text-[14px] font-medium tracking-wide hover:border-stone-gold hover:bg-stone-gold/5 transition-colors no-underline">
             Book a showroom visit

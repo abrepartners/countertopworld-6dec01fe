@@ -435,7 +435,7 @@ export default function DesignersPage() {
                 <div className="text-center py-16 animate-fade-in">
                   <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
                   <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">We will be in touch.</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, feel free to call us directly.</p>
+                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, you are welcome to call us directly.</p>
                   <div className="flex justify-center gap-4 flex-wrap">
                     <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117 Bryant</a>
                     <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119 Rogers</a>

@@ -122,7 +122,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Granite and quartz countertops in Little Rock, fabricated and installed by our own crews. Marble and quartzite too. Free estimates. Bryant showroom is 15 minutes south.",
+      "Granite and quartz countertops in Little Rock, fabricated and installed by our own crews. Marble and quartzite too. Complimentary in-showroom consultation. Bryant showroom is 15 minutes south.",
     heroSubtitle:
       "Arkansas's capital city deserves countertops cut by Arkansas's largest fabricator. Our Bryant showroom is a straight shot down I-30 — 15 minutes from downtown Little Rock.",
     localContext:
@@ -182,7 +182,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "How much do countertops cost in Little Rock?",
-        a: "Granite starts around $40/sq ft installed, engineered quartz from $50/sq ft, and premium stones like marble and quartzite from $70/sq ft. We provide free in-home estimates with exact pricing for your layout.",
+        a: "Granite starts around $40/sq ft installed, engineered quartz from $50/sq ft, and premium stones like marble and quartzite from $70/sq ft. We offer a complimentary in-showroom design consultation with pricing for your layout.",
       },
       {
         q: "Do you work with Little Rock designers and builders?",
@@ -209,7 +209,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Bryant, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Bryant countertop fabrication and installation. Visit our flagship showroom on I-30 with 1,000+ slabs, Sasso-Lux finishing, and in-house installation. Free estimates.",
+      "Bryant countertop fabrication and installation. Visit our flagship showroom on I-30 with 1,000+ slabs, Sasso-Lux finishing, and in-house installation. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Our flagship showroom and fabrication facility is right here in Bryant on Interstate 30. Walk in, pick your slab, and we handle the rest — all under one roof.",
     localContext:
@@ -280,7 +280,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Benton, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Granite and quartz countertops for Benton homes, cut and installed by our own crews. Choose your slab at our Bryant showroom, minutes up I-30. Free estimates.",
+      "Granite and quartz countertops for Benton homes, cut and installed by our own crews. Choose your slab at our Bryant showroom, minutes up I-30. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Choose your slab at our Bryant showroom, a few minutes up I-30 from Benton, and our own crews template, fabricate, and install it.",
     localContext:
@@ -347,7 +347,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Rogers, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Rogers countertop fabrication and installation from our brand-new 18,700 sq ft facility on Commerce Dr. 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Rogers countertop fabrication and installation from our brand-new 18,700 sq ft facility on Commerce Dr. 1,000+ slabs. Granite, quartz, marble, quartzite. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Our brand-new 18,700 sq ft facility on Commerce Drive is purpose-built for Northwest Arkansas. Walk the yard, pick your slab, and we cut and install it — all in-house.",
     localContext:
@@ -433,7 +433,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "How much do quartz countertops cost in Rogers?",
-        a: "Engineered quartz typically ranges from $50 to $150 per square foot installed, depending on brand and complexity. We carry all major brands with new shipments weekly. Free estimates available.",
+        a: "Engineered quartz typically ranges from $50 to $150 per square foot installed, depending on brand and complexity. We carry all major brands with new shipments weekly. Complimentary in-showroom consultation available.",
       },
       {
         q: "Where is Countertop World's NWA showroom?",
@@ -457,7 +457,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "How much do quartzite countertops cost in NWA?",
-        a: "Natural quartzite countertops in Northwest Arkansas typically range from $90–$175 per square foot installed, depending on the specific stone. Popular varieties like Taj Mahal and Mont Blanc fall in the $100–$140 range. A typical NWA kitchen (35–50 SF) runs $3,500–$7,000+ for quartzite. We provide free estimates with exact pricing based on your slab selection.",
+        a: "Natural quartzite countertops in Northwest Arkansas typically range from $90–$175 per square foot installed, depending on the specific stone. Popular varieties like Taj Mahal and Mont Blanc fall in the $100–$140 range. A typical NWA kitchen (35–50 SF) runs $3,500–$7,000+ for quartzite. We offer a complimentary in-showroom design consultation with pricing based on your slab selection.",
       },
     ],
   },
@@ -656,7 +656,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Springdale, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Granite and quartz countertops in Springdale, fabricated and installed by our own crews. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Free estimates.",
+      "Granite and quartz countertops in Springdale, fabricated and installed by our own crews. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Springdale sits right between our Rogers showroom and Fayetteville — 15 minutes in either direction on I-49. Convenient access to 1,000+ slabs and in-house fabrication.",
     localContext:
@@ -726,7 +726,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Conway, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Conway countertop fabrication and installation. Our Bryant showroom is 30 minutes south with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Conway countertop fabrication and installation. Our Bryant showroom is 30 minutes south with 1,000+ slabs. Granite, quartz, marble, quartzite. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Conway homeowners are 30 minutes from our Bryant showroom on I-40 to I-30. Drive down, pick your slab from 1,000+ options, and we handle the rest.",
     localContext:
@@ -801,7 +801,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Hot Springs, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Hot Springs countertop fabrication and installation. Our Bryant showroom is 50 minutes east with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Hot Springs countertop fabrication and installation. Our Bryant showroom is 50 minutes east with 1,000+ slabs. Granite, quartz, marble, quartzite. Complimentary in-showroom consultation.",
     heroSubtitle:
       "Hot Springs homeowners drive 50 minutes to our Bryant showroom and leave with a slab picked, measured, and scheduled. Worth the trip for 1,000+ options and in-house everything.",
     localContext:
