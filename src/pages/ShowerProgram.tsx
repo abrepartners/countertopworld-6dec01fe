@@ -148,9 +148,9 @@ export default function ShowerProgramPage() {
 
   const reasons = [
     { Icon: Clock, title: `Installed in ${INSTALL}.`, desc: 'We measure first and cut your walls in our shop. In your home it is tear-out and install, not weeks of tile work.' },
-    { Icon: Droplets, title: 'Almost no grout.', desc: 'Large slabs cover each wall with only a few seams. Less grout means less staining, cracking and mildew.' },
+    { Icon: Droplets, title: 'Far less grout.', desc: 'Large slabs cover each wall with only a few seams. Less grout means less staining, cracking and mildew.' },
     { Icon: Sparkles, title: 'Easy to keep clean.', desc: 'Solid surface and porcelain are non-porous, so they do not soak up water or soap and do not need sealing.' },
-    { Icon: Ruler, title: 'Cut to fit your shower.', desc: 'We measure your space and cut every panel on our CNC equipment in Arkansas. The stone fits the first time.' },
+    { Icon: Ruler, title: 'Cut to fit your shower.', desc: 'We measure your space and cut every panel on our CNC equipment in Arkansas. The walls fit the first time.' },
   ];
 
   const levels = [
@@ -254,7 +254,7 @@ export default function ShowerProgramPage() {
               <div className="text-center mb-16 md:mb-20">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Good, Better, Best</p>
                 <h2 id="levels-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight mb-4">Three levels. One fast install.</h2>
-                <p className="text-[15px] text-cool-gray font-light max-w-md mx-auto">Every level is measured, cut to fit in our shop and installed in {INSTALL}.</p>
+                <p className="text-[15px] text-cool-gray font-light max-w-lg mx-auto">Every level is measured, cut to fit in our shop and installed in {INSTALL}.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {levels.map((l, i) => (
