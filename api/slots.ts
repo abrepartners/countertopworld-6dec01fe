@@ -24,6 +24,6 @@ export default async function handler(req: Request): Promise<Response> {
     return json(200, { ok: true, showroom, dry_run, ...(await open_slots(crm, showroom)) });
   } catch (err) {
     console.error("[slots]", String(err));
-    return json(502, { ok: false });
+    return json(502, { ok: false, showroom });
   }
 }

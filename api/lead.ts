@@ -8,7 +8,7 @@
 //   GHL_TOKEN          — CW's Private Integration Token (starts with "pit-")
 //   GHL_LOCATION_ID    — CW's GHL sub-account ID
 
-import { is_preview, make_pick, save_fields } from "./_calendar";
+import { is_preview, make_pick, save_fields, VISIT_STEPS } from "./_calendar";
 import { SHOWROOMS } from "../src/lib/visit";
 
 export const config = { runtime: "edge" };
@@ -38,6 +38,7 @@ const MARKETING_NEW_LEAD_STAGE_ID = "7691dba2-aa85-4219-b5f3-f5f3672d22dd";
 // keep the original form visible to whoever reads it.
 const FORM_LABELS: Record<string, string> = {
   homepage: "Homepage estimate form",
+  book: "Booking page",
   builders: "Builders page form",
   designers: "Designers page form",
   city: "City page estimate form",
@@ -58,7 +59,12 @@ type LeadPayload = {
   phone?: string;
   clientType?: string;
   preferredLocation?: string;
+  companyName?: string;
   scope?: string;
+  // Booking page questions (same answers as the Facebook lead form).
+  project_type?: string;
+  timeline?: string;
+  measurements?: string;
   details?: string;
   // City landing page the lead came from (set by CityPageLayout forms).
   source_city?: string;
@@ -212,14 +218,15 @@ export function form_key(p: LeadPayload): string {
   if (path.startsWith("/areas/") || p.source_city) return "city";
   if (path.startsWith("/teams")) return "teams-consult";
   if (path.startsWith("/refer")) return "referral";
+  if (path.startsWith("/book")) return "book";
   return "homepage";
 }
 
-// The path this lead takes. Only the four website lead forms ask, so anything
+// The path this lead takes. Only the website lead forms ask, so anything
 // else (referrals, teams, older cached pages) has no path and gets no follow-up
 // emails. A likely bot is still saved, but never emailed.
 export function lead_path(p: LeadPayload): "visit" | "info" | "bot-check" | undefined {
-  if (!["homepage", "city", "builders", "designers"].includes(form_key(p))) return undefined;
+  if (!["homepage", "book", "city", "builders", "designers"].includes(form_key(p))) return undefined;
   if (p.intent !== "visit" && p.intent !== "info") return undefined;
   const ms = Number(p.form_ms);
   if (p.reference_note || !(ms >= 3000)) return "bot-check";
@@ -503,6 +510,7 @@ export default async function handler(req: Request): Promise<Response> {
   // surface alongside the contact in the CRM.
   const noteLines: string[] = [`Website form: ${formLabel}`];
   if (body.clientType) noteLines.push(`Client type: ${body.clientType}`);
+  if (body.companyName) noteLines.push(`Company: ${body.companyName}`);
   if (body.intent === "visit") noteLines.push("Wants to: book a showroom visit");
   if (body.intent === "info") noteLines.push("Wants to: get information first");
   if (body.preferredLocation)
@@ -530,6 +538,9 @@ export default async function handler(req: Request): Promise<Response> {
           : `Routed to: ${route.showroom} (ZIP ${route.zip || "missing"} is outside the mapped counties; please confirm the showroom)`,
       );
   }
+  if (body.project_type) noteLines.push(`Updating: ${body.project_type}`);
+  if (body.timeline) noteLines.push(`Wants it installed: ${body.timeline}`);
+  if (body.measurements) noteLines.push(`Measurements: ${body.measurements}`);
   if (body.scope) noteLines.push(`Project scope: ${body.scope}`);
   if (body.details) noteLines.push(`Details: ${body.details}`);
   noteLines.push(
@@ -569,6 +580,7 @@ export default async function handler(req: Request): Promise<Response> {
   if (lastName) contactPayload.lastName = lastName;
   if (body.email) contactPayload.email = body.email;
   if (body.phone) contactPayload.phone = body.phone;
+  if (body.companyName) contactPayload.companyName = body.companyName;
   if (formKey === "referral") {
     if (body.new_address) contactPayload.address1 = body.new_address.trim();
     if (body.new_city) contactPayload.city = body.new_city.trim();
@@ -659,10 +671,14 @@ export default async function handler(req: Request): Promise<Response> {
         pickToken = await make_pick({ token, locationId }, { contactId, showroom: room, dry: false });
       await save_fields({ token, locationId }, contactId, {
         cw_intent: path,
+        cw_visit_step: VISIT_STEPS.sent,
         cw_pick_token: pickToken ?? "",
         cw_showroom: room ?? "",
         cw_showroom_address: room ? `${SHOWROOMS[room].street}, ${SHOWROOMS[room].city}` : "",
         cw_showroom_phone: room ? SHOWROOMS[room].phone : "",
+        ...(body.project_type ? { cw_project_type: body.project_type } : {}),
+        ...(body.timeline ? { cw_timeline: body.timeline } : {}),
+        ...(body.measurements ? { cw_measurements: body.measurements } : {}),
       });
     } catch {
       /* best-effort: the lead is saved, and the page falls back to the calendar */

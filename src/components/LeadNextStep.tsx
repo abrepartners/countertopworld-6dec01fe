@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import type { Intent } from './IntentChoice';
-import VisitPicker, { CallLine, VisitHeading, visitBody } from './VisitPicker';
+import VisitPicker, { CallLine, SpareCalendar, VisitHeading, visitBody } from './VisitPicker';
 import { callPromise, type ShowroomKey } from '../lib/visit';
 
 export type SentLead = { name: string; hasPhone: boolean; intent: Intent; showroom: ShowroomKey; token?: string; at: Date };
@@ -43,7 +42,7 @@ export default function LeadNextStep({ lead }: { lead: SentLead }) {
         <div className="text-center max-w-md mx-auto">
           <VisitHeading>{intent === 'visit' ? `Pick your time${hi}.` : `We got it${hi}.`}</VisitHeading>
           <p className={`${visitBody} mb-6`}>Our {showroom} team will {reply}. You can also pick a showroom time now:</p>
-          <Link to="/book" className="block w-full rounded-[6px] bg-stone-gold text-obsidian text-[15px] font-medium px-6 py-3.5 no-underline hover:bg-stone-gold-light transition-colors">Pick a time</Link>
+          <SpareCalendar showroom={showroom} />
           <p className="mt-7 text-[14px] text-cool-gray font-light"><CallLine showroom={showroom} /></p>
         </div>
       )}

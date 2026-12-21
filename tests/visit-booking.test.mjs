@@ -44,7 +44,8 @@ function mockCrm(t, o = {}) {
     if (url.pathname.endsWith('/appointments') && method === 'GET') return Response.json({ events: o.events ?? [] });
     if (url.pathname === '/calendars/events/appointments') return Response.json(o.refuse ? { message: 'no' } : { id: 'appt' }, { status: o.refuse ? 400 : 201 });
     if (url.pathname === '/contacts/') return Response.json({ contact: { id: 'c1' } });
-    if (/^\/contacts\/c1$/.test(url.pathname) && method === 'GET') return Response.json({ contact: { assignedTo: o.owner } });
+    if (url.pathname === '/contacts/c1' && method === 'GET') return Response.json({ contact: { assignedTo: o.owner, firstName: 'Sarah', lastName: 'Test' } });
+    if (url.pathname === '/contacts/c1/notes' && method === 'GET') return Response.json({ notes: o.notes ?? [] });
     return Response.json({ ok: true });
   });
   return calls;
@@ -98,6 +99,24 @@ test('one tap books with the rep who already owns the lead', async (t) => {
   assert.equal(b.payload.contactId, 'c1'); assert.equal(b.payload.startTime, at('10:30'));
   assert.equal(Date.parse(b.payload.endTime) - Date.parse(b.payload.startTime), 30 * 6e4);
   assert.ok(!('ignoreFreeSlotValidation' in b.payload));
+  assert.equal(b.payload.title, 'Sarah Test | Bryant showroom visit');
+});
+
+test('the rep gets the lead, the answers and a booked mark; the follow-up can stop', async (t) => {
+  const calls = mockCrm(t, {
+    owner: NICK, repSlots: { [HUNTER]: ['10:30'] },
+    notes: [
+      { body: 'Website form: Homepage\nUpdating: old answer', dateAdded: '2026-01-01T00:00:00Z' },
+      { body: 'Website form: Booking page\nUpdating: Kitchen\nMeasurements: Not yet\n\n— Marketing attribution —\n  gclid: x', dateAdded: '2026-12-01T00:00:00Z' },
+      { body: 'A rep wrote this', dateAdded: '2026-12-05T00:00:00Z' },
+    ],
+  });
+  await book.default(post('/api/book', { token: await pick(), start: at('10:30') }));
+  const put = calls.find((c) => c.method === 'PUT').payload;
+  assert.equal(put.assignedTo, HUNTER);
+  assert.deepEqual(put.customFields, [{ key: 'cw_visit_step', field_value: 'Visit booked' }]);
+  const note = calls.find((c) => c.path === '/calendars/appointments/appt/notes');
+  assert.equal(note.payload.body, 'Website form: Booking page\nUpdating: Kitchen\nMeasurements: Not yet');
 });
 
 test('an owner who is busy, or not on that calendar, is passed over for an open rep', async (t) => {
@@ -147,6 +166,24 @@ test('a live lead gets its pick link saved before the deal that starts the follo
   const f = Object.fromEntries(calls[put].payload.customFields.map((x) => [x.key, x.field_value]));
   assert.equal(f.cw_intent, 'visit'); assert.equal(f.cw_pick_token, j.pick_token); assert.equal(f.cw_showroom_phone, '(501) 481-8117');
   assert.ok(calls.find((c) => c.path === '/contacts/').payload.tags.includes('intent:visit'));
+});
+
+test('the booking page saves the lead and its answers before any time is picked', async (t) => {
+  const calls = mockCrm(t);
+  const j = await (await lead.default(post('/api/lead', {
+    ...form, form_name: 'book', preferredLocation: 'Rogers', clientType: 'Builder / Contractor', companyName: 'Test Homes',
+    project_type: 'New home', timeline: '1 to 3 months', measurements: 'I have plans or drawings',
+  }))).json();
+  assert.ok(j.pick_token);
+  const made = calls.find((c) => c.path === '/contacts/').payload;
+  assert.equal(made.companyName, 'Test Homes');
+  for (const tag of ['source:website', 'form:book', 'rogers-nwa', 'builder', 'intent:visit']) assert.ok(made.tags.includes(tag), tag);
+  const f = Object.fromEntries(calls.find((c) => c.method === 'PUT').payload.customFields.map((x) => [x.key, x.field_value]));
+  assert.equal(f.cw_visit_step, 'Sent the form, no time picked');
+  assert.equal(f.cw_project_type, 'New home'); assert.equal(f.cw_timeline, '1 to 3 months'); assert.equal(f.cw_measurements, 'I have plans or drawings');
+  assert.match(calls.find((c) => c.path === '/contacts/c1/notes').payload.body, /Company: Test Homes[\s\S]*Updating: New home/);
+  assert.match(calls.find((c) => c.path === '/opportunities/').payload.name, /^Booking page \| Sarah Test \| Rogers$/);
+  assert.equal(booked(calls).length, 0);
 });
 
 test('likely bots are saved but get no pick link and no email path', async (t) => {

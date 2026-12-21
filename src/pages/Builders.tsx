@@ -10,6 +10,7 @@ import {
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import IntentChoice, { type Intent } from '../components/IntentChoice';
+import ProjectQuestions from '../components/ProjectQuestions';
 import LeadNextStep, { type SentLead } from '../components/LeadNextStep';
 import BotTrap from '../components/BotTrap';
 import { trackLead } from '../lib/tracking';
@@ -455,10 +456,10 @@ export default function BuildersPage() {
                     <div className="w-full"><label htmlFor="b-company" className="sr-only">Company</label><input id="b-company" name="companyName" type="text" placeholder="Company" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   </div>
                   <div className="flex flex-col md:flex-row gap-8">
-                    <div className="w-full"><label htmlFor="b-phone" className="sr-only">Phone</label><input id="b-phone" name="phone" type="tel" placeholder="Phone" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                    <div className="w-full"><label htmlFor="b-phone" className="sr-only">Phone</label><input id="b-phone" name="phone" type="tel" placeholder={intent === 'visit' ? 'Phone' : 'Phone (optional)'} required={intent === 'visit'} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                     <div className="w-full"><label htmlFor="b-email" className="sr-only">Email</label><input id="b-email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   </div>
-                  <div><label htmlFor="b-scope" className="sr-only">Project scope</label><input id="b-scope" name="scope" type="text" placeholder="Project scope (e.g., 12-unit subdivision, kitchen remodel, commercial)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                  <ProjectQuestions clientType="Builder / Contractor" />
                   <div><label htmlFor="b-details" className="sr-only">Details</label><textarea id="b-details" name="details" placeholder="Tell us about your project or what you're looking for in a fabrication partner..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
                   <BotTrap />
                   <SmsConsent />

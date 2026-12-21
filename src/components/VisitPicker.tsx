@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { SHOWROOMS, clock, dayKey, longDay, shortDay, slotLabel, type ShowroomKey } from '../lib/visit';
+import { appendAttributionToUrl } from '../lib/attribution';
 import { trackVisitBooked } from '../lib/tracking';
 
 type Times = { showroom: ShowroomKey; offers: string[]; all: string[]; dry_run?: boolean };
 type State =
   | { step: 'loading' }
   | { step: 'pick' }
-  | { step: 'unavailable' } // times couldn't load, or none are open
+  | { step: 'unavailable'; showroom?: ShowroomKey } // times couldn't load, or none are open
   | { step: 'link' } // the emailed link is too old or incomplete
   | { step: 'already' }
   | { step: 'booked'; start: string; rep: string };
@@ -34,6 +34,20 @@ function PreviewNote({ token, slot }: { token: string; slot?: string }) {
       Preview only. Nothing is sent or booked.{' '}
       {slot && <a className="text-stone-gold underline" href={`/book?t=${token}&s=${Date.parse(slot) / 1000}`}>See what an email button opens</a>}
     </p>
+  );
+}
+
+/** Spare way to book when our own times can't load: the calendar's own page. */
+export function SpareCalendar({ showroom }: { showroom?: ShowroomKey }) {
+  const rooms = showroom ? [showroom] : (Object.keys(SHOWROOMS) as ShowroomKey[]);
+  return (
+    <div className="flex flex-col gap-3 mt-2 mb-5">
+      {rooms.map((r) => (
+        <a key={r} href={appendAttributionToUrl(SHOWROOMS[r].calendarUrl)} className={`${goldBtn} no-underline`}>
+          {showroom ? 'Pick a time' : `Pick a time in ${r}`}
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -68,11 +82,11 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
       .then(({ status, d }) => {
         if (!live) return;
         if (status === 401) return setState({ step: 'link' });
-        if (!d.ok) return setState({ step: 'unavailable' });
+        if (!d.ok) return setState({ step: 'unavailable', showroom: d.showroom });
         setTimes(d);
         const still = preselected && d.all.some((s: string) => Date.parse(s) === Date.parse(preselected));
         if (preselected && !still) { setChosen(undefined); setNotice('That time was just taken. These are open:'); }
-        setState({ step: d.all.length ? 'pick' : 'unavailable' });
+        setState(d.all.length ? { step: 'pick' } : { step: 'unavailable', showroom: d.showroom });
       })
       .catch(() => live && setState({ step: 'unavailable' }));
     return () => { live = false; };
@@ -95,7 +109,7 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
         setTimes((t) => t && { ...t, offers: d.offers, all: d.all });
         setChosen(undefined);
         setNotice(d.all.length ? 'That time was just taken. These are open:' : '');
-        if (!d.all.length) setState({ step: 'unavailable' });
+        if (!d.all.length) setState({ step: 'unavailable', showroom: d.showroom });
       } else if (d.status === 'already') setState({ step: 'already' });
       else if (d.status === 'link') setState({ step: 'link' });
       else setNotice('That didn’t go through. Please try again, or call us.');
@@ -153,9 +167,7 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
 
       {state.step === 'loading' && <p className={`${body} py-6`} role="status">Checking open times…</p>}
 
-      {state.step === 'unavailable' && (
-        <Link to="/book" className={`${goldBtn} no-underline mt-2 mb-5`}>Pick a time</Link>
-      )}
+      {state.step === 'unavailable' && <SpareCalendar showroom={state.showroom} />}
 
       {notice && <p role="alert" className="text-[15px] text-vein-white mb-4">{notice}</p>}
 

@@ -129,6 +129,10 @@ export async function open_slots(crm: Crm, showroom: ShowroomKey): Promise<{ off
 
 /* ── Booking ── */
 
+// How far each lead got, on the contact, so a person who stops can be found and followed up.
+export const VISIT_STEPS = { sent: "Sent the form, no time picked", booked: "Visit booked" };
+
+
 // Both calendars list a visit's day and time in Central, without an offset.
 // Only used to answer "is one coming up?", so a few hours of slack is safe.
 async function has_upcoming_visit(crm: Crm, contactId: string): Promise<boolean> {
@@ -147,27 +151,57 @@ async function has_upcoming_visit(crm: Crm, contactId: string): Promise<boolean>
   );
 }
 
-async function contact_owner(crm: Crm, contactId: string): Promise<string | undefined> {
+type Person = { owner?: string; name?: string };
+
+async function read_person(crm: Crm, contactId: string): Promise<Person> {
   const r = await fetch(`${BASE}/contacts/${contactId}`, { headers: headers(crm) });
+  if (!r.ok) return {};
+  const c = ((await r.json()) as { contact?: { assignedTo?: string; firstName?: string; lastName?: string } }).contact;
+  return { owner: c?.assignedTo, name: [c?.firstName, c?.lastName].filter(Boolean).join(" ") };
+}
+
+// What they told us on the form, so the rep sees it on the visit itself.
+async function form_answers(crm: Crm, contactId: string): Promise<string | undefined> {
+  const r = await fetch(`${BASE}/contacts/${contactId}/notes`, { headers: headers(crm) });
   if (!r.ok) return undefined;
-  return ((await r.json()) as { contact?: { assignedTo?: string } })?.contact?.assignedTo;
+  const { notes = [] } = (await r.json()) as { notes?: Array<{ body?: string; dateAdded?: string }> };
+  return notes
+    .filter((n) => n.body?.startsWith("Website form:"))
+    .sort((a, b) => Date.parse(b.dateAdded ?? "") - Date.parse(a.dateAdded ?? ""))[0]
+    ?.body?.split(/\n\s*\n/)[0];
+}
+
+// After a visit is booked: the rep they're meeting owns the lead, and the visit
+// carries their answers. The visit already stands, so a failure here only logs.
+async function hand_to_rep(crm: Crm, contactId: string, appointmentId: string | undefined, repId: string, person: Person) {
+  const send = (path: string, method: string, body: unknown) =>
+    fetch(`${BASE}${path}`, { method, headers: headers(crm), body: JSON.stringify(body) }).then((r) => {
+      if (!r.ok) console.error(`[visit] ${method} ${path.split("/")[1]} status=${r.status}`);
+    });
+  const about = appointmentId && (await form_answers(crm, contactId).catch(() => undefined));
+  await Promise.allSettled([
+    send(`/contacts/${contactId}`, "PUT", {
+      ...(person.owner !== repId ? { assignedTo: repId } : {}),
+      customFields: [{ key: "cw_visit_step", field_value: VISIT_STEPS.booked }],
+    }),
+    about && send(`/calendars/appointments/${appointmentId}/notes`, "POST", { body: about }),
+  ]);
 }
 
 // The rep who already owns the lead keeps it when they're open at that time.
 // Otherwise any rep who is open, chosen at random so visits stay spread out.
-async function choose_rep(crm: Crm, pick: Pick, start: string): Promise<string | undefined> {
+async function choose_rep(crm: Crm, pick: Pick, start: string, owner?: string): Promise<string | undefined> {
   const at = Date.parse(start);
   const reps = Object.keys(CALENDARS[pick.showroom].reps);
-  const [owner, ...open] = await Promise.all([
-    pick.dry ? undefined : contact_owner(crm, pick.contactId).catch(() => undefined),
-    ...reps.map((id) =>
+  const open = await Promise.all(
+    reps.map((id) =>
       open_slots_raw(crm, pick.showroom, id)
         .then((s) => s.some((x) => Date.parse(x) === at))
         .catch(() => false),
     ),
-  ]);
+  );
   const ready = reps.filter((_, i) => open[i]);
-  if (owner && ready.includes(owner as string)) return owner as string;
+  if (owner && ready.includes(owner)) return owner;
   return ready[Math.floor(Math.random() * ready.length)];
 }
 
@@ -182,8 +216,12 @@ export async function book_visit(crm: Crm, pick: Pick, wanted: string): Promise<
   const open = await open_slots(crm, pick.showroom);
   const start = open.all.find((s) => Date.parse(s) === at);
   if (!start) return { status: "taken", ...open };
-  if (!pick.dry && (await has_upcoming_visit(crm, pick.contactId))) return { status: "already" };
-  const repId = await choose_rep(crm, pick, start);
+  if (!pick.dry && (await has_upcoming_visit(crm, pick.contactId))) {
+    await save_fields(crm, pick.contactId, { cw_visit_step: VISIT_STEPS.booked }).catch(() => false);
+    return { status: "already" };
+  }
+  const person = pick.dry ? {} : await read_person(crm, pick.contactId).catch((): Person => ({}));
+  const repId = await choose_rep(crm, pick, start, person.owner);
   if (!repId) return { status: "taken", ...open, offers: open.offers.filter((s) => s !== start) };
   const rep = CALENDARS[pick.showroom].reps[repId]!;
   if (pick.dry) return { status: "booked", start, rep };
@@ -199,7 +237,7 @@ export async function book_visit(crm: Crm, pick: Pick, wanted: string): Promise<
       assignedUserId: repId,
       startTime: start,
       endTime: new Date(at + VISIT_MINUTES * 6e4).toISOString(),
-      title: `Showroom visit | ${pick.showroom}`,
+      title: [person.name, `${pick.showroom} showroom visit`].filter(Boolean).join(" | "),
       appointmentStatus: "confirmed",
       address: `${room.street}, ${room.city}`,
     }),
@@ -208,6 +246,8 @@ export async function book_visit(crm: Crm, pick: Pick, wanted: string): Promise<
     console.error(`[visit] booking refused status=${r.status} showroom=${pick.showroom} body=${(await r.text()).slice(0, 200)}`);
     return { status: "failed" };
   }
+  const made = (await r.json().catch(() => ({}))) as { id?: string };
+  await hand_to_rep(crm, pick.contactId, made.id, repId, person);
   return { status: "booked", start, rep };
 }
 

@@ -6,19 +6,22 @@ export type ShowroomKey = 'Bryant' | 'Rogers';
 
 export const SHOWROOMS: Record<
   ShowroomKey,
-  { street: string; city: string; phone: string; tel: string; lastStart?: string }
+  { street: string; city: string; phone: string; tel: string; calendarUrl: string; lastStart?: string }
 > = {
   Bryant: {
     street: '26096 Interstate 30',
     city: 'Bryant, AR 72022',
     phone: '(501) 481-8117',
     tel: '+15014818117',
+    // The CRM's own booking page. Only a spare, for when our open times can't load.
+    calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/7ITzPxNAzfzVzHoYDm5G',
   },
   Rogers: {
     street: '1706 W Commerce Dr',
     city: 'Rogers, AR 72756',
     phone: '(479) 900-9119',
     tel: '+14799009119',
+    calendarUrl: 'https://api.leadconnectorhq.com/widget/booking/nr2uPqa8ofKqFcSXjhsN',
     // The Rogers team wraps up at 4:30, so the last 30 minute visit starts at 4:00.
     lastStart: '16:00',
   },
