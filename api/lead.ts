@@ -8,7 +8,7 @@
 //   GHL_TOKEN          — CW's Private Integration Token (starts with "pit-")
 //   GHL_LOCATION_ID    — CW's GHL sub-account ID
 
-import { heardOptions, listedRoles } from "../src/data/careers.ts";
+import { heardOptions, listedRoles } from "../src/data/careers";
 
 export const config = { runtime: "edge" };
 
