@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
+import CityHeroPhotos from './CityHeroPhotos';
 import CityPhotoGallery from './CityPhotoGallery';
 import SmsConsent from './SmsConsent';
 import ShowroomServiceCallout from './ShowroomServiceCallout';
@@ -162,24 +163,27 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
 
       <main id="main-content">
         {/* Hero */}
-        <section aria-labelledby="city-hero" className="relative pt-28 pb-20 md:pb-28 px-6 lg:px-10 overflow-hidden bg-obsidian">
+        <section aria-labelledby="city-hero" className={cityStyles.heroSection}>
           <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.04) 0%, transparent 70%)' }} />
-          <div className="max-w-[1100px] mx-auto z-10 relative">
-            <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Service Area</p>
-            <h1 id="city-hero" className="font-display text-[clamp(2.2rem,6vw,4.5rem)] font-light text-vein-white tracking-tighter leading-[1.05] mb-6">
-              Countertops in {data.cityName},<br /><span className="font-semibold text-stone-gold">Arkansas.</span>
-            </h1>
-            <p className="text-[17px] md:text-[19px] text-cool-gray font-light leading-relaxed max-w-2xl mb-8">
-              {data.heroSubtitle}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/book" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">
-                Schedule a visit <ArrowRight size={14} />
-              </Link>
-              <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
-                <Phone size={14} /> {data.nearestShowroom.phone}
-              </a>
+          <div className={cityStyles.heroGrid}>
+            <div className={cityStyles.heroText}>
+              <p className={cityStyles.kicker}>Service Area</p>
+              <h1 id="city-hero" className={cityStyles.heroH1}>
+                Countertops in {data.cityName},<br /><span className={cityStyles.heroH1Accent}>Arkansas.</span>
+              </h1>
+              <p className={cityStyles.heroLead}>
+                {data.heroSubtitle}
+              </p>
+              <div className={cityStyles.heroButtons}>
+                <Link to="/book" className={cityStyles.heroPrimaryButton}>
+                  Schedule a visit <ArrowRight size={14} />
+                </Link>
+                <a href={telHref(data.nearestShowroom.phone)} className={cityStyles.heroPhoneButton}>
+                  <Phone size={14} /> {data.nearestShowroom.phone}
+                </a>
+              </div>
             </div>
+            <CityHeroPhotos slug={data.slug} />
           </div>
         </section>
 
@@ -257,7 +261,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
           </section>
         )}
 
-        <CityPhotoGallery slug={data.slug} cityName={data.cityName} />
+        <CityPhotoGallery slug={data.slug} />
 
         {/* Benefits */}
         <Reveal>

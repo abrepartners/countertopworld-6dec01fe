@@ -1,7 +1,7 @@
-import { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES } from '../data/cityPhotos';
+import { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES, HERO_PHOTO_CAPTION } from '../data/cityPhotos';
 import { cityStyles } from './cityPageStyles';
 
-export default function CityPhotoGallery({ slug, cityName }: { slug: string; cityName: string }) {
+export default function CityPhotoGallery({ slug }: { slug: string }) {
   const photos = CITY_PHOTOS[slug];
   if (!photos?.length) return null;
 
@@ -10,7 +10,7 @@ export default function CityPhotoGallery({ slug, cityName }: { slug: string; cit
       <div className={cityStyles.inner}>
         <p className={cityStyles.kicker}>{CITY_PHOTO_KICKERS[slug] ?? 'REAL PROJECTS'}</p>
         <h2 id="city-photos-heading" className={cityStyles.sectionHeading}>
-          {CITY_PHOTO_TITLES[slug] ?? `Recent work near ${cityName}`}
+          {CITY_PHOTO_TITLES[slug] ?? HERO_PHOTO_CAPTION}
         </h2>
         <div className={cityStyles.galleryGrid}>
           {photos.map((photo) => (
