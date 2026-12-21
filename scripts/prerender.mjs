@@ -148,10 +148,10 @@ const routes = [
   },
   {
     path: '/knowledge/stone-types-compared',
-    title: 'Countertop Materials Compared (2026) | Countertop World Arkansas',
+    title: 'Types of Countertop Materials Compared (2026) | Countertop World Arkansas',
     description: 'Six countertop materials compared side by side — cost, durability, maintenance, heat resistance, and best uses. Honest breakdown from an Arkansas fabricator.',
     ogImage: '/materials/hero-natural-granite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Stone Types Compared', path: '/knowledge/stone-types-compared' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Types of Countertop Materials Compared', path: '/knowledge/stone-types-compared' }],
   },
   {
     path: '/knowledge/countertop-fabrication-process',
