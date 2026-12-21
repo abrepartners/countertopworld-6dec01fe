@@ -1,3 +1,4 @@
+import claims from '@/data/claims.json';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from '../components/SiteFooter';
@@ -107,7 +108,7 @@ const ADDONS: AddOn[] = [
   { name: 'Double-Bowl Stainless',   price: '$199',  description: '60/40 or 50/50 undermount' },
   { name: 'Extra Sink Cutout',       price: '$149',  description: 'Each additional cutout after the first' },
   { name: 'Backsplash Prep Cut',     price: '$199',  description: 'Squared and ready for your tile installer' },
-  { name: 'Honed Finish',            price: '$399',  description: 'Matte, tactile, glare-free. Only on a Sasso-Lux.', exclusive: true },
+  { name: 'Honed Finish',            price: '$399',  description: 'Matte, tactile, no glare. Only on a Sasso-Lux.', exclusive: true },
   { name: 'Leathered Finish',        price: '$399',  description: 'Textured organic surface. Only on a Sasso-Lux.', exclusive: true },
   { name: '10-Year Craftsmanship Warranty', price: '$499', description: 'Extended coverage from our in-house crew — not a subcontractor promise.', scope: 'Entry & Signature only — included in Premium' },
   { name: 'Rush Install',            price: '$299',  description: 'Priority scheduling, the fastest available install slot' },
@@ -161,7 +162,7 @@ const TIMELINE = [
 ];
 
 const INCLUDED_IN_EVERY = [
-  'Free in-home measure with the LPI Raptor',
+  'In-home measure with the LPI Raptor',
   'Every fabrication step under our Arkansas roof',
   'No subcontractors, no outsourced cuts',
   'Digital vein-matching on every seam',
@@ -184,7 +185,7 @@ const FAQ = [
   },
   {
     q: 'How long does the whole process take?',
-    a: 'Seven days from slab selection to installed counter. Most shops in Arkansas take three to four weeks because they outsource steps. We do every step under one roof.',
+    a: 'Template to install in ' + claims.turnaroundDays + '. Most shops in Arkansas take three to four weeks because they outsource steps. We do every step under one roof.',
   },
   {
     q: 'What makes the Sasso-Lux a big deal?',
@@ -192,7 +193,7 @@ const FAQ = [
   },
   {
     q: 'Do you offer financing?',
-    a: 'Yes. Financing options are discussed during the free in-home measure.',
+    a: 'Yes. Financing options are discussed during the in-home measure.',
   },
   {
     q: 'What if my kitchen needs more than 60 square feet?',
@@ -200,7 +201,7 @@ const FAQ = [
   },
   {
     q: 'Where are your showrooms?',
-    a: 'Two Arkansas locations: 26096 Interstate 30, Bryant, AR 72022 and 1706 Commerce Dr, Rogers, AR 72756. Open Monday through Saturday.',
+    a: 'Two Arkansas locations: 26096 Interstate 30, Bryant, AR 72022 and 1706 W Commerce Dr, Rogers, AR 72756. Open Monday through Friday; Saturdays by appointment only.',
   },
 ];
 
@@ -270,7 +271,7 @@ export default function Packages() {
             to="/book"
             className="inline-flex items-center gap-3 bg-stone-gold text-obsidian px-8 py-4 font-bold text-sm tracking-[2px] uppercase hover:bg-stone-gold/90 transition-colors"
           >
-            Schedule a Free In-Home Measure
+            Schedule an In-Home Measure
             <ArrowRight size={18} />
           </Link>
         </div>
@@ -353,7 +354,7 @@ export default function Packages() {
 
         <p className="mt-8 text-center text-cool-gray text-[13px] max-w-3xl mx-auto">
           Every price starts at 60 sq ft — the Arkansas kitchen average. Per-SF overage is published
-          per tier. Final quote comes from the free in-home measure with our LPI Raptor.
+          per tier. Final quote comes from the in-home measure with our LPI Raptor.
         </p>
       </section>
 
@@ -573,7 +574,7 @@ export default function Packages() {
             Slab to installed in one week.
           </h2>
           <p className="text-vein-white/70 text-[16px] leading-relaxed max-w-2xl mt-5">
-            Most shops take three to four weeks because they outsource steps. We take seven days
+            Most shops take three to four weeks because they outsource steps. We take {claims.turnaroundDays}
             because we do not.
           </p>
         </div>
@@ -711,7 +712,7 @@ export default function Packages() {
           One roof.
         </h3>
         <p className="text-vein-white/70 text-[17px] leading-relaxed max-w-xl mx-auto mb-10">
-          Book a free in-home measure with the LPI Raptor. We bring the laser to your kitchen —
+          Book an in-home measure with the LPI Raptor. We bring the laser to your kitchen —
           you bring a tape measure and a coffee.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -731,7 +732,7 @@ export default function Packages() {
           </Link>
         </div>
         <p className="mt-12 text-cool-gray text-[13px]">
-          Two showrooms · Bryant, AR · Rogers, AR · Open M–Sat
+          Two showrooms · Bryant, AR · Rogers, AR · Open M–F · Sat by appointment only
         </p>
       </section>
     </main>

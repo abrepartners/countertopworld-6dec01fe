@@ -11,6 +11,7 @@ import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
+import { telHref } from '../lib/utils';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -100,7 +101,7 @@ export default function DesignersPage() {
         name: 'Countertop World',
         address: [
           { '@type': 'PostalAddress', streetAddress: '26096 Interstate 30', addressLocality: 'Bryant', addressRegion: 'AR', postalCode: '72022' },
-          { '@type': 'PostalAddress', streetAddress: '1706 Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
+          { '@type': 'PostalAddress', streetAddress: '1706 W Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
         ],
         telephone: ['(501) 481-8117', '(479) 900-9119'],
         url: 'https://countertopworldar.com/designers',
@@ -434,7 +435,7 @@ export default function DesignersPage() {
                 <div className="text-center py-16 animate-fade-in">
                   <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
                   <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">We will be in touch.</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, feel free to call us directly.</p>
+                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, you are welcome to call us directly.</p>
                   <div className="flex justify-center gap-4 flex-wrap">
                     <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117 Bryant</a>
                     <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119 Rogers</a>
@@ -490,8 +491,8 @@ export default function DesignersPage() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon-Fri 8am-5pm / Sat 9am-1pm', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
-                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
+                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon-Fri 8am-5pm / Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756' },
                 ].map((loc, idx) => (
                   <article key={idx} className="border border-stone-gold/10 rounded-[12px] overflow-hidden group hover:border-stone-gold/25 transition-all duration-500 bg-granite">
                     <div className="aspect-[16/9] overflow-hidden bg-obsidian">
@@ -504,7 +505,7 @@ export default function DesignersPage() {
                       </div>
                       <address className="not-italic space-y-2 mb-5">
                         <div className="flex items-start gap-3"><MapPin size={14} className="text-stone-gold/60 mt-0.5 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.address}</span></div>
-                        <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={`tel:${loc.phone.replace(/[^0-9]/g, '')}`} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
+                        <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={telHref(loc.phone)} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
                         <div className="flex items-center gap-3"><Clock size={14} className="text-stone-gold/60 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.hours}</span></div>
                       </address>
                       <div className="flex flex-wrap gap-2 mb-6">{loc.features.map((f, i) => <span key={i} className="text-[11px] text-cool-gray font-light border border-stone-gold/10 rounded-[6px] px-3 py-1">{f}</span>)}</div>

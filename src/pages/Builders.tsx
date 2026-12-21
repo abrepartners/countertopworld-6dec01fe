@@ -11,6 +11,10 @@ import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
+import { getBuildersContent } from '../data/buildersContent';
+import SafetyCallout from '../components/SafetyCallout';
+import WorkforceCallout from '../components/WorkforceCallout';
+import { cityPages, SERVICE_REGIONS } from '../data/cityPages';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -40,15 +44,11 @@ function MarbleVeins() {
   );
 }
 
-const faqItems = [
-  { q: 'What is your standard turnaround time for builder projects?', a: `${claims.turnaroundDays} from template to install for standard kitchen countertop projects. Multi-unit projects get dedicated scheduling to keep your build on track. We provide a firm timeline before we start.` },
-  { q: 'Do you offer volume pricing for subdivisions and multi-unit builds?', a: 'Yes. Multi-unit and subdivision projects receive builder rates with priority scheduling. Contact us with your project scope and unit count for a custom quote.' },
-  { q: 'What areas do you serve?', a: 'We serve all of Arkansas from two locations — Bryant (Central Arkansas) and Rogers (Northwest Arkansas). We handle projects in both regions with our own install crews.' },
-  { q: 'Do you handle templating and installation, or just fabrication?', a: 'Everything is in-house. We laser-template, fabricate on CNC saws with Sasso-Lux finishing, and install with our own crew. No subcontractors at any stage.' },
-  { q: 'What stone materials do you carry?', a: 'We stock 1,000+ slabs including Engineered Quartz, Natural Granite, Marble, Quartzite, Porcelain, Soapstone, and Onyx. New shipments arrive weekly. Builders can visit either showroom or send a spec sheet.' },
-  { q: 'How do I set up a builder account?', a: 'Call us at (501) 481-8117 (Bryant) or (479) 900-9119 (Rogers), or fill out the form below. We will set you up with a dedicated point of contact, builder pricing, and priority scheduling.' },
-  { q: 'Can you match slab selections across multiple units?', a: 'Yes. For multi-unit projects, we reserve slab lots to maintain visual consistency across all units. We also digitize veining patterns to match seams and waterfall edges.' },
-];
+// Copy lives in src/data/buildersContent.ts so prerender.mjs can emit the
+// same text as static HTML for crawlers that skip JavaScript.
+const content = getBuildersContent(claims);
+const faqItems = content.faq;
+const allCities = Object.values(cityPages);
 
 export default function BuildersPage() {
   const [loaded, setLoaded] = useState(false);
@@ -59,10 +59,19 @@ export default function BuildersPage() {
 
   useEffect(() => { setLoaded(true); }, []);
 
+  // Deep links such as /builders#builder-contact (used by the commercial
+  // page) land on the form. Runs after applyPageHead's scroll-to-top.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     const cleanupHead = applyPageHead({
-      title: 'Builder & Contractor Countertop Services | Countertop World — Bryant & Rogers, AR',
-      description: `Arkansas stone fabrication for builders and contractors. ${claims.turnaroundPhrase}, volume pricing, laser templating, and in-house installation. Granite, Quartz, Marble, Quartzite countertops. Two locations: Bryant and Rogers.`,
+      title: content.metaTitle,
+      description: content.metaDescription,
       path: '/builders',
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -70,6 +79,9 @@ export default function BuildersPage() {
       ],
     });
 
+    // Remove the prerendered (static HTML) FAQ schema so it is not duplicated
+    // once the client-side schema is injected.
+    document.getElementById('builders-faq-schema-ssr')?.remove();
     const existingFaq = document.getElementById('builders-faq-schema');
     if (existingFaq) existingFaq.remove();
     const faqScript = document.createElement('script');
@@ -100,7 +112,7 @@ export default function BuildersPage() {
         name: 'Countertop World',
         address: [
           { '@type': 'PostalAddress', streetAddress: '26096 Interstate 30', addressLocality: 'Bryant', addressRegion: 'AR', postalCode: '72022' },
-          { '@type': 'PostalAddress', streetAddress: '1706 Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
+          { '@type': 'PostalAddress', streetAddress: '1706 W Commerce Dr', addressLocality: 'Rogers', addressRegion: 'AR', postalCode: '72756' },
         ],
         telephone: ['(501) 481-8117', '(479) 900-9119'],
         url: 'https://countertopworldar.com/builders',
@@ -131,42 +143,17 @@ export default function BuildersPage() {
     });
   }, [location]);
 
-  const metrics = [
-    { value: claims.turnaroundChip, label: 'Business Days, Template to Install' },
-    { value: '100%', label: 'In-House Fabrication' },
-    { value: '1,000+', label: 'Slabs in Stock' },
-    { value: '2', label: 'Arkansas Locations' },
-  ];
+  const metrics = content.metrics;
 
-  const benefits = [
-    { Icon: Clock, title: `${claims.turnaroundPhrase}.`, desc: `Standard projects go from template to install in ${claims.turnaroundDays}. Multi-unit projects get dedicated scheduling. We give you a firm date and hit it.` },
-    { Icon: Shield, title: '100% in-house.', desc: 'Every cut, every finish, every install is done by our crew. No subcontractors. One team, one point of accountability.' },
-    { Icon: Ruler, title: 'Laser-perfect templates.', desc: 'We laser-scan your spaces down to the millimeter. The stone fits right the first time. No re-cuts, no wasted days.' },
-    { Icon: Star, title: 'Volume pricing.', desc: 'Multi-unit and subdivision projects get builder rates and priority scheduling. The more you build, the better the pricing.' },
-  ];
+  const benefitIcons = [Clock, Shield, Ruler, Star];
+  const benefits = content.benefits.map((b, i) => ({ ...b, Icon: benefitIcons[i] }));
 
-  const services = [
-    { Icon: Building2, title: 'New Construction', desc: 'Custom countertops for new builds. Pick the slab or send a spec sheet, and we handle template through install on your timeline.' },
-    { Icon: Home, title: 'Multi-Unit & Subdivision', desc: 'Consistent quality across 5 units or 50. We reserve slab lots for visual consistency and offer dedicated scheduling for your build sequence.' },
-    { Icon: Wrench, title: 'Remodel & Renovation', desc: 'Kitchen and bath upgrades for your remodel projects. We work around your schedule and coordinate with your other trades.' },
-  ];
+  const serviceIcons = [Building2, Home, Wrench];
+  const services = content.services.map((s, i) => ({ ...s, Icon: serviceIcons[i] }));
 
-  const steps = [
-    { num: '01', title: 'Get a quote.', desc: 'Tell us the scope. We respond within 24 hours with a detailed estimate.' },
-    { num: '02', title: 'Select materials.', desc: 'Pick from 1,000+ slabs at either showroom, or send us your spec sheet.' },
-    { num: '03', title: 'We template.', desc: 'Our crew laser-scans the space. 30 minutes, millimeter precision.' },
-    { num: '04', title: 'We fabricate.', desc: 'CNC saws and Sasso-Lux finishing. Everything stays in our shop.' },
-    { num: '05', title: 'We install.', desc: 'Our crew handles the install. Clean site, no punch list surprises.' },
-  ];
+  const steps = content.steps;
 
-  const materials = [
-    { name: 'Engineered Quartz', tag: 'Most Popular', link: '/stones/engineered-quartz', img: '/materials/engineered-quartz.webp' },
-    { name: 'Natural Granite', tag: 'Timeless', link: '/stones/natural-granite', img: '/materials/natural-granite.webp' },
-    { name: 'Marble', tag: 'Luxury', link: '/stones/marble', img: '/materials/marble.webp' },
-    { name: 'Quartzite', tag: 'Premium', link: '/stones/quartzite', img: '/materials/quartzite.webp' },
-    { name: 'Porcelain', tag: 'Modern', link: '/stones/porcelain', img: '/materials/porcelain.webp' },
-    { name: 'Soapstone & Onyx', tag: 'Exotic', link: '/stones/soapstone-onyx', img: '/materials/onyx.webp' },
-  ];
+  const materials = content.materials;
 
   const testimonials = [
     { text: "Used David and Countertop World for four houses now. Best selection of slabs in Arkansas with great prices. Turnaround time is unmatched.", cite: 'Builder Customer, NWA' },
@@ -197,13 +184,13 @@ export default function BuildersPage() {
           <div className={`text-center max-w-4xl mx-auto z-10 flex flex-col items-center transition-all duration-[1200ms] ease-out ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="inline-flex items-center gap-2 bg-granite/80 backdrop-blur-sm border border-stone-gold/15 rounded-[6px] px-4 py-1.5 mb-10">
               <Hammer size={12} className="text-stone-gold" />
-              <span className="font-mono text-[11px] text-cool-gray tracking-[3px] uppercase">Builder & Contractor Program</span>
+              <span className="font-mono text-[11px] text-cool-gray tracking-[3px] uppercase">{content.kicker}</span>
             </div>
             <h1 id="builder-hero-heading" className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light text-vein-white tracking-tighter leading-[1.05] mb-8">
-              On time, on budget,<br /><span className="font-semibold text-stone-gold">every project.</span>
+              {content.h1Lead}<br /><span className="font-semibold text-stone-gold">{content.h1Accent}</span>
             </h1>
             <p className="text-[17px] md:text-[19px] text-cool-gray font-light leading-relaxed max-w-xl mb-10">
-              You need a fabricator who won't hold up your build. Two Arkansas locations, 1,000+ slabs in stock, and a {claims.turnaroundPhrase} from template to install. No middlemen. No subcontractors.
+              {content.heroSubtitle}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <PillButton href="#builder-contact" gold size="lg">Partner with us <ArrowRight size={14} className="ml-2" /></PillButton>
@@ -226,7 +213,7 @@ export default function BuildersPage() {
             <div className="max-w-[1440px] mx-auto">
               <div className="max-w-2xl mb-16 md:mb-20">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Why Builders Choose Us</p>
-                <h2 id="why-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight leading-tight mb-6">Built for your timeline, not ours.</h2>
+                <h2 id="why-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight leading-tight mb-6">{content.benefitsHeading}</h2>
                 <p className="text-[17px] text-cool-gray font-light leading-relaxed">We invested in equipment and process so your projects stay on schedule. Here's what that means for your builds.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -264,7 +251,8 @@ export default function BuildersPage() {
             <div className="max-w-[1440px] mx-auto">
               <div className="text-center mb-16 md:mb-20">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Services</p>
-                <h2 id="services-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">Every project type. One fabricator.</h2>
+                <h2 id="services-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">{content.servicesHeading}</h2>
+                <p className="text-[14px] text-cool-gray font-light mt-4">General contractor on a commercial build? See <Link to="/commercial-countertops" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 transition-colors">commercial countertop fabrication</Link>.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {services.map((s, i) => (
@@ -290,7 +278,7 @@ export default function BuildersPage() {
               <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-20 gap-6">
                 <div>
                   <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">How It Works</p>
-                  <h2 id="process-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">From quote to install in 5 steps.</h2>
+                  <h2 id="process-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">{content.stepsHeading}</h2>
                 </div>
                 <p className="text-[14px] text-cool-gray font-light max-w-sm leading-relaxed">Every step happens in-house. One team handles your project from start to finish.</p>
               </div>
@@ -380,13 +368,21 @@ export default function BuildersPage() {
           </section>
         </Reveal>
 
+        {/* ── Safety (owner-approved statement) ── */}
+        <div className="px-6 lg:px-10 bg-obsidian pt-4">
+          <div className="max-w-[800px] mx-auto">
+            <WorkforceCallout className="mb-10" />
+            <SafetyCallout />
+          </div>
+        </div>
+
         {/* ── FAQ ── */}
         <Reveal>
           <section aria-labelledby="faq-heading" className="py-28 md:py-36 px-6 lg:px-10 bg-obsidian">
             <div className="max-w-[800px] mx-auto">
               <div className="text-center mb-16">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Frequently Asked</p>
-                <h2 id="faq-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">Common builder questions.</h2>
+                <h2 id="faq-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight">{content.faqHeading}</h2>
               </div>
               <div>
                 {faqItems.map((item, i) => (
@@ -421,7 +417,7 @@ export default function BuildersPage() {
                 <div className="text-center py-16 animate-fade-in">
                   <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
                   <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">We'll be in touch.</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry. David or a member of our team will follow up within one business day. In the meantime, feel free to call us directly.</p>
+                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry. David or a member of our team will follow up within one business day. In the meantime, you are welcome to call us directly.</p>
                   <div className="flex justify-center gap-4 flex-wrap">
                     <PillButton href="/" gold>Back to homepage</PillButton>
                   </div>
@@ -465,6 +461,39 @@ export default function BuildersPage() {
           </section>
         </Reveal>
 
+        {/* ── SERVICE AREAS (internal links to city pages) ── */}
+        <section aria-labelledby="areas-heading" className="py-28 md:py-36 px-6 lg:px-10 bg-granite/50 border-t border-stone-gold/10">
+          <div className="max-w-[1100px] mx-auto">
+            <div className="text-center mb-14">
+              <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">{content.areasKicker}</p>
+              <h2 id="areas-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight mb-4">{content.areasHeading}</h2>
+              <p className="text-[15px] text-cool-gray font-light max-w-xl mx-auto">{content.areasSubtitle}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              {SERVICE_REGIONS.map((region) => (
+                <div key={region.key}>
+                  <h3 className="font-display text-[20px] text-vein-white font-medium tracking-tight mb-1">{region.name}</h3>
+                  <p className="text-[12px] text-cool-gray font-light mb-5">{region.showroom}</p>
+                  <ul className="flex flex-wrap gap-3 list-none p-0 m-0">
+                    {allCities.filter((c) => c.region === region.key).map((city) => (
+                      <li key={city.slug}>
+                        <Link to={`/areas/${city.slug}`} className="inline-block px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide border border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white transition-all duration-500 no-underline">
+                          {city.cityName}, AR
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="text-center mt-12">
+              <Link to="/areas" className="inline-flex items-center gap-2 text-[13px] text-stone-gold/80 hover:text-stone-gold transition-colors no-underline">
+                All service areas <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* ── SHOWROOMS ── */}
         <Reveal>
           <section aria-labelledby="showrooms-heading" className="py-28 md:py-36 px-6 lg:px-10 bg-obsidian border-t border-stone-gold/10">
@@ -476,8 +505,8 @@ export default function BuildersPage() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
-                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', hours: 'Mon-Fri 8am-5pm / Sat 9am-1pm', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+                  { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756' },
+                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', hours: 'Mon-Fri 8am-5pm / Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
                 ].map((loc, idx) => (
                   <article key={idx} className="border border-stone-gold/10 rounded-[12px] overflow-hidden group hover:border-stone-gold/25 transition-all duration-500 bg-granite">
                     <div className="aspect-[16/9] overflow-hidden bg-obsidian">

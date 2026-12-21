@@ -10,6 +10,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { transform } from 'esbuild';
 
+// Same rule as telHref() in src/lib/utils.ts: displayed US number -> +1XXXXXXXXXX.
+const e164 = (phone) => { const d = phone.replace(/[^0-9]/g, ''); return `+1${d.length === 11 && d.startsWith('1') ? d.slice(1) : d}`; };
+
 const DIST = join(import.meta.dirname, '..', 'dist');
 
 // Import a dependency-free TypeScript module from src/ (single source of
@@ -21,62 +24,55 @@ async function loadTsModule(...pathFromRoot) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const { cityPages } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = await loadTsModule('src', 'data', 'cityPages.ts');
+const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
+const BUILDERS = getBuildersContent(CLAIMS);
+const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
+const { commercialContent: COMMERCIAL, COMMERCIAL_PATH } = await loadTsModule('src', 'data', 'commercialContent.ts');
+const { servicePages: SERVICE_PAGES, SERVICE_LOCATIONS } = await loadTsModule('src', 'data', 'servicePages.ts');
+const { silicaGuide: SILICA, SILICA_GUIDE_PATH, SILICA_GUIDE_SOURCES, SILICA_GUIDE_RELEASE, silicaGuideReleased } = await loadTsModule('src', 'data', 'silicaGuide.ts');
+const SILICA_RELEASED = silicaGuideReleased();
 // Class strings shared with CityPageLayout so the prerendered snapshot paints
 // styled (the built CSS is linked in <head>) and visually matches hydration.
 const { cityStyles } = await loadTsModule('src', 'components', 'cityPageStyles.ts');
+const { WORKFORCE_LINKS } = await loadTsModule('src', 'data', 'workforce.ts');
+// Loaded separately (not merged into the cityPages import above) so this patch
+// applies independently of the NWA private-appointment patch.
+const { CENTRAL_SHOWROOM_SERVICE } = await loadTsModule('src', 'data', 'cityPages.ts');
 const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
 
 const routes = [
-  {
-    path: '/stones/engineered-quartz',
-    title: 'Engineered Quartz Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to engineered quartz countertops in Arkansas. Care tips, cost ranges ($50-$150/sq ft), design ideas, and whether quartz is right for you.',
-    ogImage: '/materials/hero-engineered-quartz.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Engineered Quartz', path: '/stones/engineered-quartz' }],
-  },
-  {
-    path: '/stones/natural-granite',
-    title: 'Natural Granite Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to natural granite countertops in Arkansas. Care & sealing tips, pricing ($40-$200/sq ft), design ideas, and whether granite is right for you.',
-    ogImage: '/materials/hero-natural-granite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Natural Granite', path: '/stones/natural-granite' }],
-  },
-  {
-    path: '/stones/marble',
-    title: 'Marble Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to marble countertops in Arkansas. Honest care advice, pricing ($75-$250+/sq ft), design ideas, and whether marble is right for your home.',
-    ogImage: '/materials/hero-marble.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Marble', path: '/stones/marble' }],
-  },
-  {
-    path: '/stones/quartzite',
-    title: 'Quartzite Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to quartzite countertops in Arkansas. Care tips, pricing ($70-$200+/sq ft), design ideas, and whether quartzite is the right stone for you.',
-    ogImage: '/materials/hero-quartzite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Quartzite', path: '/stones/quartzite' }],
-  },
-  {
-    path: '/stones/porcelain',
-    title: 'Porcelain Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to porcelain countertops in Arkansas. Care tips, pricing ($60-$150/sq ft), design ideas, and whether porcelain slab surfaces are right for you.',
-    ogImage: '/materials/hero-porcelain.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Porcelain', path: '/stones/porcelain' }],
-  },
-  {
-    path: '/stones/soapstone-onyx',
-    title: 'Soapstone & Onyx Countertops — Care, Cost & Design Guide | Countertop World',
-    description: 'Complete guide to soapstone and onyx countertops in Arkansas. Care tips, pricing, design ideas, and whether these exotic stones are right for your home.',
-    ogImage: '/materials/hero-onyx.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: 'Soapstone & Onyx', path: '/stones/soapstone-onyx' }],
-  },
+  // Material pages — head comes from src/data/stonePages.ts, the same
+  // fields StonePageLayout passes to applyPageHead (fixes the old mismatch
+  // between the prerendered and client-side titles).
+  ...Object.values(stonePages).map((st) => ({
+    path: `/stones/${st.slug}`,
+    title: st.metaTitle,
+    description: st.metaDescription,
+    ogImage: st.heroImage,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Materials', path: '/#materials' }, { name: st.title, path: `/stones/${st.slug}` }],
+  })),
   {
     path: '/builders',
-    title: 'Builder & Contractor Countertop Services | Countertop World — Bryant & Rogers, AR',
-    description: `Arkansas stone fabrication for builders and contractors. ${CLAIMS.turnaroundPhrase}, volume pricing, laser templating, and in-house installation. Granite, Quartz, Marble, Quartzite countertops. Two locations: Bryant and Rogers.`,
+    title: BUILDERS.metaTitle,
+    description: BUILDERS.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Builders & Contractors', path: '/builders' }],
   },
+  {
+    path: COMMERCIAL_PATH,
+    title: COMMERCIAL.metaTitle,
+    description: COMMERCIAL.metaDescription,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Commercial Countertops', path: COMMERCIAL_PATH }],
+  },
+  // Text-only service pages (solid surface) from src/data/servicePages.ts.
+  ...Object.values(SERVICE_PAGES).map((sp) => ({
+    path: sp.path,
+    title: sp.metaTitle,
+    description: sp.metaDescription,
+    ogImage: sp.ogImage,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: sp.breadcrumbName, path: sp.path }],
+  })),
   {
     path: '/designers',
     title: 'Designer & Architect Countertop Fabrication in Arkansas | Countertop World',
@@ -143,6 +139,15 @@ const routes = [
     ogImage: '/materials/hero-quartzite.webp',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: 'Outdoor Countertops', path: '/blog/outdoor-kitchen-countertops-arkansas' }],
   },
+  // Knowledge Center — silica guide (text-only; noindex draft until its
+  // release gate in src/data/silicaGuide.ts is passed).
+  {
+    path: SILICA_GUIDE_PATH,
+    title: SILICA.metaTitle,
+    description: SILICA.metaDescription,
+    ogImage: `${ORIGIN}/og/knowledge.png`,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Silica and Silicosis', path: SILICA_GUIDE_PATH }],
+  },
   // Knowledge Center
   {
     path: '/knowledge',
@@ -152,10 +157,10 @@ const routes = [
   },
   {
     path: '/knowledge/stone-types-compared',
-    title: 'Countertop Materials Compared (2026) | Countertop World Arkansas',
+    title: 'Types of Countertop Materials Compared (2026) | Countertop World Arkansas',
     description: 'Six countertop materials compared side by side — cost, durability, maintenance, heat resistance, and best uses. Honest breakdown from an Arkansas fabricator.',
     ogImage: '/materials/hero-natural-granite.webp',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Stone Types Compared', path: '/knowledge/stone-types-compared' }],
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Types of Countertop Materials Compared', path: '/knowledge/stone-types-compared' }],
   },
   {
     path: '/knowledge/countertop-fabrication-process',
@@ -319,61 +324,21 @@ const routes = [
     ogImage: '/og/knowledge-questions-to-ask-countertop-fabricator.png',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge' }, { name: 'Questions to Ask', path: '/knowledge/questions-to-ask-countertop-fabricator' }],
   },
-  // City / Service Area pages
+  // City / Service Area pages — titles and descriptions come straight from
+  // src/data/cityPages.ts (the same fields CityPageLayout sends to
+  // applyPageHead), so the prerendered head can never drift from the app.
   {
     path: '/areas',
-    title: 'Service Areas | Countertop World',
-    description: 'Countertop World installs granite, quartz, marble, and quartzite across Arkansas. Our Bryant showroom serves Little Rock, Conway, and Hot Springs. Our Rogers showroom serves Bentonville, Fayetteville, and Springdale.',
+    title: SERVICE_AREAS_PAGE.metaTitle,
+    description: SERVICE_AREAS_PAGE.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }],
   },
-  {
-    path: '/areas/little-rock',
-    title: 'Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Little Rock countertop fabrication and installation. Granite, quartz, marble, and quartzite — cut and installed by our own crew. Free estimates. Bryant showroom is 15 minutes south.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Little Rock', path: '/areas/little-rock' }],
-  },
-  {
-    path: '/areas/bryant',
-    title: 'Countertops in Bryant, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Bryant countertop fabrication and installation. Visit our flagship showroom on I-30 with 1,000+ slabs, Sasso-Lux finishing, and in-house installation. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Bryant', path: '/areas/bryant' }],
-  },
-  {
-    path: '/areas/rogers',
-    title: 'Countertops in Rogers, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Rogers countertop fabrication and installation from our brand-new 18,700 sq ft facility on Commerce Dr. 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Rogers', path: '/areas/rogers' }],
-  },
-  {
-    path: '/areas/bentonville',
-    title: 'Countertops in Bentonville, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Bentonville countertop fabrication and installation. Our Rogers showroom is 10 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Bentonville', path: '/areas/bentonville' }],
-  },
-  {
-    path: '/areas/fayetteville',
-    title: 'Countertops in Fayetteville, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Fayetteville countertop fabrication and installation. Our Rogers showroom is 25 minutes north with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Fayetteville', path: '/areas/fayetteville' }],
-  },
-  {
-    path: '/areas/springdale',
-    title: 'Countertops in Springdale, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Springdale countertop fabrication and installation. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Springdale', path: '/areas/springdale' }],
-  },
-  {
-    path: '/areas/conway',
-    title: 'Countertops in Conway, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Conway countertop fabrication and installation. Our Bryant showroom is 30 minutes south with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Conway', path: '/areas/conway' }],
-  },
-  {
-    path: '/areas/hot-springs',
-    title: 'Countertops in Hot Springs, AR | Granite, Quartz & Marble — Countertop World',
-    description: 'Hot Springs countertop fabrication and installation. Our Bryant showroom is 50 minutes east with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: 'Hot Springs', path: '/areas/hot-springs' }],
-  },
+  ...Object.values(cityPages).map((city) => ({
+    path: `/areas/${city.slug}`,
+    title: city.metaTitle,
+    description: city.metaDescription,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: city.cityName, path: `/areas/${city.slug}` }],
+  })),
   // Legal / compliance
   {
     path: '/privacy-policy',
@@ -405,20 +370,15 @@ const CRAWL_LINKS = [
   ['/stones/porcelain', 'Porcelain'],
   ['/stones/soapstone-onyx', 'Soapstone and Onyx'],
   ['/builders', 'Builders'],
+  ['/commercial-countertops', 'Commercial Countertops'],
+  ['/solid-surface-countertops', 'Solid Surface Countertops'],
   ['/designers', 'Designers'],
   ['/shower-remodel', 'Porcelain Shower Remodel'],
   ['/book', 'Book a Visit'],
   ['/knowledge', 'Knowledge Center'],
   ['/blog', 'Blog'],
   ['/areas', 'Service Areas'],
-  ['/areas/little-rock', 'Countertops in Little Rock, AR'],
-  ['/areas/bryant', 'Countertops in Bryant, AR'],
-  ['/areas/conway', 'Countertops in Conway, AR'],
-  ['/areas/hot-springs', 'Countertops in Hot Springs, AR'],
-  ['/areas/rogers', 'Countertops in Rogers, AR'],
-  ['/areas/bentonville', 'Countertops in Bentonville, AR'],
-  ['/areas/fayetteville', 'Countertops in Fayetteville, AR'],
-  ['/areas/springdale', 'Countertops in Springdale, AR'],
+  ...Object.values(cityPages).map((c) => [`/areas/${c.slug}`, `Countertops in ${c.cityName}, AR`]),
 ];
 const noscriptNav = `<noscript><nav aria-label="Site links">${CRAWL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('\n')}</nav></noscript>`;
 const template = rawTemplate.replace('</body>', `${noscriptNav}\n  </body>`);
@@ -428,6 +388,10 @@ const template = rawTemplate.replace('</body>', `${noscriptNav}\n  </body>`);
 writeFileSync(join(DIST, 'index.html'), template);
 
 function resolveImage(route) {
+  // An explicit absolute ogImage wins (same rule as src/lib/pageHead.ts).
+  // Only the service pages and the silica guide pass one; stone heroImage paths are relative and
+  // keep resolving to their /og/ cards as before.
+  if (typeof route.ogImage === 'string' && route.ogImage.startsWith('http')) return route.ogImage;
   const slug = route.path === '/' ? 'home' : route.path.slice(1).replace(/\//g, '-');
   return `${ORIGIN}/og/${slug}.png`;
 }
@@ -494,10 +458,19 @@ function plain(s) {
 // shared cityStyles module), so the pre-hydration paint is styled — dark
 // background, correct type — instead of a bare unstyled wall of text. The
 // content stays fully visible to crawlers; no display/visibility tricks.
+// Owner-approved private showroom appointment callout (static twin of
+// src/components/PrivateAppointmentCallout.tsx). The lead form needs JS, so
+// the static CTA names the form and the Rogers phone number.
+function privateAppointmentHtml() {
+  const c = cityStyles;
+  const P = PRIVATE_APPOINTMENT;
+  return `<aside aria-labelledby="private-appointment-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="private-appointment-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.lead)} ${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong> through the form on this page, or call <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a>.</p></aside>`;
+}
+
 function cityBodyHtml(city) {
   const c = cityStyles;
   const s = city.nearestShowroom;
-  const tel = s.phone.replace(/[^0-9]/g, '');
+  const tel = e164(s.phone);
   const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
   const parts = [];
   parts.push(`<div class="${c.pageWrap}">`);
@@ -514,19 +487,214 @@ function cityBodyHtml(city) {
     parts.push(`<h2 class="${h2}">${esc(section.heading)}</h2>`);
     for (const p of section.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(p)}</p>`);
   }
+  if (city.privateAppointment) parts.push(privateAppointmentHtml());
+  if (city.workforceCallout) parts.push(workforceCalloutHtml());
+  if (city.safetyCallout) parts.push(safetyCalloutHtml());
+  if (city.centralShowroomService) parts.push(centralShowroomServiceHtml(s));
   parts.push(`<h2 class="${h2}">Common questions from ${esc(city.cityName)} homeowners</h2>`);
   for (const f of city.faq) {
     parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3>`);
     parts.push(`<p class="${c.faqAnswer}">${esc(f.a)}</p>`);
   }
   parts.push(
-    `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a></p>`,
+    `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`,
   );
   parts.push(
-    `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a free estimate in ${esc(city.cityName)}.</p>`,
+    `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a complimentary design consultation for your ${esc(city.cityName)} project.</p>`,
   );
   parts.push('</article>');
   parts.push('</div>');
+  return parts.join('\n      ');
+}
+
+// Owner-approved Bryant private appointment callout (static twin of
+// src/components/ShowroomServiceCallout.tsx). The lead form needs JS, so the
+// static CTA gives the showroom phone number.
+function centralShowroomServiceHtml(showroom) {
+  const c = cityStyles;
+  const P = CENTRAL_SHOWROOM_SERVICE;
+  return `<aside aria-labelledby="showroom-service-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="showroom-service-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong>: call <a href="tel:${e164(showroom.phone)}" class="${c.inlineLink}">${esc(showroom.phone)}</a>.</p></aside>`;
+}
+
+// Static, crawlable HTML for the /areas index (same idea as cityBodyHtml).
+function areasBodyHtml() {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">Service Areas</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(SERVICE_AREAS_PAGE.h1)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(SERVICE_AREAS_PAGE.intro)}</p>`);
+  for (const region of SERVICE_REGIONS) {
+    const tel = region.phoneHref.replace(/^tel:/, '');
+    parts.push(`<h2 class="${h2}">${esc(region.name)}</h2>`);
+    parts.push(`<p class="${c.showroomLine}">${esc(region.showroom)}: ${esc(region.address)} · <a href="tel:${tel}" class="${c.inlineLink}">${esc(region.phone)}</a></p>`);
+    const cities = Object.values(cityPages).filter((city) => city.region === region.key);
+    parts.push(`<ul>${cities.map((city) => `<li class="${c.sectionParagraph}"><a href="/areas/${city.slug}" class="${c.inlineLink}">Countertops in ${esc(city.cityName)}, AR</a> — ${esc(city.driveTime)}</li>`).join('')}</ul>`);
+  }
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">${esc(SERVICE_AREAS_PAGE.outro)} <a href="/book" class="${c.inlineLink}">Book a showroom visit</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for /builders, from the same copy module the React
+// page renders. The lead form is not reproduced (it needs JS); the static
+// snapshot points to the phone numbers and /book instead.
+function buildersBodyHtml() {
+  const c = cityStyles;
+  const b = BUILDERS;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(b.kicker)}</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(b.h1Lead)} ${esc(b.h1Accent)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(b.heroSubtitle)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.benefitsHeading)}</h2>`);
+  for (const x of b.benefits) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.servicesHeading)}</h2>`);
+  parts.push(`<p class="${c.sectionParagraph}">General contractor on a commercial build? See <a href="/commercial-countertops" class="${c.inlineLink}">commercial countertop fabrication</a>.</p>`);
+  for (const x of b.services) parts.push(`<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.stepsHeading)}</h2>`);
+  parts.push(`<ol>${b.steps.map((x) => `<li class="${c.sectionParagraph}"><strong>${esc(x.title)}</strong> ${esc(x.desc)}</li>`).join('')}</ol>`);
+  parts.push(`<p class="${c.sectionParagraph}">Materials: ${b.materials.map((m) => `<a href="${m.link}" class="${c.inlineLink}">${esc(m.name)}</a>`).join(' · ')}</p>`);
+  parts.push(workforceCalloutHtml());
+  parts.push(safetyCalloutHtml());
+  parts.push(`<h2 class="${h2}">${esc(b.faqHeading)}</h2>`);
+  for (const f of b.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(b.areasHeading)}</h2>`);
+  parts.push(`<p class="${c.sectionParagraph}">${esc(b.areasSubtitle)}</p>`);
+  for (const region of SERVICE_REGIONS) {
+    const cities = Object.values(cityPages).filter((city) => city.region === region.key);
+    parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(region.name)}:</strong> ${cities.map((city) => `<a href="/areas/${city.slug}" class="${c.inlineLink}">${esc(city.cityName)}, AR</a>`).join(' · ')}</p>`);
+  }
+  parts.push(`<p class="${c.sectionParagraph}"><a href="/areas" class="${c.inlineLink}">All service areas</a></p>`);
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">${SERVICE_REGIONS.map((r) => `${esc(r.showroom.replace(/^Served from our /, '').replace(/ showroom$/, ''))}: <a href="${r.phoneHref}" class="${c.inlineLink}">${esc(r.phone)}</a>`).join(' · ')} · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+
+// Static, crawlable HTML for a material page. Mirrors every StonePageLayout
+// tab panel (the app renders all panels in the DOM too) plus the local block.
+function stoneBodyHtml(st) {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const p = (html) => `<p class="${c.sectionParagraph}">${html}</p>`;
+  const cards = (list) => list.map((x) => `<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`).join('');
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(st.tag)}</p>`);
+  parts.push(`<h1 class="${c.h1}">${esc(st.title)}</h1>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(st.subtitle)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(st.overview.heading)}</h2>`, p(esc(st.overview.intro)), cards(st.overview.cards));
+  if (st.overview.brandsTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.overview.brandsTitle)}</h3>`);
+  if (st.overview.brandsText) parts.push(p(esc(st.overview.brandsText)));
+  parts.push(`<h2 class="${h2}">Care &amp; Maintenance</h2>`, p(esc(st.care.highlight)));
+  for (const sec of st.care.sections) {
+    parts.push(`<h3 class="${c.faqQuestion}">${esc(sec.title)}</h3>`);
+    parts.push(typeof sec.content === 'string' ? p(esc(sec.content)) : `<ul>${sec.content.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);
+  }
+  if (st.care.bottomHighlight) parts.push(p(esc(st.care.bottomHighlight)));
+  parts.push(`<h2 class="${h2}">Cost Guide</h2>`, p(st.cost.intro), cards(st.cost.factors));
+  parts.push(`<table><thead><tr>${st.cost.tableHeaders.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.cost.tableRows.map((r) => `<tr>${r.cells.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+  if (st.cost.footnote) parts.push(p(esc(st.cost.footnote)));
+  parts.push(p(esc(st.cost.highlight)));
+  parts.push(`<h2 class="${h2}">Design Inspiration</h2>`, p(esc(st.design.intro)), cards(st.design.cards));
+  if (st.design.listTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.design.listTitle)}</h3>`);
+  if (st.design.listItems) parts.push(`<ul>${st.design.listItems.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);
+  parts.push(`<h2 class="${h2}">${esc(st.fit.heading)}</h2>`);
+  const fitCards = st.fit.sections ? st.fit.sections.flatMap((x) => x.cards) : (st.fit.cards || []);
+  for (const fc of fitCards) parts.push(`<h3 class="${c.faqQuestion}">${esc(fc.title)}</h3><ul>${fc.items.map((i) => `<li class="${c.faqAnswer}">${esc(i)}</li>`).join('')}</ul>`);
+  parts.push(p(esc(st.fit.highlight)));
+  parts.push(`<h2 class="${h2}">Frequently Asked Questions</h2>`);
+  for (const f of st.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.question)}</h3><p class="${c.faqAnswer}">${esc(f.answer)}</p>`);
+  if (st.local) {
+    parts.push(`<h2 class="${h2}">${esc(st.local.heading)}</h2>`);
+    for (const para of st.local.paragraphs) parts.push(p(inline(para)));
+  }
+  parts.push(`<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Bryant / Little Rock: <a href="tel:+15014818117" class="${c.inlineLink}">(501) 481-8117</a> · Rogers / NWA: <a href="tel:+14799009119" class="${c.inlineLink}">(479) 900-9119</a> · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for /commercial-countertops.
+function commercialBodyHtml() {
+  const c = cityStyles;
+  const k = COMMERCIAL;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(k.kicker)}</p>`, `<h1 class="${c.h1}">${esc(k.h1)}</h1>`, `<p class="${c.heroParagraph}">${esc(k.intro)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.projectTypesHeading)}</h2>`);
+  for (const t of k.projectTypes) parts.push(`<h3 class="${c.faqQuestion}">${esc(t.title)}</h3><p class="${c.faqAnswer}">${esc(t.desc)}</p>`);
+  for (const sec of k.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(para)}</p>`);
+  }
+  parts.push(safetyCalloutHtml());
+  parts.push(`<h2 class="${h2}">${esc(k.locationsHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.locationsIntro)}</p>`);
+  for (const l of k.locations) parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(l.name)}</strong> · ${esc(l.address)} · ${esc(l.hours)} · <a href="${l.phoneHref}" class="${c.inlineLink}">${esc(l.phone)}</a> · <a href="${l.areaPath}" class="${c.inlineLink}">About this location</a></p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.faqHeading)}</h2>`);
+  for (const f of k.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(k.ctaHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(k.ctaText)} <a href="/builders" class="${c.inlineLink}">Contractor form</a> · <a href="/book" class="${c.inlineLink}">Book a showroom visit</a></p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Owner-approved safety statement (claims.json), verbatim, once per page.
+// Owner-approved workforce statement (static twin of WorkforceCallout.tsx).
+function workforceCalloutHtml() {
+  const c = cityStyles;
+  const links = WORKFORCE_LINKS.map((l) => `<a href="${l.url}" rel="noopener" class="${c.inlineLink}">${esc(l.label)}</a>`).join(' · ');
+  return `<aside aria-label="Industry guidance"><p class="${c.sectionParagraph}">${esc(CLAIMS.workforceStatement)} Industry resources: ${links}</p></aside>`;
+}
+
+function safetyCalloutHtml(withGuideLink = true) {
+  const c = cityStyles;
+  const link = withGuideLink ? ` <a href="/knowledge/silica-silicosis-countertop-fabrication" class="${c.inlineLink}">Read our guide to silica, silicosis and countertop fabrication</a>` : '';
+  return `<aside aria-label="Shop safety"><p class="${c.sectionParagraph}">${esc(CLAIMS.safetyStatement)}${link}</p></aside>`;
+}
+
+// Static, crawlable HTML for the silica guide (section bodies are our own
+// trusted HTML from src/data/silicaGuide.ts).
+function silicaBodyHtml() {
+  const c = cityStyles;
+  const g = SILICA;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">Knowledge Center</p>`, `<h1 class="${c.h1}">${esc(g.title)}</h1>`);
+  if (!SILICA_RELEASED) parts.push(`<p class="${c.sectionParagraph}" role="note"><strong>Draft for review: the sources and safety content on this page have not yet been verified for publication.</strong></p>`);
+  else parts.push(`<p class="${c.sectionParagraph}">Sources reviewed ${esc(SILICA_GUIDE_RELEASE.reviewedOn)}</p>`);
+  parts.push(`<p class="${c.heroParagraph}">${esc(g.excerpt)}</p>`);
+  for (const sec of g.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.body.split('\n\n')) parts.push(`<p class="${c.sectionParagraph}">${para}</p>`);
+  }
+  parts.push(safetyCalloutHtml(false));
+  parts.push(`<h2 class="${h2}">Frequently Asked Questions</h2>`);
+  for (const f of g.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  parts.push(`<h2 class="${h2}">Sources</h2>`, `<ul>${SILICA_GUIDE_SOURCES.map((s) => `<li class="${c.sectionParagraph}"><a href="${s.url}" class="${c.inlineLink}">${esc(s.title)}</a> (${esc(s.publisher)})</li>`).join('')}</ul>`);
+  parts.push(`<h2 class="${h2}">Related guides</h2>`, `<p class="${c.sectionParagraph}">${g.relatedLinks.map((l) => `<a href="${l.href}" class="${c.inlineLink}">${esc(l.title)}</a>`).join(' · ')}</p>`);
+  parts.push('</article>', '</div>');
+  return parts.join('\n      ');
+}
+
+// Static, crawlable HTML for the text-only service pages.
+function serviceBodyHtml(sp) {
+  const c = cityStyles;
+  const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
+  const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
+  parts.push(`<p class="${c.kicker}">${esc(sp.kicker)}</p>`, `<h1 class="${c.h1}">${esc(sp.h1)}</h1>`, `<p class="${c.heroParagraph}">${esc(sp.intro)}</p>`);
+  parts.push(`<h2 class="${h2}">${esc(sp.cardsHeading)}</h2>`);
+  for (const t of sp.cards) parts.push(`<h3 class="${c.faqQuestion}">${esc(t.title)}</h3><p class="${c.faqAnswer}">${esc(t.desc)}</p>`);
+  if (sp.cardsNote) parts.push(`<p class="${c.sectionParagraph}">${esc(sp.cardsNote)}</p>`);
+  for (const sec of sp.sections) {
+    parts.push(`<h2 class="${h2}">${esc(sec.heading)}</h2>`);
+    for (const para of sec.paragraphs) parts.push(`<p class="${c.sectionParagraph}">${inline(para)}</p>`);
+  }
+  parts.push(`<h2 class="${h2}">${esc(sp.locationsHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(sp.locationsIntro)}</p>`);
+  for (const l of SERVICE_LOCATIONS) parts.push(`<p class="${c.sectionParagraph}"><strong>${esc(l.name)}</strong> · ${esc(l.address)} · ${esc(l.hours)} · <a href="${l.phoneHref}" class="${c.inlineLink}">${esc(l.phone)}</a> · <a href="${l.areaPath}" class="${c.inlineLink}">About this location</a></p>`);
+  parts.push(`<h2 class="${h2}">${esc(sp.faqHeading)}</h2>`);
+  for (const f of sp.faq) parts.push(`<h3 class="${c.faqQuestion}">${esc(f.q)}</h3><p class="${c.faqAnswer}">${esc(f.a)}</p>`);
+  const ctas = [sp.ctaPrimary, sp.ctaSecondary].filter(Boolean).map((x) => `<a href="${x.href}" class="${c.inlineLink}">${esc(x.label)}</a>`).join(' · ');
+  parts.push(`<h2 class="${h2}">${esc(sp.ctaHeading)}</h2>`, `<p class="${c.sectionParagraph}">${esc(sp.ctaText)} ${ctas}</p>`, `<p class="${c.sectionParagraph}">${inline(sp.ctaFootnote)}</p>`);
+  parts.push('</article>', '</div>');
   return parts.join('\n      ');
 }
 
@@ -625,6 +793,111 @@ function render(route) {
       /<div id="root">\s*<\/div>/,
       `<div id="root">\n      ${cityBodyHtml(city)}\n    </div>`
     );
+  }
+
+  const stoneSlug = route.path.startsWith('/stones/') ? route.path.slice('/stones/'.length) : null;
+  const stone = stoneSlug ? stonePages[stoneSlug] : null;
+  if (stone) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: stone.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    };
+    // StonePageLayout removes this id before injecting its own copy.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${stoneBodyHtml(stone)}\n    </div>`);
+  }
+
+  if (route.path === COMMERCIAL_PATH) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: COMMERCIAL.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    };
+    const svcSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Commercial Countertop Fabrication and Installation',
+      serviceType: 'Commercial Stone Countertop Fabrication and Installation',
+      url: ORIGIN + COMMERCIAL_PATH,
+      provider: [{ '@id': `${ORIGIN}/#rogers` }, { '@id': `${ORIGIN}/#bryant` }],
+      areaServed: { '@type': 'State', name: 'Arkansas' },
+      description: COMMERCIAL.intro,
+    };
+    // CommercialCountertops.tsx removes these ids before injecting its own.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="commercial-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="commercial-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${commercialBodyHtml()}\n    </div>`);
+  }
+
+  if (route.path === SILICA_GUIDE_PATH) {
+    const g = SILICA;
+    const schema = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: g.title,
+        description: g.metaDescription,
+        datePublished: g.publishDate,
+        dateModified: g.updatedDate || g.publishDate,
+        author: { '@type': 'Organization', name: 'Countertop World', url: `${ORIGIN}/` },
+        publisher: { '@type': 'Organization', name: 'Countertop World', url: `${ORIGIN}/` },
+        mainEntityOfPage: ORIGIN + SILICA_GUIDE_PATH,
+        citation: SILICA_GUIDE_SOURCES.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, publisher: s.publisher })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ];
+    // KnowledgePage.tsx removes these ids before adding its own copies.
+    const robots = SILICA_RELEASED ? '' : '    <meta name="robots" content="noindex, follow" id="knowledge-robots-ssr">\n';
+    html = html.replace('</head>', `${robots}    <script type="application/ld+json" id="knowledge-schema-ssr">${JSON.stringify(schema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${silicaBodyHtml()}\n    </div>`);
+  }
+
+  const sp = SERVICE_PAGES[route.path];
+  if (sp) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: sp.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    };
+    const svcSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: sp.schema.name,
+      serviceType: sp.schema.serviceType,
+      url: ORIGIN + sp.path,
+      provider: [{ '@id': `${ORIGIN}/#rogers` }, { '@id': `${ORIGIN}/#bryant` }],
+      areaServed: { '@type': 'State', name: 'Arkansas' },
+      description: sp.intro,
+    };
+    // ServicePageLayout removes these ids before injecting its own copies.
+    html = html.replace('</head>', `    <script type="application/ld+json" id="${sp.idPrefix}-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="${sp.idPrefix}-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${serviceBodyHtml(sp)}\n    </div>`);
+  }
+
+  if (route.path === '/areas') {
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${areasBodyHtml()}\n    </div>`);
+  }
+
+  if (route.path === '/builders') {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: BUILDERS.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    };
+    // Builders.tsx removes this id before injecting its own copy.
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json" id="builders-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n  </head>`
+    );
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${buildersBodyHtml()}\n    </div>`);
   }
 
   return html;

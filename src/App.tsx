@@ -9,6 +9,7 @@ import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
 import { submitLead } from './lib/lead';
 import { trackLead } from './lib/tracking';
+import { telHref } from './lib/utils';
 import SmsConsent from './components/SmsConsent';
 import './index.css';
 
@@ -31,6 +32,8 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPostPage = lazy(() => import('./pages/BlogPost'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const ServiceAreasPage = lazy(() => import('./pages/ServiceAreas'));
+const CommercialCountertopsPage = lazy(() => import('./pages/CommercialCountertops'));
+const SolidSurfacePage = lazy(() => import('./pages/SolidSurface'));
 const KnowledgeCenter = lazy(() => import('./pages/KnowledgeCenter'));
 const KnowledgePage = lazy(() => import('./pages/KnowledgePage'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -127,7 +130,7 @@ function GlassNav() {
             <a href="#showrooms" onClick={e => scrollTo('showrooms', e)} className={linkClass}>Visit{underline}</a>
             <Link to="/knowledge" className={linkClass}>Learn{underline}</Link>
           </div>
-          <a href="#contact" onClick={e => scrollTo('contact', e)} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500">Get a free estimate</a>
+          <a href="#contact" onClick={e => scrollTo('contact', e)} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500">Book a complimentary consultation</a>
         </div>
         <button className="lg:hidden text-vein-white p-2" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>
           <div className="w-5 flex flex-col gap-[5px]"><span className={`h-[1px] bg-vein-white transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[6px]' : ''}`} /><span className={`h-[1px] bg-vein-white transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} /><span className={`h-[1px] bg-vein-white transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} /></div>
@@ -153,7 +156,7 @@ function GlassNav() {
         <a href="#showrooms" onClick={e => { scrollTo('showrooms', e); setMenuOpen(false); }} className="text-[15px] text-cool-gray hover:text-vein-white transition-colors">Visit</a>
         <Link to="/knowledge" onClick={() => setMenuOpen(false)} className="text-[15px] text-cool-gray hover:text-vein-white transition-colors">Learn</Link>
         <Link to="/book" onClick={() => setMenuOpen(false)} className="text-[15px] text-cool-gray hover:text-vein-white transition-colors">Book a Visit</Link>
-        <a href="#contact" onClick={e => { scrollTo('contact', e); setMenuOpen(false); }} className="inline-flex items-center justify-center px-5 py-3 rounded-[6px] text-[13px] font-medium bg-stone-gold text-obsidian w-full mt-2">Get a free estimate</a>
+        <a href="#contact" onClick={e => { scrollTo('contact', e); setMenuOpen(false); }} className="inline-flex items-center justify-center px-5 py-3 rounded-[6px] text-[13px] font-medium bg-stone-gold text-obsidian w-full mt-2">Book a complimentary consultation</a>
       </div>}
     </nav></header>
   );
@@ -298,7 +301,7 @@ const audienceData = {
       { Icon: Shield, title: 'BBB A+ accredited.', desc: '109+ reviews and a 4.4-star rating. We stand behind every install.' },
       { Icon: Star, title: 'Kitchens, baths, and more.', desc: 'Countertops, vanities, fireplaces, outdoor kitchens — if stone goes there, we do it.' },
     ],
-    cta: { text: 'Schedule a free consultation', href: '/book' },
+    cta: { text: 'Schedule a complimentary consultation', href: '/book' },
     secondaryCta: { text: 'Browse materials', href: '/#materials', external: false },
   },
   builders: {
@@ -524,8 +527,8 @@ function Visit() {
   const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
-    { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm · Sat by appt', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
-    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Sat 9am–1pm', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+    { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
+    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
   ];
   return (
     <section className="bg-obsidian">
@@ -539,7 +542,7 @@ function Visit() {
                 <div className="flex items-center gap-3 mb-4"><h3 className="font-display text-[22px] text-vein-white font-medium tracking-tight">{loc.name}</h3><span className={`font-mono text-[9px] font-medium tracking-[3px] uppercase px-3 py-0.5 rounded-[6px] ${loc.badge === 'New' ? 'bg-stone-gold/10 text-stone-gold border border-stone-gold/20' : 'bg-white/5 text-cool-gray border border-white/10'}`}>{loc.badge}</span></div>
                 <address className="not-italic space-y-3 mb-6">
                   <div className="flex items-start gap-3"><MapPin size={14} className="text-stone-gold/60 mt-0.5 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.address}</span></div>
-                  <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={`tel:${loc.phone.replace(/[^0-9]/g, '')}`} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
+                  <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={telHref(loc.phone)} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
                   <div className="flex items-center gap-3"><Clock size={14} className="text-stone-gold/60 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.hours}</span></div>
                 </address>
                 <div className="flex flex-wrap gap-2 mb-6">{loc.features.map((f, i) => <span key={i} className="text-[11px] text-cool-gray font-light border border-stone-gold/10 rounded-[6px] px-3 py-1">{f}</span>)}</div>
@@ -552,12 +555,12 @@ function Visit() {
       </div>
       <Reveal><div id="contact" className="py-28 md:py-36 px-6 lg:px-10 bg-obsidian border-t border-stone-gold/10">
         <div className="max-w-[800px] mx-auto">
-          <div className="text-center mb-16"><p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Contact</p><h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-vein-white tracking-tight leading-tight">Get a free estimate.</h2></div>
+          <div className="text-center mb-16"><p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Contact</p><h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-vein-white tracking-tight leading-tight">Book a complimentary design consultation.</h2></div>
           {formStatus === 'success' ? (
             <div className="text-center py-16 animate-fade-in">
               <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
               <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">Thank you!</h3>
-              <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day. In the meantime, feel free to call us directly.</p>
+              <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day. In the meantime, you are welcome to call us directly.</p>
               <div className="flex justify-center gap-4 flex-wrap">
                 <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119</a>
                 <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117</a>
@@ -606,11 +609,11 @@ import SiteFooter from './components/SiteFooter';
 
 /* ── HOMEPAGE FAQ ── */
 const homeFaqItems = [
-  { q: 'How much do granite countertops cost in Arkansas?', a: 'Granite countertops in Arkansas typically range from $40 to $100+ per square foot installed, depending on the slab grade, edge profile, and cutout complexity. Countertop World offers free in-home estimates so you get an exact price for your layout.' },
+  { q: 'How much do granite countertops cost in Arkansas?', a: 'Granite countertops in Arkansas typically range from $40 to $100+ per square foot installed, depending on the slab grade, edge profile, and cutout complexity. Countertop World offers a complimentary in-showroom design consultation so you get pricing for your layout.' },
   { q: 'What is the difference between quartz and quartzite?', a: 'Quartz (engineered stone) is a manufactured slab made from crushed quartz bound with resin — it never needs sealing. Quartzite is a natural stone quarried from the earth — extremely hard and heat-resistant but requires periodic sealing. We carry both at our Bryant and Rogers showrooms.' },
-  { q: 'How long does countertop installation take?', a: 'Most kitchen countertop installations are completed in a single day. From template to install typically takes 5 to 10 business days.' },
-  { q: 'Do you offer free estimates?', a: 'Yes. We provide free in-home or virtual estimates for every project. Call either showroom or fill out the contact form on this page to get started.' },
-  { q: 'What areas in Arkansas do you serve?', a: 'We serve the entire state of Arkansas from two locations. Our Bryant showroom covers Central Arkansas, Little Rock, Hot Springs, and surrounding communities. Our Rogers showroom serves Northwest Arkansas including Bentonville, Fayetteville, Springdale, and the surrounding region.' },
+  { q: 'How long does countertop installation take?', a: 'Most kitchen countertop installations are completed in a single day. From template to install typically takes ' + claims.turnaroundDays + '.' },
+  { q: 'Do you offer a complimentary consultation?', a: 'Yes. We offer a complimentary in-showroom design consultation for every project. Call either showroom or fill out the contact form on this page to get started.' },
+  { q: 'What areas in Arkansas do you serve?', a: 'We serve Central and Northwest Arkansas from two locations. Our Bryant showroom covers Central Arkansas, Little Rock, Hot Springs, and surrounding communities. Our Rogers showroom serves Northwest Arkansas including Bentonville, Fayetteville, Springdale, and the surrounding region. Our crews also regularly work in Searcy, Heber Springs, Stuttgart, and Grand Lake in Oklahoma.' },
   { q: 'Do I need to seal my countertops?', a: 'It depends on the material. Engineered quartz and porcelain never need sealing. Natural stones like granite, marble, and quartzite should be sealed upon installation and periodically thereafter — we handle the initial seal and can advise on maintenance schedules.' },
 ];
 
@@ -763,7 +766,7 @@ function HomePage() {
     return applyPageHead({
       title: 'Countertop World | Granite & Quartz Countertops in Arkansas',
       description:
-        'Family-owned stone fabrication in Arkansas. Granite, quartz, marble, and quartzite countertops — cut, finished, and installed in-house. 1,000+ slabs in stock. Showrooms in Bryant and Rogers. Free estimates.',
+        'Family-owned stone fabrication in Arkansas. Granite, quartz, marble, and quartzite countertops — cut, finished, and installed in-house. 1,000+ slabs in stock. Showrooms in Bryant and Rogers. Complimentary in-showroom consultation.',
       path: '/',
       ogImage:
         'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp',
@@ -775,7 +778,7 @@ function HomePage() {
       <main id="main-content"><Hero /><About /><ChapterDivider /><Materials /><ChapterDivider label="tailored for you" /><WhoWeServe /><ChapterDivider /><Process /><Portfolio /><ChapterDivider label="what people are saying" /><Reviews /><ChapterDivider label="recognized by" /><Credentials /><ChapterDivider label="come see us" /><Visit /></main>
       <HomepageFAQ />
       <SiteFooter />
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Get a Free Estimate</PillButton></div></div>
+      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Book a Complimentary Consultation</PillButton></div></div>
     </div>
   );
 }
@@ -812,6 +815,8 @@ export default function App() {
       <Route path="/stones/porcelain" element={<PorcelainPage />} />
       <Route path="/stones/soapstone-onyx" element={<SoapstoneOnyxPage />} />
       <Route path="/builders" element={<BuildersPage />} />
+      <Route path="/commercial-countertops" element={<CommercialCountertopsPage />} />
+      <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/shower-remodel" element={<ShowerProgramPage />} />
       <Route path="/book" element={<BookShowroom />} />

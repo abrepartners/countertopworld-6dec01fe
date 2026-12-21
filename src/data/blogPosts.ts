@@ -1,3 +1,4 @@
+import claims from '@/data/claims.json';
 export interface RelatedLink {
   title: string;
   href: string;
@@ -82,7 +83,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Visit the slab in person",
-        body: `Photos and samples give you a starting point, but they don\'t capture how light plays across the surface, how the mineral flecks in granite shift at different angles, or how a leathered texture feels under your hands.\n\nWe keep over 1,000 slabs in stock across our Bryant and <a href="/areas/rogers" class="text-stone-gold hover:text-stone-gold-light transition-colors">Rogers</a> showrooms. Walk through, touch the stone, hold your cabinet sample next to it under our showroom lights. That\'s what makes the decision.\n\n<a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">Book a showroom visit</a> or call either location for a free estimate.`,
+        body: `Photos and samples give you a starting point, but they don\'t capture how light plays across the surface, how the mineral flecks in granite shift at different angles, or how a leathered texture feels under your hands.\n\nWe keep over 1,000 slabs in stock across our Bryant and <a href="/areas/rogers" class="text-stone-gold hover:text-stone-gold-light transition-colors">Rogers</a> showrooms. Walk through, touch the stone, hold your cabinet sample next to it under our showroom lights. That\'s what makes the decision.\n\n<a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">Book a showroom visit</a> or call either location for a complimentary design consultation.`,
       },
     ],
     faq: [
@@ -185,7 +186,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Our quoting process",
-        body: `Getting an accurate quote from Countertop World takes three steps:\n\n<strong>1. Free estimate:</strong> Call either showroom or submit the form on our website. Tell us the basics — kitchen size, material preference, timeline. We\'ll give you a ballpark range so you know if we\'re in the right budget zone.\n\n<strong>2. Slab selection:</strong> Visit our <a href="/areas/bryant" class="text-stone-gold hover:text-stone-gold-light transition-colors">Bryant</a> or <a href="/areas/rogers" class="text-stone-gold hover:text-stone-gold-light transition-colors">Rogers</a> showroom to walk the slab yard. Pick your exact stone — not a sample chip, the actual slab that will go in your kitchen. This locks in the material cost.\n\n<strong>3. Laser template:</strong> Our templater visits your home with a digital laser to measure every inch of your layout. This generates the exact square footage, edge measurements, and cutout placements. The final quote comes from this template — precise to the fraction of an inch.\n\nFrom template to installation is typically 5 to 10 business days.`,
+        body: `Getting an accurate quote from Countertop World takes three steps:\n\n<strong>1. Complimentary consultation:</strong> Call either showroom or submit the form on our website. Tell us the basics — kitchen size, material preference, timeline. We\'ll give you a ballpark range so you know if we\'re in the right budget zone.\n\n<strong>2. Slab selection:</strong> Visit our <a href="/areas/bryant" class="text-stone-gold hover:text-stone-gold-light transition-colors">Bryant</a> or <a href="/areas/rogers" class="text-stone-gold hover:text-stone-gold-light transition-colors">Rogers</a> showroom to walk the slab yard. Pick your exact stone — not a sample chip, the actual slab that will go in your kitchen. This locks in the material cost.\n\n<strong>3. Laser template:</strong> Our templater visits your home with a digital laser to measure every inch of your layout. This generates the exact square footage, edge measurements, and cutout placements. The final quote comes from this template — precise to the fraction of an inch.\n\nFrom template to installation is typically ${claims.turnaroundDays}.`,
       },
       {
         heading: "Financing",
@@ -206,8 +207,8 @@ export const blogPosts: BlogPost[] = [
         a: "Most kitchens we measure in Arkansas have 35–45 square feet of counter space. A kitchen with an island typically adds 15–25 square feet to that total. We laser-template every project for exact measurements.",
       },
       {
-        q: "Does Countertop World offer free estimates?",
-        a: "Yes. We provide free in-home or virtual estimates for every project. Our templater uses a digital laser to measure your exact layout so the quote is precise. Call either showroom or submit the form on our website.",
+        q: "Does Countertop World offer a complimentary consultation?",
+        a: "Yes. We offer a complimentary in-showroom design consultation for every project. Our templater uses a digital laser to measure your exact layout so the quote is precise. Call either showroom or submit the form on our website.",
       },
       {
         q: "Are countertops a good investment for resale?",
@@ -215,7 +216,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "How long does a countertop project take?",
-        a: "From first call to finished installation, typically 3–4 weeks. The laser template visit happens early, then template to install typically takes 5 to 10 business days. Installation itself usually takes one day for a standard kitchen.",
+        a: "From first call to finished installation, typically three to five weeks. The laser template visit happens early, then template to install typically takes " + claims.turnaroundDays + ". Installation itself usually takes one day for a standard kitchen.",
       },
       {
         q: "Is quartz cheaper than granite?",
@@ -227,7 +228,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         q: "How much does a full kitchen countertop replacement cost?",
-        a: "For a typical Arkansas kitchen with 30–50 square feet of countertop surface, expect $1,750–$5,000+ depending on material choice. This includes demolition of old countertops, digital laser templating, CNC fabrication, and professional installation. Contact us for a free quote specific to your kitchen.",
+        a: "For a typical Arkansas kitchen with 30–50 square feet of countertop surface, expect $1,750–$5,000+ depending on material choice. This includes demolition of old countertops, digital laser templating, CNC fabrication, and professional installation. Contact us for a quote specific to your kitchen.",
       },
       {
         q: "Are countertops a good return on investment?",
@@ -397,7 +398,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Our recommendation",
-        body: `If you\'re drawn to a modern, organic kitchen aesthetic and want countertops that feel as interesting as they look, leathered granite is worth the premium. Pair it with warm-toned cabinets, brass or matte black hardware, and natural wood accents for a kitchen that feels grounded and current.\n\nThe best way to decide is to touch it. We keep leathered slab samples at both our Bryant and Rogers showrooms — run your hand across it and compare it to polished and honed finishes side by side. Most people know within seconds which finish speaks to them.\n\nReady to see it in person? <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">Book a showroom visit</a> or call either location for a free estimate.`,
+        body: `If you\'re drawn to a modern, organic kitchen aesthetic and want countertops that feel as interesting as they look, leathered granite is worth the premium. Pair it with warm-toned cabinets, brass or matte black hardware, and natural wood accents for a kitchen that feels grounded and current.\n\nThe best way to decide is to touch it. We keep leathered slab samples at both our Bryant and Rogers showrooms — run your hand across it and compare it to polished and honed finishes side by side. Most people know within seconds which finish speaks to them.\n\nReady to see it in person? <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">Book a showroom visit</a> or call either location for a complimentary design consultation.`,
       },
     ],
     faq: [
@@ -493,7 +494,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "What a good timeline looks like",
-        body: `For a standard kitchen countertop replacement, here\'s what to expect from a well-run fabrication shop:\n\n<strong>Day 1:</strong> Showroom consultation. Choose your material and edge profile. Review the estimate.\n\n<strong>Days 2–5:</strong> Laser templating at your home. Takes 30–60 minutes. Your old counters stay in place during this step.\n\n<strong>Days 5–10:</strong> Fabrication. CNC cutting, edge profiling, cutouts, polishing or leathered finishing, sealing.\n\n<strong>Days 7–15:</strong> Installation. Old counters removed, new counters installed, sink and cooktop reconnected. Most kitchens are done in one day.\n\n<strong>Total: 5 to 10 business days</strong> from template to installed countertops. If a shop quotes 4–8 weeks for a straightforward kitchen, they\'re either backlogged, outsourcing, or both.`,
+        body: `For a standard kitchen countertop replacement, here\'s what to expect from a well-run fabrication shop:\n\n<strong>Day 1:</strong> Showroom consultation. Choose your material and edge profile. Review the estimate.\n\n<strong>Days 2–5:</strong> Laser templating at your home. Takes 30–60 minutes. Your old counters stay in place during this step.\n\n<strong>After template:</strong> Fabrication in our shop. CNC cutting, edge profiling, cutouts, polishing or leathered finishing, sealing.\n\n<strong>Install day:</strong> Old counters removed, new counters installed, sink and cooktop reconnected. Most kitchens are done in one day.\n\n<strong>Total: ${claims.turnaroundDays}</strong> from template to installed countertops. If a shop quotes 4–8 weeks for a straightforward kitchen, they\'re either backlogged, outsourcing, or both.`,
       },
       {
         heading: "How to compare quotes",
@@ -511,7 +512,7 @@ export const blogPosts: BlogPost[] = [
     faq: [
       {
         q: "How long does countertop installation take?",
-        a: "Most kitchen installations are completed in a single day — typically 3–5 hours. Larger projects with multiple rooms or complex layouts may require two days. The fabrication process before installation takes 5–10 business days.",
+        a: "Most kitchen installations are completed in a single day — typically 3–5 hours. Larger projects with multiple rooms or complex layouts may require two days. Template to install takes " + claims.turnaroundDays + ".",
       },
       {
         q: "Should I see my slab before fabrication?",
