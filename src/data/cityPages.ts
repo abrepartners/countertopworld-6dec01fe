@@ -387,6 +387,13 @@ export const cityPages: Record<string, CityPageData> = {
         ],
       },
       {
+        heading: "Lake homes on Beaver Lake and in the Ozarks",
+        paragraphs: [
+          "Beaver Lake is just east of Rogers, and lake houses and weekend places around it are part of the work our NWA crews do. Our Rogers crews also install at lake homes around Holiday Island and Table Rock Lake. If the house sits empty between visits, tell us who will meet the crew for templating and for installation; both happen after the cabinets are in.",
+          "Indoors, choose stone the way you would for any hard-working kitchen. Outdoor kitchens are different: for outdoor counters, [granite](/stones/natural-granite), [quartzite](/stones/quartzite), and [porcelain](/stones/porcelain) are the options we recommend, and [engineered quartz](/stones/engineered-quartz) stays indoors. Our guide to [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas) covers the details.",
+        ],
+      },
+      {
         heading: "Builders, general contractors, and commercial projects",
         paragraphs: [
           "The Rogers shop fabricates for Northwest Arkansas builders on single-family, spec, and multi-unit work. We are members of the Northwest Arkansas Home Builders Association and a CBUSA vendor. See the [builder and contractor program](/builders) for how builder accounts work.",
@@ -463,7 +470,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Bentonville, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Countertops for Bentonville custom homes and remodels: quartzite, marble, quartz, porcelain, waterfall islands and full-height backsplashes. Rogers showroom 10 min away.",
+      "Bentonville custom homes and remodels: granite, quartz, quartzite, marble and porcelain countertops, waterfall islands, full-height backsplashes. Rogers showroom 10 min away.",
     heroSubtitle:
       "Custom homes and luxury remodels in Bentonville start 10 minutes away at our Rogers showroom, where you choose the actual slab and our own team templates, fabricates, and installs it.",
     localContext:
@@ -549,7 +556,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Fayetteville, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Countertops for Fayetteville remodels and custom homes: quartzite, marble, granite and quartz, templated to older walls. Choose slabs in Rogers, 25 min up I-49.",
+      "Granite and quartz countertops for Fayetteville homes, plus quartzite and marble for custom remodels. Templated to older walls; choose slabs in Rogers, 25 min up I-49.",
     heroSubtitle:
       "Fayetteville's historic homes and custom builds deserve stone that fits the house. Choose your slab at our Rogers showroom, 25 minutes up I-49, and our own crews template, fabricate, and install it.",
     localContext:
@@ -565,6 +572,13 @@ export const cityPages: Record<string, CityPageData> = {
         paragraphs: [
           "Fayetteville is the oldest city in Northwest Arkansas, and its housing stock shows it in the best way. Craftsman bungalows near the university, mid-century ranches off Township, and brand-new construction south of Wedington all end up on our template schedule. The older the house, the less square the walls, and that is exactly what digital templating exists for. We measure the room as it actually is, down to the out-of-plumb corner, before the stone is cut.",
           "That is the difference between a fabricator and a broker in a town like this. Because our own technicians template and our own W-2 crews install, the person measuring your 1935 kitchen works for the same shop as the person setting the stone. Nothing gets lost in a handoff.",
+        ],
+      },
+      {
+        heading: "Granite countertops for Fayetteville kitchens",
+        paragraphs: [
+          "[Granite](/stones/natural-granite) works in Fayetteville's older houses as well as its new builds. A busy, speckled granite is forgiving next to original trim and imperfect walls, while a quieter slab suits a modern kitchen south of Wedington. Either way it takes heat well, and as a natural stone it needs periodic sealing.",
+          "In the Rogers yard you can set granite next to [engineered quartz](/stones/engineered-quartz), [quartzite](/stones/quartzite), and [marble](/stones/marble) and tag the slab you want. Our [countertop materials comparison](/knowledge/stone-types-compared) covers the trade-offs before you make the drive.",
         ],
       },
       {
@@ -642,7 +656,7 @@ export const cityPages: Record<string, CityPageData> = {
     metaTitle:
       "Countertops in Springdale, AR | Granite, Quartz & Marble — Countertop World",
     metaDescription:
-      "Springdale countertop fabrication and installation. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Granite, quartz, marble, quartzite. Free estimates.",
+      "Granite and quartz countertops in Springdale, fabricated and installed by our own crews. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Free estimates.",
     heroSubtitle:
       "Springdale sits right between our Rogers showroom and Fayetteville — 15 minutes in either direction on I-49. Convenient access to 1,000+ slabs and in-house fabrication.",
     localContext:
