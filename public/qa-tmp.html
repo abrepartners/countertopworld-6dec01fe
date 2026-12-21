@@ -3,9 +3,9 @@ const q=new URLSearchParams(location.search),W=+(q.get('w')||390),H=+(q.get('h')
 const C=(q.get('c')||'rogers,bentonville,fayetteville,springdale,little-rock,bryant,benton,conway,hot-springs').split(',');
 const o=document.getElementById('o'),g=document.getElementById('g'),t=ms=>new Promise(r=>setTimeout(r,ms));let out='';
 (async()=>{for(const c of C){const d=document.createElement('div');d.className='c';d.style.cssText=`width:${W*S}px;height:${H*S}px`;const f=document.createElement('iframe');f.width=W;f.height=H;f.style.transform=`scale(${S})`;d.append(f);g.append(d);
-await new Promise(r=>{f.onload=r;f.src='/areas/'+c+'?utm_source=internal_qa'});await t(1200);const w=f.contentWindow,D=w.document;
+await new Promise(r=>{f.onload=r;f.src='/areas/'+c+'?utm_source=internal_qa'});await t(+(q.get('d')||1200));const w=f.contentWindow,D=w.document;
 const obs=type=>new Promise(r=>{let e=[];try{new w.PerformanceObserver(l=>e.push(...l.getEntries())).observe({type,buffered:true})}catch(x){}setTimeout(()=>r(e),200)});
-const L=(await obs('largest-contentful-paint')).pop(),cls=(await obs('layout-shift')).reduce((a,e)=>a+e.value,0);
+const L=(await obs('largest-contentful-paint')).pop(),ls=await obs('layout-shift'),cls=ls.reduce((a,e)=>a+e.value,0),R=r=>[r.x,r.y,r.width,r.height].map(Math.round).join('/');if(q.get('sh')){out+=c+' LCP '+Math.round(L?.startTime)+' FCP '+Math.round(w.performance.getEntriesByName('first-contentful-paint')[0]?.startTime)+' '+ls.map(e=>e.value.toFixed(3)+'@'+Math.round(e.startTime)+' '+e.sources.map(s=>(s.node?.nodeName||'gone')+' '+R(s.previousRect)+'>'+R(s.currentRect)).join('; ')).join(' || ')+'\n';o.textContent=out;d.remove();continue}
 const im=[...D.querySelectorAll('section[aria-labelledby=city-hero] img')];im.forEach(i=>i.loading='eager');await t(500);
 const B=s=>{const e=D.querySelector(s);return e?Math.round(e.getBoundingClientRect().bottom):'-'};
 const res=w.performance.getEntriesByType('resource');const kb=res.filter(r=>/\.(webp|png|jpg)/.test(r.name)).slice(0,3).map(r=>r.name.split('/').pop()+' '+Math.round(r.encodedBodySize/1024)+'KB').join(', ');
