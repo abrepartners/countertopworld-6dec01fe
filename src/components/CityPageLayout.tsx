@@ -16,6 +16,7 @@ import PrivateAppointmentCallout from './PrivateAppointmentCallout';
 import SafetyCallout from './SafetyCallout';
 import WorkforceCallout from './WorkforceCallout';
 import { cityStyles } from './cityPageStyles';
+import { telHref } from '../lib/utils';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -174,7 +175,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
               <Link to="/book" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">
                 Schedule a visit <ArrowRight size={14} />
               </Link>
-              <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
+              <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
                 <Phone size={14} /> {data.nearestShowroom.phone}
               </a>
             </div>
@@ -203,7 +204,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone size={14} className="text-stone-gold/60 flex-shrink-0" />
-                      <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{data.nearestShowroom.phone}</a>
+                      <a href={telHref(data.nearestShowroom.phone)} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{data.nearestShowroom.phone}</a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock size={14} className="text-stone-gold/60 flex-shrink-0" />
@@ -381,7 +382,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">Thank you!</h3>
                   <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day.</p>
                   <div className="flex justify-center gap-4 flex-wrap">
-                    <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
+                    <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
                       <Phone size={14} /> {data.nearestShowroom.phone}
                     </a>
                   </div>

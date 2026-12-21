@@ -9,6 +9,7 @@ import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
 import { submitLead } from './lib/lead';
 import { trackLead } from './lib/tracking';
+import { telHref } from './lib/utils';
 import SmsConsent from './components/SmsConsent';
 import './index.css';
 
@@ -540,7 +541,7 @@ function Visit() {
                 <div className="flex items-center gap-3 mb-4"><h3 className="font-display text-[22px] text-vein-white font-medium tracking-tight">{loc.name}</h3><span className={`font-mono text-[9px] font-medium tracking-[3px] uppercase px-3 py-0.5 rounded-[6px] ${loc.badge === 'New' ? 'bg-stone-gold/10 text-stone-gold border border-stone-gold/20' : 'bg-white/5 text-cool-gray border border-white/10'}`}>{loc.badge}</span></div>
                 <address className="not-italic space-y-3 mb-6">
                   <div className="flex items-start gap-3"><MapPin size={14} className="text-stone-gold/60 mt-0.5 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.address}</span></div>
-                  <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={`tel:${loc.phone.replace(/[^0-9]/g, '')}`} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
+                  <div className="flex items-center gap-3"><Phone size={14} className="text-stone-gold/60 flex-shrink-0" /><a href={telHref(loc.phone)} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{loc.phone}</a></div>
                   <div className="flex items-center gap-3"><Clock size={14} className="text-stone-gold/60 flex-shrink-0" /><span className="text-[13px] text-cool-gray font-light">{loc.hours}</span></div>
                 </address>
                 <div className="flex flex-wrap gap-2 mb-6">{loc.features.map((f, i) => <span key={i} className="text-[11px] text-cool-gray font-light border border-stone-gold/10 rounded-[6px] px-3 py-1">{f}</span>)}</div>

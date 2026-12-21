@@ -10,6 +10,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { transform } from 'esbuild';
 
+// Same rule as telHref() in src/lib/utils.ts: displayed US number -> +1XXXXXXXXXX.
+const e164 = (phone) => { const d = phone.replace(/[^0-9]/g, ''); return `+1${d.length === 11 && d.startsWith('1') ? d.slice(1) : d}`; };
+
 const DIST = join(import.meta.dirname, '..', 'dist');
 
 // Import a dependency-free TypeScript module from src/ (single source of
@@ -460,7 +463,7 @@ function privateAppointmentHtml() {
 function cityBodyHtml(city) {
   const c = cityStyles;
   const s = city.nearestShowroom;
-  const tel = s.phone.replace(/[^0-9]/g, '');
+  const tel = e164(s.phone);
   const h2 = `${c.sectionHeading} ${c.sectionHeadingSpacing}`;
   const parts = [];
   parts.push(`<div class="${c.pageWrap}">`);
@@ -503,7 +506,7 @@ function cityBodyHtml(city) {
 function centralShowroomServiceHtml(showroom) {
   const c = cityStyles;
   const P = CENTRAL_SHOWROOM_SERVICE;
-  return `<aside aria-labelledby="showroom-service-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="showroom-service-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong>: call <a href="tel:${showroom.phone.replace(/[^0-9]/g, '')}" class="${c.inlineLink}">${esc(showroom.phone)}</a>.</p></aside>`;
+  return `<aside aria-labelledby="showroom-service-heading-ssr"><p class="${c.kicker}">${esc(P.kicker)}</p><h2 id="showroom-service-heading-ssr" class="${c.sectionHeading}">${esc(P.heading)}</h2><p class="${c.sectionParagraph}">${esc(P.body)}</p><p class="${c.sectionParagraph}">${esc(P.howTo)} ${esc(P.hours)}</p><p class="${c.sectionParagraph}"><strong>${esc(P.cta)}</strong>: call <a href="tel:${e164(showroom.phone)}" class="${c.inlineLink}">${esc(showroom.phone)}</a>.</p></aside>`;
 }
 
 // Static, crawlable HTML for the /areas index (same idea as cityBodyHtml).
