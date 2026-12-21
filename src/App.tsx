@@ -9,7 +9,8 @@ import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
 import { submitLead } from './lib/lead';
 import IntentChoice, { type Intent } from './components/IntentChoice';
-import ProjectQuestions, { type ClientType } from './components/ProjectQuestions';
+import ProjectQuestions, { ShowroomChoice, type ClientType } from './components/ProjectQuestions';
+import type { ShowroomKey } from './lib/visit';
 import LeadNextStep, { type SentLead } from './components/LeadNextStep';
 import BotTrap from './components/BotTrap';
 import { trackLead } from './lib/tracking';
@@ -527,7 +528,6 @@ function Portfolio() {
 /* ── VISIT + CONTACT ── */
 function Visit() {
   const [clientType, setClientType] = useState('Homeowner');
-  const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [intent, setIntent] = useState<Intent>('visit');
   const [sentLead, setSentLead] = useState<SentLead>();
@@ -570,7 +570,6 @@ function Visit() {
             const form = e.currentTarget;
             const formData = new FormData(form);
             formData.append('clientType', clientType);
-            formData.append('preferredLocation', location);
             formData.append('intent', intent);
             // Append marketing attribution captured on first page load — GCLID,
             // UTMs, etc. The edge function writes them to GHL as custom fields +
@@ -581,7 +580,7 @@ function Visit() {
                 if (!dryRun) trackLead({ eventId });
                 setSentLead({
                   name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
-                  showroom: location === 'Rogers' ? 'Rogers' : 'Bryant', token: pickToken, at: new Date(),
+                  showroom: formData.get('preferredLocation') as ShowroomKey, token: pickToken, at: new Date(),
                 });
                 setFormStatus('success');
                 form.reset();
@@ -593,9 +592,7 @@ function Visit() {
             <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">I am a:</legend>
               <div className="flex flex-wrap gap-3" role="radiogroup">{['Homeowner', 'Builder / Contractor', 'Designer / Architect'].map((type) => <button key={type} type="button" role="radio" aria-checked={clientType === type} onClick={() => setClientType(type)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${clientType === type ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{type}</button>)}</div>
             </fieldset>
-            <fieldset className="flex flex-col gap-3 border-none p-0"><legend className="text-[12px] text-cool-gray font-light tracking-wide">Preferred showroom:</legend>
-              <div className="flex gap-3" role="radiogroup">{['Rogers', 'Bryant'].map((loc) => <button key={loc} type="button" role="radio" aria-checked={location === loc} onClick={() => setLocation(loc)} className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${location === loc ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>{loc === 'Rogers' ? 'Rogers / NWA' : 'Bryant / Little Rock'}</button>)}</div>
-            </fieldset>
+            <ShowroomChoice />
             <div className="flex flex-col md:flex-row gap-8"><div className="w-full"><label htmlFor="name" className="sr-only">Name</label><input id="name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div><div className="w-full"><label htmlFor="phone" className="sr-only">Phone</label><input id="phone" name="phone" type="tel" placeholder={intent === 'visit' ? 'Phone' : 'Phone (optional)'} required={intent === 'visit'} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div></div>
             <div><label htmlFor="email" className="sr-only">Email</label><input id="email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
             <ProjectQuestions clientType={clientType as ClientType} />

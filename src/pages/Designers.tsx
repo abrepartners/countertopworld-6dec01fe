@@ -10,7 +10,8 @@ import {
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import IntentChoice, { type Intent } from '../components/IntentChoice';
-import ProjectQuestions from '../components/ProjectQuestions';
+import ProjectQuestions, { ShowroomChoice } from '../components/ProjectQuestions';
+import type { ShowroomKey } from '../lib/visit';
 import LeadNextStep, { type SentLead } from '../components/LeadNextStep';
 import BotTrap from '../components/BotTrap';
 import { trackLead } from '../lib/tracking';
@@ -58,7 +59,6 @@ const faqItems = [
 export default function DesignersPage() {
   const [loaded, setLoaded] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
-  const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [intent, setIntent] = useState<Intent>('visit');
   const [sentLead, setSentLead] = useState<SentLead>();
@@ -140,21 +140,20 @@ export default function DesignersPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     formData.append('clientType', 'Designer / Architect');
-    formData.append('preferredLocation', location);
     formData.append('intent', intent);
     submitLead(formData, 'designers').then(({ ok, eventId, pickToken, dryRun }) => {
       if (ok) {
         if (!dryRun) trackLead({ eventId });
         setSentLead({
           name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
-          showroom: location === 'Rogers' ? 'Rogers' : 'Bryant', token: pickToken, at: new Date(),
+          showroom: formData.get('preferredLocation') as ShowroomKey, token: pickToken, at: new Date(),
         });
         setFormStatus('success');
         form.reset();
       }
       else setFormStatus('error');
     });
-  }, [location, intent]);
+  }, [intent]);
 
   const metrics = [
     { value: 'Only', label: 'Sasso-Lux in Arkansas' },
@@ -458,17 +457,7 @@ export default function DesignersPage() {
                     <p className="text-[12px] text-cool-gray font-light">This form is pre-tagged for designer inquiries. You will receive a dedicated project manager and priority spec review.</p>
                   </div>
                   <IntentChoice value={intent} onChange={setIntent} />
-                  <fieldset className="flex flex-col gap-3 border-none p-0">
-                    <legend className="text-[12px] text-cool-gray font-light tracking-wide">Preferred showroom:</legend>
-                    <div className="flex gap-3" role="radiogroup">
-                      {['Rogers', 'Bryant'].map((loc) => (
-                        <button key={loc} type="button" role="radio" aria-checked={location === loc} onClick={() => setLocation(loc)}
-                          className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${location === loc ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>
-                          {loc === 'Rogers' ? 'Rogers / NWA' : 'Bryant / Little Rock'}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
+                  <ShowroomChoice />
                   <div className="flex flex-col md:flex-row gap-8">
                     <div className="w-full"><label htmlFor="d-name" className="sr-only">Name</label><input id="d-name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                     <div className="w-full"><label htmlFor="d-company" className="sr-only">Firm or company</label><input id="d-company" name="companyName" type="text" placeholder="Firm / Company" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
