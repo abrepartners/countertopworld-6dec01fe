@@ -9,7 +9,7 @@ Countertop World fabricates and installs natural and engineered stone countertop
 - [Home](/): Overview of services, locations, and value propositions.
 - [Builders](/builders): B2B program for production builders — pricing, scheduling, and turnaround commitments.
 - [Designers](/designers): Trade program for kitchen and bath designers.
-- [Porcelain Shower Remodel](/shower-remodel): Shower remodels with porcelain slab walls cut in our shop and installed in 1 to 2 days. For homeowners, contractors, flippers and dealers.
+- [Shower Remodel](/shower-remodel): Shower remodels with solid surface, porcelain or Cambria quartz slab walls, measured and cut in our shop, then installed in 1 to 2 days. For homeowners, contractors, flippers and dealers.
 - [Book a Showroom Visit](/book): Schedule an in-person consultation in Bryant or Rogers.
 - [Blog](/blog): Guides on countertop selection, care, pricing, and design.
 

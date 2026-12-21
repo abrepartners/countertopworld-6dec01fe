@@ -81,7 +81,7 @@ type LeadPayload = {
   referrer_email?: string;
   referral_code?: string;
   gift_card?: string;
-  // /shower-remodel (porcelain shower program).
+  // /shower-remodel (slab shower program).
   zip?: string;
   // SMS opt-in checkbox ("on" when ticked; absent when not).
   sms_consent?: string;

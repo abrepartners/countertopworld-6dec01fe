@@ -5,16 +5,21 @@ import SiteFooter from '../components/SiteFooter';
 import SmsConsent from '../components/SmsConsent';
 import {
   ArrowLeft, ArrowRight, Clock, Droplets, Sparkles, Ruler,
-  ChevronDown, Home, Hammer, Store, CreditCard,
+  ChevronDown, Home, Hammer, Store,
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 
-// Porcelain shower program (David McDougall, Dec 2026). Draft for David's
-// review before launch. Business claims here (install days, levels, financing
-// wording, service area) need his written yes; see the PR description.
+// Shower program (David McDougall, Dec 2026). David's written answers, Dec 21 2026:
+// - Say "installed in 1 to 2 days" (the in-home install), never "a new shower in 1 to 2 days".
+// - Levels: Good = Durasein solid surface, Better = Milestone porcelain, Best = Anatolia Aeterna slab.
+//   Good is not porcelain. Cambria quartz sits above the three. The shower pan is a separate pick
+//   at every level: white quartz or matching Cambria.
+// - No Jonesboro. Dealer calls go to David.
+// - Financing: no wording on this page until Sherline confirms the Wells Fargo offer and David
+//   approves the exact text.
 const PATH = '/shower-remodel';
 const INSTALL = claims.showerInstallDays; // "1 to 2 days"
 
@@ -53,10 +58,10 @@ function MarbleVeins() {
 }
 
 export const showerFaq = [
-  { q: 'How long does a porcelain shower remodel take?', a: `Most showers are installed in ${INSTALL}. The walls are cut to size in our shop before we arrive, so the work in your home is the tear-out and the install, not weeks of tiling.` },
-  { q: 'Why porcelain slabs instead of tile?', a: 'Large porcelain slabs cover a shower wall with only a few seams, so there is almost no grout to stain, crack or grow mildew. Porcelain is non-porous, so it never needs sealing. Soap and water keep it clean.' },
-  { q: 'What does a porcelain shower look like?', a: 'Porcelain comes in marble looks, natural stone looks, concrete and solid colors. You choose from three levels, from clean and simple to full-height statement slabs.' },
-  { q: 'Can I pay over time?', a: 'Yes. Ask us about monthly payments with the Countertop World credit card from Wells Fargo. Subject to credit approval.' },
+  { q: 'How long does a slab shower remodel take?', a: `We measure your shower first and cut your walls in our shop. After that, your shower is installed in ${INSTALL}, so your bathroom is not torn up for weeks of tiling.` },
+  { q: 'Why slab walls instead of tile?', a: 'Large slabs cover a shower wall with only a few seams, so there is far less grout to stain, crack or grow mildew. Solid surface and porcelain are non-porous, so they do not need sealing.' },
+  { q: 'What are my material choices?', a: 'Good is Durasein solid surface, Better is Milestone porcelain, and Best is Anatolia Aeterna slab. Cambria quartz walls are available above all three. Every level also lets you pick the shower pan: white quartz or matching Cambria.' },
+  { q: 'Is the shower pan included?', a: 'The shower pan is its own pick at every level. Choose white quartz or a matching Cambria pan, and we install it with your walls.' },
   { q: 'Do you work with contractors, flippers and dealers?', a: 'Yes. We can install it for you, cut panels to your measurements for your own crew, or set up your showroom to sell the program. Choose your option in the form below and we will call you.' },
   { q: 'Which homes is this a good fit for?', a: 'Older homes with a dated tile shower or a tub you no longer use, rental and flip properties, and anyone who wants a new shower without a long remodel.' },
 ];
@@ -71,12 +76,12 @@ export default function ShowerProgramPage() {
 
   useEffect(() => {
     const cleanupHead = applyPageHead({
-      title: `Porcelain Shower Remodel in ${INSTALL} | Countertop World`,
-      description: `Replace your old tile shower with porcelain slab walls, installed in ${INSTALL}. Almost no grout, nothing to seal. Monthly payments available.`,
+      title: `Shower Remodel, Installed in ${INSTALL} | Countertop World`,
+      description: `Replace your old tile shower with slab walls cut in our Arkansas shop and installed in ${INSTALL}. Solid surface, porcelain or Cambria quartz.`,
       path: PATH,
       breadcrumbs: [
         { name: 'Home', path: '/' },
-        { name: 'Porcelain Shower Remodel', path: PATH },
+        { name: 'Shower Remodel', path: PATH },
       ],
     });
 
@@ -101,8 +106,8 @@ export default function ShowerProgramPage() {
     svcScript.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Porcelain Shower Remodel',
-      serviceType: 'Shower remodel with porcelain slab walls',
+      name: 'Shower Remodel',
+      serviceType: 'Shower remodel with solid surface, porcelain and quartz slab walls',
       provider: {
         '@type': 'LocalBusiness',
         name: 'Countertop World',
@@ -114,7 +119,7 @@ export default function ShowerProgramPage() {
         url: 'https://countertopworldar.com' + PATH,
       },
       areaServed: { '@type': 'State', name: 'Arkansas' },
-      description: `Shower remodels with porcelain slab walls cut in our Arkansas shop and installed in ${INSTALL}.`,
+      description: `Shower remodels with slab walls cut in our Arkansas shop and installed in ${INSTALL}. Choose Durasein solid surface, Milestone porcelain, Anatolia Aeterna slab or Cambria quartz.`,
     });
     document.getElementById('shower-service-schema')?.remove();
     document.head.appendChild(svcScript);
@@ -137,35 +142,35 @@ export default function ShowerProgramPage() {
   const metrics = [
     { value: INSTALL.replace(' days', ''), label: 'Days to install' },
     { value: '3', label: 'Levels to choose from' },
-    { value: 'None', label: 'Sealing needed' },
+    { value: '4', label: 'Wall materials' },
     { value: 'AR', label: 'Cut in our own shop' },
   ];
 
   const reasons = [
-    { Icon: Clock, title: `Done in ${INSTALL}.`, desc: 'The walls are cut to size in our shop before we arrive. In your home it is tear-out and install, not weeks of tile work.' },
+    { Icon: Clock, title: `Installed in ${INSTALL}.`, desc: 'We measure first and cut your walls in our shop. In your home it is tear-out and install, not weeks of tile work.' },
     { Icon: Droplets, title: 'Almost no grout.', desc: 'Large slabs cover each wall with only a few seams. Less grout means less staining, cracking and mildew.' },
-    { Icon: Sparkles, title: 'Nothing to seal.', desc: 'Porcelain is non-porous. It does not absorb water or soap, and soap and water keep it clean.' },
+    { Icon: Sparkles, title: 'Easy to keep clean.', desc: 'Solid surface and porcelain are non-porous, so they do not soak up water or soap and do not need sealing.' },
     { Icon: Ruler, title: 'Cut to fit your shower.', desc: 'We measure your space and cut every panel on our CNC equipment in Arkansas. The stone fits the first time.' },
   ];
 
   const levels = [
-    { tag: 'Good', title: 'Clean and simple.', desc: 'Solid and soft-texture porcelain walls. A bright, easy shower that looks new for years.', img: '/shower/level-good.webp' },
-    { tag: 'Better', title: 'Marble look.', desc: 'Porcelain with the veining of real marble, without the upkeep. The most popular way to update an older bath.', img: '/shower/level-better.webp' },
-    { tag: 'Best', title: 'Statement slabs.', desc: 'Full-height, bold-vein slabs with matched panels for a spa look. The shower becomes the room.', img: '/materials/insp/mar-statuario-spa.webp' },
+    { tag: 'Good', title: 'Durasein solid surface.', desc: 'Smooth, seamless-look solid surface walls. A bright, easy shower that looks new for years.', img: '/shower/level-good.webp' },
+    { tag: 'Better', title: 'Milestone porcelain.', desc: 'Porcelain slab walls in marble and stone looks, without the upkeep of real stone.', img: '/shower/level-better.webp' },
+    { tag: 'Best', title: 'Anatolia Aeterna slab.', desc: 'Full-height statement slabs with matched panels for a spa look. The shower becomes the room.', img: '/materials/insp/mar-statuario-spa.webp' },
   ];
 
   const steps = [
     { num: '01', title: 'Tell us about your shower.', desc: 'Fill out the form or call. We talk through your bath, your style and your budget.' },
-    { num: '02', title: 'Choose your level.', desc: 'Pick good, better or best and the porcelain look you like.' },
+    { num: '02', title: 'Choose your level.', desc: 'Pick good, better, best or Cambria, then your shower pan.' },
     { num: '03', title: 'We measure.', desc: 'Our team measures your shower so every panel is cut to fit.' },
     { num: '04', title: 'We cut it in Arkansas.', desc: 'Your walls are cut and finished in our shop, not trucked in from across the country.' },
-    { num: '05', title: `Installed in ${INSTALL}.`, desc: 'Old shower out, new porcelain walls in. Clean up and enjoy.' },
+    { num: '05', title: `Installed in ${INSTALL}.`, desc: 'Old shower out, new walls and pan in. Clean up and enjoy.' },
   ];
 
   const paths = [
     { Icon: Home, title: 'Homeowners', desc: 'We handle it from measure to install. Ideal for older homes with a dated tile shower or a tub you never use.' },
     { Icon: Hammer, title: 'Contractors and flippers', desc: 'Send us your measurements and we cut the panels for your crew to install, or we install it for you. Quick turns for flips and rentals.' },
-    { Icon: Store, title: 'Dealers and showrooms', desc: 'Offer a one to two day porcelain shower to your customers. We cut it, you sell it. Ask about becoming a dealer.' },
+    { Icon: Store, title: 'Dealers and showrooms', desc: `Offer your customers a slab shower installed in ${INSTALL}. We cut it, you sell it. Ask about becoming a dealer.` },
   ];
 
   const inputCls = 'w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500';
@@ -192,13 +197,13 @@ export default function ShowerProgramPage() {
           <div className={`text-center max-w-4xl mx-auto z-10 flex flex-col items-center transition-all duration-[1200ms] ease-out ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="inline-flex items-center gap-2 bg-granite/80 backdrop-blur-sm border border-stone-gold/15 rounded-[6px] px-4 py-1.5 mb-10">
               <Droplets size={12} className="text-stone-gold" />
-              <span className="font-mono text-[11px] text-cool-gray tracking-[3px] uppercase">Porcelain Shower Program</span>
+              <span className="font-mono text-[11px] text-cool-gray tracking-[3px] uppercase">Slab Shower Program</span>
             </div>
             <h1 id="shower-hero-heading" className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light text-vein-white tracking-tighter leading-[1.05] mb-8">
-              A new shower,<br /><span className="font-semibold text-stone-gold">in {INSTALL}.</span>
+              Slab shower walls,<br /><span className="font-semibold text-stone-gold">installed in {INSTALL}.</span>
             </h1>
             <p className="text-[17px] md:text-[19px] text-cool-gray font-light leading-relaxed max-w-xl mb-10">
-              We replace your tired tile shower with porcelain slab walls. Almost no grout, nothing to seal, and a look that lasts. Cut in our Arkansas shop and installed fast.
+              We replace your tired tile shower with solid surface, porcelain or quartz slab walls. Far less grout and a look that lasts. Measured first, cut in our Arkansas shop, then installed fast.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <PillButton href="#shower-quote" gold size="lg">Get a shower quote <ArrowRight size={14} className="ml-2" /></PillButton>
@@ -216,14 +221,14 @@ export default function ShowerProgramPage() {
           </div>
         </section>
 
-        {/* WHY PORCELAIN */}
+        {/* WHY SLAB WALLS */}
         <Reveal>
           <section aria-labelledby="why-heading" className="py-28 md:py-36 px-6 lg:px-10 bg-obsidian">
             <div className="max-w-[1440px] mx-auto">
               <div className="max-w-2xl mb-16 md:mb-20">
-                <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Why Porcelain Slabs</p>
+                <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Why Slab Walls</p>
                 <h2 id="why-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight leading-tight mb-6">Less grout. Less cleaning. Less time torn up.</h2>
-                <p className="text-[17px] text-cool-gray font-light leading-relaxed">Showers in older homes are usually small tiles and a lot of grout lines. Porcelain slabs replace all of that with a few large panels that stay clean.</p>
+                <p className="text-[17px] text-cool-gray font-light leading-relaxed">Showers in older homes are usually small tiles and a lot of grout lines. Slab walls replace all of that with a few large panels that stay clean.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {reasons.map((b, i) => (
@@ -249,14 +254,14 @@ export default function ShowerProgramPage() {
               <div className="text-center mb-16 md:mb-20">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Good, Better, Best</p>
                 <h2 id="levels-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight mb-4">Three levels. One fast install.</h2>
-                <p className="text-[15px] text-cool-gray font-light max-w-md mx-auto">Every level gets the same cut-to-fit porcelain walls and the same quick install.</p>
+                <p className="text-[15px] text-cool-gray font-light max-w-md mx-auto">Every level is measured, cut to fit in our shop and installed in {INSTALL}.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {levels.map((l, i) => (
                   <Reveal key={i} delay={i + 1}>
                     <article className="bg-obsidian rounded-[12px] overflow-hidden border border-stone-gold/10 hover:border-stone-gold/25 transition-all duration-500 h-full">
                       <div className="aspect-[4/3] overflow-hidden bg-granite">
-                        <img src={l.img} alt={`${l.tag} level: ${l.title.replace('.', '')} porcelain`} loading="lazy" className="w-full h-full object-cover brightness-[0.85]" />
+                        <img src={l.img} alt={`${l.tag} level: ${l.title.replace('.', '')} shower walls`} loading="lazy" className="w-full h-full object-cover brightness-[0.85]" />
                       </div>
                       <div className="p-8">
                         <span className="font-mono text-[9px] font-medium tracking-[3px] uppercase text-stone-gold">{l.tag}</span>
@@ -266,6 +271,18 @@ export default function ShowerProgramPage() {
                     </article>
                   </Reveal>
                 ))}
+              </div>
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-obsidian rounded-[12px] p-8 border border-stone-gold/25">
+                  <span className="font-mono text-[9px] font-medium tracking-[3px] uppercase text-stone-gold">Above Best</span>
+                  <h3 className="font-display text-[22px] text-vein-white font-medium tracking-tight mt-1 mb-3">Cambria quartz.</h3>
+                  <p className="text-[14px] text-cool-gray font-light leading-relaxed">Cambria quartz walls sit above all three levels. <Link to="/stones/engineered-quartz" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4">See our Cambria and quartz page</Link>.</p>
+                </div>
+                <div className="bg-obsidian rounded-[12px] p-8 border border-stone-gold/10">
+                  <span className="font-mono text-[9px] font-medium tracking-[3px] uppercase text-stone-gold">Every Level</span>
+                  <h3 className="font-display text-[22px] text-vein-white font-medium tracking-tight mt-1 mb-3">Pick your shower pan.</h3>
+                  <p className="text-[14px] text-cool-gray font-light leading-relaxed">The pan is its own pick at every level: white quartz or matching Cambria.</p>
+                </div>
               </div>
             </div>
           </section>
@@ -292,28 +309,6 @@ export default function ShowerProgramPage() {
                     </div>
                   </Reveal>
                 ))}
-              </div>
-            </div>
-          </section>
-        </Reveal>
-
-        {/* FINANCING */}
-        <Reveal>
-          <section aria-labelledby="financing-heading" className="py-20 px-6 lg:px-10 bg-granite/30 border-y border-stone-gold/10">
-            <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="aspect-[4/3] overflow-hidden rounded-[12px] border border-stone-gold/10">
-                <img src="/materials/insp/pc-bath-counter.webp" alt="Bathroom vanity in veined porcelain with a backlit round mirror" className="w-full h-full object-cover brightness-[0.85]" loading="lazy" />
-              </div>
-              <div>
-                <div className="w-10 h-10 rounded-[8px] border border-stone-gold/15 bg-obsidian flex items-center justify-center mb-5">
-                  <CreditCard size={18} className="text-stone-gold" />
-                </div>
-                <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Pay Over Time</p>
-                <h2 id="financing-heading" className="font-display text-[clamp(1.6rem,3.5vw,2.6rem)] font-light text-vein-white tracking-tight leading-tight mb-6">Monthly payments that fit your budget.</h2>
-                <p className="text-[16px] text-cool-gray font-light leading-relaxed mb-6">
-                  Ask us about the Countertop World credit card from Wells Fargo. Get your new shower now and pay for it over time.
-                </p>
-                <p className="text-[12px] text-cool-gray/70 font-light">Subject to credit approval.</p>
               </div>
             </div>
           </section>
@@ -370,7 +365,7 @@ export default function ShowerProgramPage() {
                 ))}
               </div>
               <p className="text-center text-[14px] text-cool-gray font-light mt-12">
-                Curious about porcelain itself? Read our <Link to="/stones/porcelain" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4">porcelain guide</Link>.
+                Comparing materials? Read our <Link to="/solid-surface-countertops" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4">solid surface</Link> and <Link to="/stones/porcelain" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4">porcelain</Link> guides.
               </p>
             </div>
           </section>

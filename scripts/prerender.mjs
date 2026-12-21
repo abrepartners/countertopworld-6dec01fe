@@ -81,9 +81,9 @@ const routes = [
   },
   {
     path: '/shower-remodel',
-    title: `Porcelain Shower Remodel in ${CLAIMS.showerInstallDays} | Countertop World`,
-    description: `Replace your old tile shower with porcelain slab walls, installed in ${CLAIMS.showerInstallDays}. Almost no grout, nothing to seal. Monthly payments available.`,
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Porcelain Shower Remodel', path: '/shower-remodel' }],
+    title: `Shower Remodel, Installed in ${CLAIMS.showerInstallDays} | Countertop World`,
+    description: `Replace your old tile shower with slab walls cut in our Arkansas shop and installed in ${CLAIMS.showerInstallDays}. Solid surface, porcelain or Cambria quartz.`,
+    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Shower Remodel', path: '/shower-remodel' }],
   },
   {
     path: '/book',
@@ -373,7 +373,7 @@ const CRAWL_LINKS = [
   ['/commercial-countertops', 'Commercial Countertops'],
   ['/solid-surface-countertops', 'Solid Surface Countertops'],
   ['/designers', 'Designers'],
-  ['/shower-remodel', 'Porcelain Shower Remodel'],
+  ['/shower-remodel', 'Shower Remodel'],
   ['/book', 'Book a Visit'],
   ['/knowledge', 'Knowledge Center'],
   ['/blog', 'Blog'],
