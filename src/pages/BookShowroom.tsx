@@ -67,7 +67,7 @@ export default function BookShowroom() {
           Back to home
         </Link>
 
-        <header className="mb-12">
+        <header className="before-sent mb-12">
           <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Schedule</p>
           <h1 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-light tracking-tight leading-[1.05] mb-6">
             Book a showroom visit.
@@ -80,7 +80,7 @@ export default function BookShowroom() {
 
         <BookingForm />
 
-        <p className="mt-10 text-[12px] font-mono text-cool-gray tracking-[2px] uppercase text-center">
+        <p className="before-sent mt-10 text-[12px] font-mono text-cool-gray tracking-[2px] uppercase text-center">
           Prefer to call?{' '}
           <a href="tel:+15014818117" className="text-stone-gold hover:text-stone-gold-light transition-colors">(501) 481-8117</a>
           {' · '}
