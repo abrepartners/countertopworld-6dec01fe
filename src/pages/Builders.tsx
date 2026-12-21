@@ -15,6 +15,7 @@ import { getBuildersContent } from '../data/buildersContent';
 import SafetyCallout from '../components/SafetyCallout';
 import WorkforceCallout from '../components/WorkforceCallout';
 import { cityPages, SERVICE_REGIONS } from '../data/cityPages';
+import ShowroomChoice from '../components/ShowroomChoice';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -53,7 +54,6 @@ const allCities = Object.values(cityPages);
 export default function BuildersPage() {
   const [loaded, setLoaded] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
-  const [location, setLocation] = useState('Rogers');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -136,12 +136,11 @@ export default function BuildersPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     formData.append('clientType', 'Builder / Contractor');
-    formData.append('preferredLocation', location);
     submitLead(formData, 'builders').then(({ ok, eventId }) => {
       if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
       else setFormStatus('error');
     });
-  }, [location]);
+  }, []);
 
   const metrics = content.metrics;
 
@@ -431,17 +430,7 @@ export default function BuildersPage() {
                     </div>
                     <p className="text-[12px] text-cool-gray font-light">This form is pre-tagged for builder inquiries. You'll get builder pricing and priority scheduling.</p>
                   </div>
-                  <fieldset className="flex flex-col gap-3 border-none p-0">
-                    <legend className="text-[12px] text-cool-gray font-light tracking-wide">Preferred showroom:</legend>
-                    <div className="flex gap-3" role="radiogroup">
-                      {['Rogers', 'Bryant'].map((loc) => (
-                        <button key={loc} type="button" role="radio" aria-checked={location === loc} onClick={() => setLocation(loc)}
-                          className={`px-5 py-2.5 rounded-[6px] text-[13px] tracking-wide transition-all duration-500 border ${location === loc ? 'border-stone-gold bg-stone-gold text-obsidian' : 'border-stone-gold/20 text-cool-gray hover:border-stone-gold/40 hover:text-vein-white'}`}>
-                          {loc === 'Rogers' ? 'Rogers / NWA' : 'Bryant / Little Rock'}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
+                  <ShowroomChoice />
                   <div className="flex flex-col md:flex-row gap-8">
                     <div className="w-full"><label htmlFor="b-name" className="sr-only">Name</label><input id="b-name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                     <div className="w-full"><label htmlFor="b-company" className="sr-only">Company</label><input id="b-company" name="companyName" type="text" placeholder="Company" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
