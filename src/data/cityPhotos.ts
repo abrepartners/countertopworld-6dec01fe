@@ -95,7 +95,7 @@ export const CITY_HERO_PHOTOS: Record<string, readonly ProjectPhotoId[]> = {
   "little-rock": ["kitchen-blue-island", "bath-freestanding-tub-vanities", "kitchen-gray-veined-counter-run"],
   "bryant": ["kitchen-walnut-island-aisle", "laundry-black-counters", "bath-corner-brown-veined-vanity"],
   "benton": ["kitchen-gray-island-bar-wall", "bath-wood-vanity-white-top", "kitchen-hex-tile-small-island"],
-  "conway": ["kitchen-wood-island-slab-range", "vanity-top-veining-close", "bath-floating-vanities-veined-walls"],
+  "conway": ["kitchen-wood-island-slab-range", "bath-floating-vanities-veined-walls", "vanity-top-veining-close"],
   "hot-springs": ["kitchen-black-white-waterfall-island", "patio-outdoor-kitchen", "bath-veined-walk-in-shower"],
 };
 
