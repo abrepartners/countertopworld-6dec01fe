@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import type { Intent } from './IntentChoice';
 import VisitPicker, { CallLine, VisitHeading, visitBody } from './VisitPicker';
@@ -8,6 +9,10 @@ export type SentLead = { name: string; hasPhone: boolean; intent: Intent; showro
 /** What a lead sees the moment a form goes through: when we'll call, and open times to book. */
 export default function LeadNextStep({ lead }: { lead: SentLead }) {
   const { intent, showroom, token, hasPhone } = lead;
+  useEffect(() => {
+    document.documentElement.classList.add('lead-sent');
+    return () => document.documentElement.classList.remove('lead-sent');
+  }, []);
   const first = lead.name.trim().split(/\s+/)[0];
   const hi = first ? `, ${first}` : '';
   // Phone is optional on some forms, so only promise a call we can make.

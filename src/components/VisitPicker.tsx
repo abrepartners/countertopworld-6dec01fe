@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SHOWROOMS, clock, dayKey, longDay, shortDay, slotLabel, type ShowroomKey } from '../lib/visit';
 import { trackVisitBooked } from '../lib/tracking';
 
-type Times = { showroom: ShowroomKey; offers: string[]; all: string[] };
+type Times = { showroom: ShowroomKey; offers: string[]; all: string[]; dry_run?: boolean };
 type State =
   | { step: 'loading' }
   | { step: 'pick' }
@@ -24,6 +24,16 @@ function Heading({ children }: { children: ReactNode }) {
     <h3 ref={ref} tabIndex={-1} className="font-display text-[34px] text-vein-white font-light tracking-tight leading-tight mb-4 outline-none scroll-mt-28">
       {children}
     </h3>
+  );
+}
+
+/** Test sites only: say plainly that nothing is real, and show what an email button opens. */
+function PreviewNote({ token, slot }: { token: string; slot?: string }) {
+  return (
+    <p className="mt-7 rounded-[6px] border border-dashed border-stone-gold/40 px-4 py-3 text-[13px] text-cool-gray">
+      Preview only. Nothing is sent or booked.{' '}
+      {slot && <a className="text-stone-gold underline" href={`/book?t=${token}&s=${Date.parse(slot) / 1000}`}>See what an email button opens</a>}
+    </p>
   );
 }
 
@@ -110,6 +120,7 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
         <p className="text-[14px] text-cool-gray font-light">
           We just emailed you the details, with links to change or cancel.
         </p>
+        {times?.dry_run && <PreviewNote token={token} />}
       </div>
     );
   }
@@ -192,6 +203,7 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
       ))}
 
       {showroom && footer && <p className="mt-7 text-[14px] text-cool-gray font-light leading-relaxed">{footer(showroom)}</p>}
+      {times?.dry_run && <PreviewNote token={token} slot={preselected ? undefined : times.offers[0]} />}
     </div>
   );
 }

@@ -545,7 +545,7 @@ export default function BuildersPage() {
       <SiteFooter />
 
       {/* Mobile sticky CTA */}
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <PillButton href="#builder-contact" gold>Partner with us</PillButton>
         </div>

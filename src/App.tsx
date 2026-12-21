@@ -785,7 +785,7 @@ function HomePage() {
       <main id="main-content"><Hero /><About /><ChapterDivider /><Materials /><ChapterDivider label="tailored for you" /><WhoWeServe /><ChapterDivider /><Process /><Portfolio /><ChapterDivider label="what people are saying" /><Reviews /><ChapterDivider label="recognized by" /><Credentials /><ChapterDivider label="come see us" /><Visit /></main>
       <HomepageFAQ />
       <SiteFooter />
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Book a Complimentary Consultation</PillButton></div></div>
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true"><div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto"><PillButton href="#contact" gold>Book a Complimentary Consultation</PillButton></div></div>
     </div>
   );
 }

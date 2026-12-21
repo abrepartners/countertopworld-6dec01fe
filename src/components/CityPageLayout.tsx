@@ -450,7 +450,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
 
       <SiteFooter />
 
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <a href="#city-contact" onClick={e => { e.preventDefault(); document.getElementById('city-contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] text-[13px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500 no-underline">
             Book a Complimentary Consultation

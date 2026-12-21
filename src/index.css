@@ -169,3 +169,6 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* Once a lead form is sent, the floating button would only cover the open times. */
+.lead-sent .mobile-cta { display: none; }

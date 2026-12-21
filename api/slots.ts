@@ -11,15 +11,17 @@ export default async function handler(req: Request): Promise<Response> {
   if (!crm) return json(500, { ok: false });
   const q = new URL(req.url).searchParams;
   let showroom: ShowroomKey | undefined;
+  let dry_run = false;
   if (q.has("t")) {
-    showroom = (await read_pick(crm, q.get("t")))?.showroom;
-    if (!showroom) return json(401, { ok: false, reason: "link" });
+    const pick = await read_pick(crm, q.get("t"));
+    if (!pick) return json(401, { ok: false, reason: "link" });
+    ({ showroom, dry: dry_run } = pick);
   } else if (q.get("showroom") === "Bryant" || q.get("showroom") === "Rogers") {
     showroom = q.get("showroom") as ShowroomKey;
   }
   if (!showroom) return json(400, { ok: false });
   try {
-    return json(200, { ok: true, showroom, ...(await open_slots(crm, showroom)) });
+    return json(200, { ok: true, showroom, dry_run, ...(await open_slots(crm, showroom)) });
   } catch (err) {
     console.error("[slots]", String(err));
     return json(502, { ok: false });

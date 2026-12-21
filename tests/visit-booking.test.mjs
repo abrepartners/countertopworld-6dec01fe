@@ -174,6 +174,7 @@ test('the preview site writes nothing to the CRM, from form to booking', async (
   const calls = mockCrm(t, { repSlots: { [HUNTER]: ['10:30'] } });
   const j = await (await lead.default(post('/api/lead', form))).json();
   assert.equal(j.dry_run, true);
+  assert.equal((await (await slots.default(new Request(`https://x.invalid/api/slots?t=${j.pick_token}`))).json()).dry_run, true);
   const b = await (await book.default(post('/api/book', { token: j.pick_token, start: at('10:30') }))).json();
   assert.equal(b.status, 'booked'); assert.equal(b.dry_run, true);
   await offer.default(post(`/api/offer-times?t=${j.pick_token}`, {}));
