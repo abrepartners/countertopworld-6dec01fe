@@ -2,36 +2,18 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
-import { cityPages } from '../data/cityPages';
+import { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE } from '../data/cityPages';
 import SiteFooter from '../components/SiteFooter';
 
-const REGIONS = [
-  {
-    key: 'central' as const,
-    name: 'Central Arkansas',
-    showroom: 'Served from our Bryant showroom',
-    address: '26096 Interstate 30, Bryant, AR 72022',
-    phone: '(501) 481-8117',
-    phoneHref: 'tel:+15014818117',
-  },
-  {
-    key: 'nwa' as const,
-    name: 'Northwest Arkansas',
-    showroom: 'Served from our Rogers showroom',
-    address: '1706 Commerce Dr, Rogers, AR 72756',
-    phone: '(479) 900-9119',
-    phoneHref: 'tel:+14799009119',
-  },
-];
+const REGIONS = SERVICE_REGIONS;
 
 const allCities = Object.values(cityPages);
 
 export default function ServiceAreas() {
   useEffect(() => {
     return applyPageHead({
-      title: 'Service Areas | Countertop World',
-      description:
-        'Countertop World installs granite, quartz, marble, and quartzite across Arkansas. Our Bryant showroom serves Little Rock, Conway, and Hot Springs. Our Rogers showroom serves Bentonville, Fayetteville, and Springdale.',
+      title: SERVICE_AREAS_PAGE.metaTitle,
+      description: SERVICE_AREAS_PAGE.metaDescription,
       path: '/areas',
       breadcrumbs: [
         { name: 'Home', path: '/' },
@@ -44,13 +26,16 @@ export default function ServiceAreas() {
     <div className="min-h-screen bg-obsidian antialiased">
       <nav className="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-stone-gold/10 px-6 h-14 flex items-center justify-between" aria-label="Site navigation">
         <Link to="/" className="font-display text-[16px] font-medium text-stone-gold tracking-tight no-underline">Countertop World</Link>
-        <Link to="/book" className="text-[13px] text-cool-gray hover:text-vein-white transition-colors no-underline">Book a Visit</Link>
+        <div className="flex items-center gap-6">
+          <Link to="/builders" className="hidden sm:inline text-[13px] text-cool-gray hover:text-vein-white transition-colors no-underline">Builders</Link>
+          <Link to="/book" className="text-[13px] text-cool-gray hover:text-vein-white transition-colors no-underline">Book a Visit</Link>
+        </div>
       </nav>
 
       <header className="pt-24 pb-16 px-6 text-center bg-granite border-b border-stone-gold/10">
         <span className="inline-block font-mono text-[10px] tracking-[4px] uppercase text-stone-gold bg-stone-gold/10 border border-stone-gold/20 px-3.5 py-1 rounded-[6px] mb-4">Service Areas</span>
-        <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light tracking-tight text-vein-white mb-4">Where We Work</h1>
-        <p className="text-[16px] text-cool-gray font-light max-w-[620px] mx-auto">Two showrooms, one crew, statewide reach. Our Bryant shop covers Central Arkansas and our Rogers shop covers Northwest Arkansas. Every countertop is measured, cut, and installed by our own team.</p>
+        <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light tracking-tight text-vein-white mb-4">{SERVICE_AREAS_PAGE.h1}</h1>
+        <p className="text-[16px] text-cool-gray font-light max-w-[620px] mx-auto">{SERVICE_AREAS_PAGE.intro}</p>
       </header>
 
       <main className="max-w-[900px] mx-auto px-6 py-16">
@@ -84,7 +69,7 @@ export default function ServiceAreas() {
         ))}
 
         <div className="mt-16 text-center border-t border-stone-gold/10 pt-12">
-          <p className="text-[14px] text-cool-gray font-light mb-6 max-w-[520px] mx-auto">Outside these cities? We install across the entire state of Arkansas. Tell us where you are and we will route you to the right showroom.</p>
+          <p className="text-[14px] text-cool-gray font-light mb-6 max-w-[520px] mx-auto">{SERVICE_AREAS_PAGE.outro}</p>
           <Link to="/book" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[6px] text-[14px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500 no-underline">
             Book a showroom visit <ArrowRight size={14} />
           </Link>

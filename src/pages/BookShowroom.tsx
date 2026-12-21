@@ -26,14 +26,14 @@ const CALENDARS = {
   bryant_saturday: {
     id: 'lqA2vLmq9ao8E1vPdVt0',
     title: 'Saturday · With David',
-    hours: 'Sat 9am–1pm',
+    hours: 'By appointment only',
     address: '26096 Interstate 30, Bryant, AR 72022',
   },
   rogers: {
     id: 'nr2uPqa8ofKqFcSXjhsN',
     title: 'Rogers · With David',
     hours: 'By appointment',
-    address: '1706 Commerce Dr, Rogers, AR 72756',
+    address: '1706 W Commerce Dr, Rogers, AR 72756',
   },
 } as const satisfies Record<string, CalConfig>;
 

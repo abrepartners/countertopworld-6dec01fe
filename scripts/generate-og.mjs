@@ -49,6 +49,7 @@ const pages = [
   { slug: 'stones-soapstone-onyx', title: 'Soapstone & Onyx\nCountertops', subtitle: 'Care, Cost & Design Guide', tag: 'MATERIAL GUIDE' },
   // Service pages
   { slug: 'builders', title: 'Builder & Contractor\nServices', subtitle: `${CLAIMS.turnaroundTitle} · Volume Pricing`, tag: 'TRADE PROGRAM' },
+  { slug: 'commercial-countertops', title: 'Commercial Countertop\nFabrication', subtitle: 'For Arkansas General Contractors', tag: 'COMMERCIAL' },
   { slug: 'designers', title: 'Designer & Architect\nFabrication', subtitle: 'Exotic Stone · Sasso-Lux Finishes', tag: 'TRADE PROGRAM' },
   { slug: 'book', title: 'Book a\nShowroom Visit', subtitle: 'Bryant & Rogers, Arkansas', tag: 'SCHEDULE' },
   // Blog
@@ -94,6 +95,7 @@ const pages = [
   { slug: 'areas-bentonville', title: 'Countertops in\nBentonville, AR', subtitle: '~10 min from Rogers Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-fayetteville', title: 'Countertops in\nFayetteville, AR', subtitle: '~25 min via I-49', tag: 'SERVICE AREA' },
   { slug: 'areas-springdale', title: 'Countertops in\nSpringdale, AR', subtitle: '~15 min from Rogers Showroom', tag: 'SERVICE AREA' },
+  { slug: 'areas-benton', title: 'Countertops in\nBenton, AR', subtitle: '~10 min from Bryant Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-conway', title: 'Countertops in\nConway, AR', subtitle: '~30 min from Bryant Showroom', tag: 'SERVICE AREA' },
   { slug: 'areas-hot-springs', title: 'Countertops in\nHot Springs, AR', subtitle: '~50 min from Bryant Showroom', tag: 'SERVICE AREA' },
   // Legal / compliance

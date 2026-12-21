@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
 import SmsConsent from './SmsConsent';
+import ShowroomServiceCallout from './ShowroomServiceCallout';
 import {
   ArrowLeft, ArrowRight, MapPin, Clock, Phone, Star,
   Shield, Gem, Ruler, ChevronDown,
@@ -11,7 +12,11 @@ import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import type { CityPageData } from '../data/cityPages';
+import PrivateAppointmentCallout from './PrivateAppointmentCallout';
+import SafetyCallout from './SafetyCallout';
+import WorkforceCallout from './WorkforceCallout';
 import { cityStyles } from './cityPageStyles';
+import { telHref } from '../lib/utils';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -170,7 +175,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
               <Link to="/book" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">
                 Schedule a visit <ArrowRight size={14} />
               </Link>
-              <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
+              <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[6px] text-[14px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
                 <Phone size={14} /> {data.nearestShowroom.phone}
               </a>
             </div>
@@ -199,7 +204,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone size={14} className="text-stone-gold/60 flex-shrink-0" />
-                      <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{data.nearestShowroom.phone}</a>
+                      <a href={telHref(data.nearestShowroom.phone)} className="text-[13px] text-vein-white font-medium hover:text-stone-gold transition-colors">{data.nearestShowroom.phone}</a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock size={14} className="text-stone-gold/60 flex-shrink-0" />
@@ -244,6 +249,9 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   </div>
                 </Reveal>
               ))}
+              {data.privateAppointment && <PrivateAppointmentCallout className="mt-16 md:mt-20" />}
+              {data.workforceCallout && <WorkforceCallout className="mt-16 md:mt-20" />}
+              {data.safetyCallout && <SafetyCallout className={data.workforceCallout ? 'mt-8' : 'mt-16 md:mt-20'} />}
             </div>
           </section>
         )}
@@ -274,6 +282,8 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
             </div>
           </section>
         </Reveal>
+
+        {data.centralShowroomService && <ShowroomServiceCallout />}
 
         {/* Materials */}
         <Reveal>
@@ -363,7 +373,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
               <div className="text-center mb-14">
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Get Started</p>
                 <h2 id="city-contact-heading" className="font-display text-[clamp(1.8rem,4vw,3rem)] font-light text-vein-white tracking-tight leading-tight">
-                  Get a free estimate in {data.cityName}.
+                  Book a complimentary design consultation for your {data.cityName} project.
                 </h2>
               </div>
               {formStatus === 'success' ? (
@@ -372,7 +382,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">Thank you!</h3>
                   <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We've received your inquiry and will get back to you within one business day.</p>
                   <div className="flex justify-center gap-4 flex-wrap">
-                    <a href={`tel:${data.nearestShowroom.phone.replace(/[^0-9]/g, '')}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
+                    <a href={telHref(data.nearestShowroom.phone)} className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500 no-underline">
                       <Phone size={14} /> {data.nearestShowroom.phone}
                     </a>
                   </div>
@@ -396,7 +406,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                   <SmsConsent />
                   <div className="mt-4 text-center">
                     <button type="submit" className="inline-flex items-center justify-center px-8 py-3.5 rounded-[6px] text-[14px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500">
-                      {formStatus === 'submitting' ? 'Sending...' : 'Get my free estimate'}
+                      {formStatus === 'submitting' ? 'Sending...' : 'Request my consultation'}
                     </button>
                   </div>
                   {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
@@ -436,7 +446,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
       <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <a href="#city-contact" onClick={e => { e.preventDefault(); document.getElementById('city-contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] text-[13px] tracking-wide font-medium bg-stone-gold text-obsidian border border-stone-gold hover:bg-stone-gold-light transition-all duration-500 no-underline">
-            Get a Free Estimate
+            Book a Complimentary Consultation
           </a>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import claims from '@/data/claims.json';
+import { silicaGuide, silicaGuideReleased, SILICA_GUIDE_RELEASE, SILICA_GUIDE_SOURCES } from './silicaGuide';
 export interface KnowledgePage {
   slug: string;
   title: string;
@@ -7,8 +8,16 @@ export interface KnowledgePage {
   publishDate: string;
   updatedDate?: string;
   readTime: string;
-  heroImage: string;
-  heroImageAlt: string;
+  // Optional: text-only guides (no photo) omit the hero image.
+  heroImage?: string;
+  heroImageAlt?: string;
+  // Optional fields used by reviewed safety content (silicaGuide.ts).
+  ogImage?: string;
+  noindex?: boolean;
+  draftNotice?: string;
+  safetyCallout?: boolean;
+  reviewedOn?: string;
+  sources?: { title: string; publisher: string; url: string; note?: string }[];
   excerpt: string;
   category: 'pillar' | 'cluster';
   pillarSlug?: string;
@@ -21,8 +30,8 @@ export interface KnowledgePage {
 export const knowledgePages: KnowledgePage[] = [
   {
     slug: 'stone-types-compared',
-    title: 'Stone Types Compared: Granite, Quartz, Quartzite, Marble, Porcelain, Soapstone',
-    metaTitle: 'Countertop Materials Compared (2026) | Countertop World Arkansas',
+    title: 'Types of Countertop Materials Compared: Granite, Quartz, Marble & More',
+    metaTitle: 'Types of Countertop Materials Compared (2026) | Countertop World Arkansas',
     metaDescription: 'Six countertop materials compared side by side — cost, durability, maintenance, heat resistance, and best uses. Honest breakdown from an Arkansas fabricator.',
     publishDate: '2026-05-18',
     readTime: '12 min read',
@@ -42,7 +51,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         heading: 'The six materials at a glance',
-        body: `<table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr style="border-bottom:1px solid rgba(201,169,110,0.2);"><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Material</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Type</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Cost/sqft</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Sealing</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Outdoor?</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Granite</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$40–200+</td><td style="padding:8px 12px;">Annual</td><td style="padding:8px 12px;">Yes</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Quartz</td><td style="padding:8px 12px;">Engineered</td><td style="padding:8px 12px;">$50–150</td><td style="padding:8px 12px;">Never</td><td style="padding:8px 12px;">No</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Quartzite</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$70–200+</td><td style="padding:8px 12px;">Annual</td><td style="padding:8px 12px;">Yes</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Marble</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$75–250+</td><td style="padding:8px 12px;">Frequent</td><td style="padding:8px 12px;">Limited</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Porcelain</td><td style="padding:8px 12px;">Engineered</td><td style="padding:8px 12px;">$60–150</td><td style="padding:8px 12px;">Never</td><td style="padding:8px 12px;">Yes</td></tr><tr><td style="padding:8px 12px;">Soapstone</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$70–120</td><td style="padding:8px 12px;">Oil (optional)</td><td style="padding:8px 12px;">Yes</td></tr></tbody></table>\n\nAll prices include material, fabrication, and installation in Arkansas. Actual cost depends on edge profile, cutout count, slab rarity, and project complexity. See our full <a href="/blog/countertop-cost-arkansas-2026" class="text-stone-gold hover:text-stone-gold-light transition-colors">2026 countertop cost guide</a> for detailed breakdowns.`
+        body: `<div role="region" aria-label="Countertop materials comparison table" tabindex="0" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;"><table style="width:100%;min-width:520px;border-collapse:collapse;font-size:14px;"><thead><tr style="border-bottom:1px solid rgba(201,169,110,0.2);"><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Material</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Type</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Cost/sqft</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Sealing</th><th style="text-align:left;padding:8px 12px;color:#E8E2D6;font-weight:500;">Outdoor?</th></tr></thead><tbody><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Granite</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$40–200+</td><td style="padding:8px 12px;">Annual</td><td style="padding:8px 12px;">Yes</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Quartz</td><td style="padding:8px 12px;">Engineered</td><td style="padding:8px 12px;">$50–150</td><td style="padding:8px 12px;">Never</td><td style="padding:8px 12px;">No</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Quartzite</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$70–200+</td><td style="padding:8px 12px;">Annual</td><td style="padding:8px 12px;">Yes</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Marble</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$75–250+</td><td style="padding:8px 12px;">Frequent</td><td style="padding:8px 12px;">Limited</td></tr><tr style="border-bottom:1px solid rgba(201,169,110,0.1);"><td style="padding:8px 12px;">Porcelain</td><td style="padding:8px 12px;">Engineered</td><td style="padding:8px 12px;">$60–150</td><td style="padding:8px 12px;">Never</td><td style="padding:8px 12px;">Yes</td></tr><tr><td style="padding:8px 12px;">Soapstone</td><td style="padding:8px 12px;">Natural</td><td style="padding:8px 12px;">$70–120</td><td style="padding:8px 12px;">Oil (optional)</td><td style="padding:8px 12px;">Yes</td></tr></tbody></table></div>\n\nAll prices include material, fabrication, and installation in Arkansas. Actual cost depends on edge profile, cutout count, slab rarity, and project complexity. See our full <a href="/blog/countertop-cost-arkansas-2026" class="text-stone-gold hover:text-stone-gold-light transition-colors">2026 countertop cost guide</a> for detailed breakdowns.`
       },
       {
         heading: 'Heat, stain, and scratch resistance ranked',
@@ -61,8 +70,16 @@ export const knowledgePages: KnowledgePage[] = [
         body: `The countertop market has shifted hard in the last two years. Cool gray is out. Warm tones, textured finishes, and dramatic veining are in.\n\n<strong>Granite:</strong> <a href="/blog/leathered-granite-countertops-arkansas" class="text-stone-gold hover:text-stone-gold-light transition-colors">Leathered finishes</a> are the biggest granite story in 2026. The textured surface hides fingerprints, adds visual depth, and feels different from the polished granite that dominated 2000s kitchens. Warm-toned granites with sweeping veining — nothing like the busy speckle patterns of the past.\n\n<strong>Quartz:</strong> Bold veined patterns mimicking marble and quartzite. Brands like Cambria and Caesarstone produce convincing marble alternatives without marble maintenance. Matte and honed finishes are outselling polished in our showrooms.\n\n<strong>Quartzite:</strong> The premium natural stone pick for 2026. Dramatic veining, better durability than marble, natural depth that engineered products cannot replicate. Taj Mahal and Calacatta quartzites are consistently our fastest sellers.\n\n<strong>Marble:</strong> Still the luxury standard for bathrooms and feature islands. The "imperfect patina" trend has actually increased marble adoption — more people are embracing the lived-in look rather than fighting the etch marks.\n\n<strong>Porcelain:</strong> Growing fast in the commercial and modern residential space. Large-format slabs with marble-look prints are convincing at a distance. The ultra-thin profile appeals to designers doing floating vanity designs.\n\n<strong>Soapstone:</strong> Niche but steady. Appeals to farmhouse, industrial, and heritage kitchen styles. The deep charcoal-green tones pair well with the warm-neutral trend.`
       },
       {
+        heading: 'Other countertop types: solid surface',
+        body: `Stone and engineered quartz are not the only options. <a href="/solid-surface-countertops" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Solid surface</a> is a manufactured material made from acrylic or polyester resins and mineral fillers. It is non-porous, so it never needs sealing, its color runs all the way through, seams can be made hard to see, and light scratches can usually be sanded out.\n\nThe trade-off is hardness and heat: solid surface is softer and less heat resistant than quartz or granite, so use trivets and cutting boards. It is common in medical offices, schools, reception desks, and bathroom vanities, and in homes where a uniform, repairable surface matters more than the look of natural stone. We fabricate it alongside every material in this guide.`,
+      },
+      {
         heading: 'How to choose your material',
         body: `Stop comparing spec sheets. Start with three questions.\n\n<strong>1. How do you actually use your kitchen?</strong>\nHeavy cooking with hot pans? Granite, quartzite, or soapstone. Lots of meal prep with oils and sauces? Quartz or porcelain. Baking with acidic ingredients? Avoid marble for work surfaces.\n\n<strong>2. What level of maintenance are you honest about doing?</strong>\nIf the answer is none, quartz or porcelain. If 15 minutes a year is fine, granite or quartzite. If you enjoy the ritual, soapstone. If you will commit to careful daily habits, marble.\n\n<strong>3. What do you want the kitchen to feel like in ten years?</strong>\nUnchanged and pristine? Quartz. Developing natural character? Soapstone or marble. Looking exactly like the day it was installed with minimal effort? Granite.\n\nIf you are still uncertain, that is normal. Come see the stone in person. Samples and photos cannot show you how light moves across a natural slab, how a leathered texture feels, or how the scale changes when a full slab is laid across your island. We keep over 1,000 slabs in stock across our <a href="/areas/bryant" class="text-stone-gold hover:text-stone-gold-light transition-colors">Bryant</a> and <a href="/areas/rogers" class="text-stone-gold hover:text-stone-gold-light transition-colors">Rogers</a> showrooms.`
+      },
+      {
+        heading: 'See the materials in person',
+        body: `A spec sheet only gets you so far. Granite, quartz, and quartzite are in stock at both of our Arkansas showrooms, where you can see full slabs side by side and pick the exact piece for your project. Ask about marble, porcelain, soapstone, and solid surface options for your project when you visit.\n\n<strong>Central Arkansas:</strong> our <a href="/areas/bryant" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Bryant showroom</a> on I-30 serves <a href="/areas/little-rock" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Little Rock</a>, <a href="/areas/conway" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Conway</a>, and <a href="/areas/hot-springs" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Hot Springs</a>.\n<strong>Northwest Arkansas:</strong> our <a href="/areas/rogers" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Rogers showroom</a> serves <a href="/areas/bentonville" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Bentonville</a>, <a href="/areas/fayetteville" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Fayetteville</a>, and <a href="/areas/springdale" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Springdale</a>.\n\n<a href="/book" class="text-stone-gold underline underline-offset-4 hover:text-stone-gold-light transition-colors">Book a showroom visit</a>, or call the showroom nearest you.`,
       },
     ],
     faq: [
@@ -92,6 +109,7 @@ export const knowledgePages: KnowledgePage[] = [
       { title: 'How Much Do Countertops Cost in Arkansas? (2026)', href: '/blog/countertop-cost-arkansas-2026' },
       { title: 'Leathered Granite: The Textured Finish Trend', href: '/blog/leathered-granite-countertops-arkansas' },
       { title: 'Outdoor Kitchen Countertops for Arkansas', href: '/blog/outdoor-kitchen-countertops-arkansas' },
+      { title: 'Solid Surface Countertops', href: '/solid-surface-countertops' },
       { title: 'Book a showroom visit', href: '/book' },
     ],
   },
@@ -308,7 +326,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         heading: 'Long-term durability expectations by material',
-        body: `Every material we install should last the life of the home if cared for correctly.\n\n<strong>Granite:</strong> 50+ year material. Seal annually, clean with pH-neutral products, use cutting boards. Granite installed in the 1990s still looks excellent when the sealer schedule was followed.\n\n<strong>Quartz:</strong> Properly cared-for quartz should last 20–30 years before showing meaningful wear under normal indoor kitchen use.\n\n<strong>Quartzite:</strong> Comparable to granite — 50+ years. The harder varieties are nearly maintenance-free beyond annual sealing.\n\n<strong>Marble:</strong> One of the oldest building materials in human history. Marble surfaces with proper care last indefinitely. The trade-off is that improper care shows faster on marble than any other material.\n\n<strong>Porcelain:</strong> Non-porous, UV-stable, and hard. A properly installed porcelain slab can last 25–40 years without maintenance beyond cleaning.\n\n<strong>Soapstone:</strong> Geologically one of the most chemically inert countertop materials. Soapstone from the early 1900s still exists in working condition.\n\nThe single most important habit across all materials: avoid acidic cleaners. More countertop surfaces in Arkansas have been damaged by vinegar-based "natural" cleaners than by any other single cause. If you want to <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">book a consultation</a> or have questions about a specific material, we are at Bryant (501) 481-8117 and Rogers (479) 900-9119.`
+        body: `Every material we install should last the life of the home if cared for correctly.\n\n<strong>Granite:</strong> 50+ year material. Seal annually, clean with pH-neutral products, use cutting boards. Granite installed in the 1990s still looks excellent when the sealer schedule was followed.\n\n<strong>Quartz:</strong> Properly cared-for quartz should last 20–30 years before showing meaningful wear under normal indoor kitchen use.\n\n<strong>Quartzite:</strong> Comparable to granite — 50+ years. The harder varieties need almost no maintenance beyond annual sealing.\n\n<strong>Marble:</strong> One of the oldest building materials in human history. Marble surfaces with proper care last indefinitely. The trade-off is that improper care shows faster on marble than any other material.\n\n<strong>Porcelain:</strong> Non-porous, UV-stable, and hard. A properly installed porcelain slab can last 25–40 years without maintenance beyond cleaning.\n\n<strong>Soapstone:</strong> Geologically one of the most chemically inert countertop materials. Soapstone from the early 1900s still exists in working condition.\n\nThe single most important habit across all materials: avoid acidic cleaners. More countertop surfaces in Arkansas have been damaged by vinegar-based "natural" cleaners than by any other single cause. If you want to <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">book a consultation</a> or have questions about a specific material, we are at Bryant (501) 481-8117 and Rogers (479) 900-9119.`
       }
     ],
     faq: [
@@ -326,7 +344,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         q: 'Is quartz countertop maintenance really as low as people say?',
-        a: 'Yes, quartz is genuinely low maintenance. No sealing, no special cleaners, no annual treatments. Soap and water for daily cleaning. The real limitations are heat and UV. Do not put hot pans directly on quartz, and do not install it outdoors. Within those two rules, quartz is the most care-free countertop surface we install.'
+        a: 'Yes, quartz is genuinely low maintenance. No sealing, no special cleaners, no annual treatments. Soap and water for daily cleaning. The real limitations are heat and UV. Do not put hot pans directly on quartz, and do not install it outdoors. Within those two rules, quartz is the easiest countertop surface we install to live with.'
       },
       {
         q: 'Can I repair a chip in my countertop myself?',
@@ -607,7 +625,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         heading: 'How to Make the Right Call',
-        body: 'We do not make this decision for you, but we can make it easier.\n\nCome in and look at marble slabs in person. Look at honed versus polished. Ask us to show you an etched sample so you know exactly what you are dealing with — not a description, the actual thing. Then look at the quartz options alongside it and see where you land.\n\nMost people know within twenty minutes of that conversation which direction is right for them. The ones who choose marble usually do so with conviction. The ones who choose quartz leave relieved they did not talk themselves into something they would have managed around for years.\n\nBoth are good outcomes. We are at our Bryant location at (501) 481-8117 and our Rogers location at (479) 900-9119. Or <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">book a free consultation</a> and we will pull slabs before you arrive so the visit is efficient.',
+        body: 'We do not make this decision for you, but we can make it easier.\n\nCome in and look at marble slabs in person. Look at honed versus polished. Ask us to show you an etched sample so you know exactly what you are dealing with — not a description, the actual thing. Then look at the quartz options alongside it and see where you land.\n\nMost people know within twenty minutes of that conversation which direction is right for them. The ones who choose marble usually do so with conviction. The ones who choose quartz leave relieved they did not talk themselves into something they would have managed around for years.\n\nBoth are good outcomes. We are at our Bryant location at (501) 481-8117 and our Rogers location at (479) 900-9119. Or <a href="/book" class="text-stone-gold hover:text-stone-gold-light transition-colors">book a complimentary consultation</a> and we will pull slabs before you arrive so the visit is efficient.',
       },
     ],
     faq: [
@@ -629,7 +647,7 @@ export const knowledgePages: KnowledgePage[] = [
       { title: 'Marble Slabs — Current Inventory', href: '/stones/marble' },
       { title: 'Engineered Quartz Countertops', href: '/stones/engineered-quartz' },
       { title: 'Countertop Care & Maintenance Guide', href: '/knowledge/countertop-care-maintenance' },
-      { title: 'Book a Free Consultation', href: '/book' },
+      { title: 'Book a Complimentary Consultation', href: '/book' },
     ],
   },
   {
@@ -1102,7 +1120,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         heading: 'Step-by-Step Sealing Process',
-        body: 'Sealing Granite is straightforward. The process takes about 30 minutes of actual work plus drying time.\n\n1. <strong>Clean the surface thoroughly.</strong> Use a stone-safe cleaner or a mix of warm water and a few drops of dish soap. Remove all residue, grease, and debris. The surface must be completely clean for the sealer to penetrate properly.\n2. <strong>Let the countertop dry completely.</strong> This is the step most people skip. If the stone is damp, the sealer cannot enter the pores because water is already occupying them. Wait at least 24 hours after deep cleaning, or 2 to 3 hours minimum in a well-ventilated room.\n3. <strong>Apply the sealer evenly.</strong> Use a clean, lint-free cloth or a foam applicator. Work in manageable sections — about 3 to 4 square feet at a time. Apply a thin, even coat. Do not flood the surface.\n4. <strong>Let it absorb.</strong> Follow the product instructions, but most impregnating sealers need 15 to 20 minutes of contact time. The sealer should look wet on the surface during this period.\n5. <strong>Buff off all excess.</strong> This is critical. Use a clean, dry microfiber cloth and wipe the entire surface until it is completely dry and streak-free. Any sealer left sitting on top will dry into a hazy film that is difficult to remove.\n6. <strong>Apply a second coat if needed.</strong> If your Granite is particularly porous — you will know because the first coat absorbed almost instantly — apply a second coat following the same process. Most dense Granites only need one.\n7. <strong>Wait before using the surface.</strong> Give the sealer 24 hours to fully cure before placing anything on the countertop or exposing it to water.',
+        body: 'Sealing Granite is straightforward. The process takes about 30 minutes of actual work plus drying time.\n\n1. <strong>Clean the surface thoroughly.</strong> Use a stone-safe cleaner or a mix of warm water and a few drops of dish soap. Remove all residue, grease, and debris. The surface must be completely clean for the sealer to penetrate properly.\n2. <strong>Let the countertop dry completely.</strong> This is the step most people skip. If the stone is damp, the sealer cannot enter the pores because water is already occupying them. Wait at least 24 hours after deep cleaning, or 2 to 3 hours minimum in a well-ventilated room.\n3. <strong>Apply the sealer evenly.</strong> Use a clean cloth that does not shed lint or a foam applicator. Work in manageable sections — about 3 to 4 square feet at a time. Apply a thin, even coat. Do not flood the surface.\n4. <strong>Let it absorb.</strong> Follow the product instructions, but most impregnating sealers need 15 to 20 minutes of contact time. The sealer should look wet on the surface during this period.\n5. <strong>Buff off all excess.</strong> This is critical. Use a clean, dry microfiber cloth and wipe the entire surface until it is completely dry with no streaks. Any sealer left sitting on top will dry into a hazy film that is difficult to remove.\n6. <strong>Apply a second coat if needed.</strong> If your Granite is particularly porous — you will know because the first coat absorbed almost instantly — apply a second coat following the same process. Most dense Granites only need one.\n7. <strong>Wait before using the surface.</strong> Give the sealer 24 hours to fully cure before placing anything on the countertop or exposing it to water.',
       },
       {
         heading: 'How Often to Reseal',
@@ -1128,7 +1146,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         q: 'Can I seal my Granite countertop myself?',
-        a: 'Yes. Clean the surface, let it dry completely, apply a penetrating impregnating sealer with a lint-free cloth, wait 15 to 20 minutes, and buff off all excess. The entire process takes about 30 minutes of work plus drying time. The most important step is removing all excess sealer so it does not dry into a haze.',
+        a: 'Yes. Clean the surface, let it dry completely, apply a penetrating impregnating sealer with a cloth that does not shed lint, wait 15 to 20 minutes, and buff off all excess. The entire process takes about 30 minutes of work plus drying time. The most important step is removing all excess sealer so it does not dry into a haze.',
       },
       {
         q: 'Does sealing Granite prevent etching from acidic foods?',
@@ -1387,7 +1405,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         heading: 'Design Rules for Mixing Materials',
-        body: 'Mixing materials is a strategy, not a free-for-all. These are the rules we follow when helping clients plan a two-material layout.\n\n<strong>Cap it at two materials.</strong> Two materials create contrast. Three create confusion. We rarely recommend more than two in a single room. If you want variety, change the finish or edge profile — not the stone.\n\n<strong>Stay in the same color family.</strong> Your two materials do not need to match exactly, but they need to share a color palette. Warm with warm. Cool with cool. A blue-gray Quartzite island next to a cream Granite perimeter fights itself. A white Quartzite island next to a gray Quartz perimeter does not.\n\n<strong>Vary by zone, not randomly.</strong> Assign each material to a defined area. Island gets one. Perimeter gets the other. Do not alternate materials on different stretches of the same run. That reads as indecisive, not intentional.\n\n<strong>Let one material lead.</strong> One surface should be the focal point. Usually that is the island. The perimeter plays a supporting role — quieter pattern, simpler profile. If both materials compete for attention, neither wins.\n\n<strong>Keep edge profiles consistent or deliberately different.</strong> Matching edge profiles across two materials unifies the space. Contrasting edges — say, a mitered waterfall on the island and a simple eased edge on the perimeter — reinforces the zone separation. Just be intentional about it.',
+        body: 'Mixing materials is a strategy, not anything goes. These are the rules we follow when helping clients plan a two-material layout.\n\n<strong>Cap it at two materials.</strong> Two materials create contrast. Three create confusion. We rarely recommend more than two in a single room. If you want variety, change the finish or edge profile — not the stone.\n\n<strong>Stay in the same color family.</strong> Your two materials do not need to match exactly, but they need to share a color palette. Warm with warm. Cool with cool. A blue-gray Quartzite island next to a cream Granite perimeter fights itself. A white Quartzite island next to a gray Quartz perimeter does not.\n\n<strong>Vary by zone, not randomly.</strong> Assign each material to a defined area. Island gets one. Perimeter gets the other. Do not alternate materials on different stretches of the same run. That reads as indecisive, not intentional.\n\n<strong>Let one material lead.</strong> One surface should be the focal point. Usually that is the island. The perimeter plays a supporting role — quieter pattern, simpler profile. If both materials compete for attention, neither wins.\n\n<strong>Keep edge profiles consistent or deliberately different.</strong> Matching edge profiles across two materials unifies the space. Contrasting edges — say, a mitered waterfall on the island and a simple eased edge on the perimeter — reinforces the zone separation. Just be intentional about it.',
       },
       {
         heading: 'How Mixing Materials Affects Cost',
@@ -1717,6 +1735,17 @@ export const knowledgePages: KnowledgePage[] = [
       { title: 'What Countertops Cost in Arkansas (2026)', href: '/blog/countertop-cost-arkansas-2026' },
       { title: 'Schedule a Consultation', href: '/book' },
     ],
+  },
+  // Phase 4 safety guide. Ships as a noindex draft until its release gate
+  // (src/data/silicaGuide.ts) is passed by people who reviewed the sources.
+  {
+    ...silicaGuide,
+    ogImage: 'https://countertopworldar.com/og/knowledge.png',
+    noindex: !silicaGuideReleased(),
+    draftNotice: silicaGuideReleased() ? undefined : 'Draft for review: the sources and safety content on this page have not yet been verified for publication.',
+    reviewedOn: silicaGuideReleased() ? SILICA_GUIDE_RELEASE.reviewedOn : undefined,
+    sources: SILICA_GUIDE_SOURCES,
+    safetyCallout: true,
   },
 ];
 

@@ -58,9 +58,32 @@ export interface StonePageData {
     highlight: string;
   };
   faq: FAQItem[];
+  // Always-visible section below the tabs: where to see the material in
+  // Arkansas and related builder/commercial pages. Paragraphs support inline
+  // links written as [label](/path).
+  local?: { heading: string; paragraphs: string[] };
 }
 
 /* ── Sub-components (Mythic Dark) ─────────────────── */
+
+// Render [label](/path) inline links as router Links.
+function InlineLinks({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} to={m[2]} className="text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors">
+        {m[1]}
+      </Link>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 function FAQAccordion({ items }: { items: FAQItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -193,6 +216,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
     });
 
     // Inject FAQ structured data for AEO/SEO
+    document.getElementById('faq-schema-ssr')?.remove();
     const existingScript = document.getElementById('faq-schema');
     if (existingScript) existingScript.remove();
     const script = document.createElement('script');
@@ -390,9 +414,18 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
         </div>
       </main>
 
+      {data.local && (
+        <section aria-labelledby="stone-local-heading" className="max-w-[900px] mx-auto px-6 pb-16">
+          <h2 id="stone-local-heading" className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">{data.local.heading}</h2>
+          {data.local.paragraphs.map((p, i) => (
+            <p key={i} className="text-[15px] text-cool-gray font-light leading-relaxed mb-4 last:mb-0"><InlineLinks text={p} /></p>
+          ))}
+        </section>
+      )}
+
       {/* CTA */}
       <section className="bg-granite text-vein-white py-16 px-6 text-center border-t border-stone-gold/15">
-        <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-light mb-3">Get a free quote for {data.stoneInterest.toLowerCase()}</h2>
+        <h2 className="font-display text-[clamp(1.5rem,3vw,2rem)] font-light mb-3">Get a quote for {data.stoneInterest.toLowerCase()}</h2>
         <p className="text-cool-gray text-[15px] mb-8 font-light">Tell us about your project and we'll get back to you within one business day.</p>
         <div className="flex justify-center gap-6 flex-wrap mb-8">
           <a href="tel:+15014818117" className="bg-stone-gold/5 border border-stone-gold/15 rounded-[12px] px-7 py-5 text-vein-white no-underline hover:bg-stone-gold/10 transition-colors">
@@ -406,7 +439,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
         </div>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/#contact" className="inline-flex items-center px-8 py-3.5 rounded-[6px] bg-stone-gold text-obsidian text-[14px] font-semibold tracking-wide hover:bg-stone-gold-light transition-colors no-underline">
-            Request Free Quote
+            Request a Quote
           </Link>
           <Link to="/book" className="inline-flex items-center px-8 py-3.5 rounded-[6px] border border-stone-gold/30 text-vein-white text-[14px] font-medium tracking-wide hover:border-stone-gold hover:bg-stone-gold/5 transition-colors no-underline">
             Book a showroom visit
