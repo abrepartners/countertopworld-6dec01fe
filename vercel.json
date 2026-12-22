@@ -152,6 +152,21 @@
       "permanent": true
     },
     {
+      "source": "/contact-us",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
       "source": "/quote",
       "destination": "/book",
       "permanent": true
