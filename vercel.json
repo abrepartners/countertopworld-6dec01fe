@@ -152,6 +152,16 @@
       "permanent": true
     },
     {
+      "source": "/quote",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/quote/",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
       "source": "/the-best-countertop-materials-for-outdoor-spaces",
       "destination": "/blog/outdoor-kitchen-countertops-arkansas",
       "permanent": true
