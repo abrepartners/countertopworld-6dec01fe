@@ -153,6 +153,13 @@
     <!-- Meta Pixel + Google Ads — deferred to unblock first paint -->
     <script>
     function cwLoadTracking(){
+      // Previews and local copies send nothing to Meta or Google, so testing
+      // never counts as a visit or a lead. Events stay readable in dataLayer.
+      if(!/(^|\.)countertopworldar\.com$/.test(location.hostname)){
+        window.dataLayer=window.dataLayer||[];
+        window.gtag=function(){dataLayer.push(arguments);};
+        return;
+      }
       // Meta Pixel
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
