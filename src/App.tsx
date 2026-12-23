@@ -25,6 +25,7 @@ const QuartzitePage = lazy(() => import('./pages/Quartzite'));
 const PorcelainPage = lazy(() => import('./pages/Porcelain'));
 const SoapstoneOnyxPage = lazy(() => import('./pages/SoapstoneOnyx'));
 const BookShowroom = lazy(() => import('./pages/BookShowroom'));
+const NwaLandingPage = lazy(() => import('./pages/NwaLanding'));
 const BuildersPage = lazy(() => import('./pages/Builders'));
 const DesignersPage = lazy(() => import('./pages/Designers'));
 const Blog = lazy(() => import('./pages/Blog'));
@@ -815,6 +816,7 @@ export default function App() {
       <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/book" element={<BookShowroom />} />
+      <Route path="/nwa-countertops" element={<NwaLandingPage />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/knowledge" element={<KnowledgeCenter />} />
