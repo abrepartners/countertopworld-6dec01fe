@@ -40,7 +40,7 @@ const SHOWROOMS = {
     name: "Bryant Showroom — Central Arkansas",
     address: "26096 Interstate 30, Bryant, AR 72022",
     phone: "(501) 481-8117",
-    hours: "Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only",
+    hours: "Mon–Fri 8am–5pm · Saturday by appointment only",
     mapQuery: "Countertop+World,26096+Interstate+30,Bryant,AR+72022",
   },
   rogers: {
@@ -255,7 +255,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "What are your Bryant showroom hours?",
-        a: "Monday through Friday, 8am–5pm. Saturday 9 to 1, luxury appointments only, not walk-in hours. Walk-ins are welcome on weekdays, but scheduling a visit ensures a team member is available to walk you through options. For a Saturday, request an appointment through the form on this page or call (501) 481-8117, and our team will confirm a time.",
+        a: "Monday through Friday, 8am–5pm. Saturdays are by appointment only, not walk-in hours. Walk-ins are welcome on weekdays, but scheduling a visit ensures a team member is available to walk you through options. For a Saturday, request an appointment through the form on this page or call (501) 481-8117, and our team will confirm a time.",
       },
       {
         q: "Can I walk the slab yard and pick my exact slab?",
@@ -332,7 +332,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Can I come in on a Saturday?",
-        a: "Yes, by appointment. Saturdays at the Bryant showroom are 9 to 1, luxury appointments only, not walk-in hours, so ask for a Saturday through the form on this page and we will confirm a time. On weekdays we are open 8am to 5pm.",
+        a: "Yes, by appointment. Saturdays at the Bryant showroom are not walk-in hours, so ask for a Saturday through the form on this page and we will confirm a time. On weekdays we are open 8am to 5pm.",
       },
     ],
   },
