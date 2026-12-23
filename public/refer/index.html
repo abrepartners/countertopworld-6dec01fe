@@ -17,6 +17,14 @@
 <meta name="theme-color" content="#0D0D0D">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5L66NMQCCW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5L66NMQCCW');</script>
+<script>
+// Counts phone link taps in Analytics. Same event as src/lib/tracking.ts.
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
+  if(!a||!window.gtag) return;
+  window.gtag('event','call_link_click',{showroom:({'+15014818117':'bryant','+14799009119':'rogers'})[a.getAttribute('href').slice(4)]||'other'});
+},true);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
