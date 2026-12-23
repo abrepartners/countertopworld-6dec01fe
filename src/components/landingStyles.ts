@@ -22,7 +22,7 @@ export const landingStyles = {
   // fit the first step, so people scroll the page and not a box inside it.
   calendarCard: 'lg:col-start-2 lg:row-start-1 lg:row-span-2 self-start scroll-mt-20 rounded-[12px] overflow-hidden border border-stone-gold/20 bg-granite',
   calendarHead: 'px-6 py-5 border-b border-stone-gold/15',
-  calendarFrame: 'block w-full h-[1300px] sm:h-[1220px] border-0 bg-white',
+  calendarFrame: 'block w-full h-[1460px] sm:h-[1340px] border-0 bg-white',
   showroomPhotos: 'min-w-0 grid gap-5 content-start',
   photo: 'block w-full h-auto aspect-[3/2] object-cover rounded-[12px] bg-granite',
   photoSizes: '(min-width: 1320px) 656px, (min-width: 1024px) calc(100vw - 664px), calc(100vw - 48px)',
