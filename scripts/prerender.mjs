@@ -994,3 +994,25 @@ for (const route of routes) {
 }
 
 console.log(`Prerendered ${count} routes.`);
+
+// Homepage: the same shell, with the page's own text inside it. 404.html is what
+// Vercel serves, with status 404, for any address that has no page.
+const { renderAppPages } = await import('./render-app-pages.mjs');
+const appPages = await renderAppPages(DIST);
+const fillRoot = (html, body) => {
+  if (!/<div id="root">\s*<\/div>/.test(html)) throw new Error('prerender: empty #root not found in the shell');
+  return html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${body}</div>`);
+};
+writeFileSync(join(DIST, 'index.html'), fillRoot(template, appPages.home).replace(
+  '</head>',
+  // Sections fade in with JavaScript. Show them when it is off.
+  '    <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>\n  </head>',
+));
+writeFileSync(join(DIST, '404.html'), fillRoot(template, appPages.notFound)
+  .replace(/<title>[^<]*<\/title>/, '<title>Page not found | Countertop World</title>')
+  .replace(/\s*<link rel="canonical"[^>]*>/, '')
+  .replace(/\s*<meta property="og:url"[^>]*>/, '')
+  .replace(/\s*<link rel="preload" as="image" href="\/video\/cw-hero-poster\.webp"[^>]*>/, '')
+  // NotFound in App.tsx removes this id before adding its own copy.
+  .replace('</head>', '    <meta name="robots" content="noindex, follow" id="not-found-robots-ssr">\n  </head>'));
+console.log('Wrote the homepage text and 404.html.');

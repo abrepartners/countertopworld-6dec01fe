@@ -757,7 +757,8 @@ function Credentials() {
   );
 }
 
-function HomePage() {
+// Exported so scripts/render-app-pages.mjs can write its text into the page code.
+export function HomePage() {
   useEffect(() => {
     // Reset the dynamic head to homepage defaults when returning from a stone page.
     return applyPageHead({
@@ -781,7 +782,21 @@ function HomePage() {
 }
 
 /* ── 404 PAGE ── */
-function NotFound() {
+const NOT_FOUND_TITLE = 'Page not found | Countertop World';
+
+// Unknown addresses are served dist/404.html (status 404, noindex). This keeps
+// the same title and noindex when a visitor reaches one by an in-app link.
+export function NotFound() {
+  useEffect(() => {
+    const title = document.title;
+    document.title = NOT_FOUND_TITLE;
+    document.getElementById('not-found-robots-ssr')?.remove();
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, follow';
+    document.head.appendChild(robots);
+    return () => { robots.remove(); document.title = title; };
+  }, []);
   return (
     <div className="min-h-screen bg-obsidian antialiased flex flex-col items-center justify-center px-6 text-center">
       <MarbleVeins />

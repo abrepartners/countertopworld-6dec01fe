@@ -630,10 +630,6 @@
     {
       "source": "/refer",
       "destination": "/refer/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }
