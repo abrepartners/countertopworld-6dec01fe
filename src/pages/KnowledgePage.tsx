@@ -21,7 +21,7 @@ function PageFAQ({ items }: { items: { q: string; a: string }[] }) {
             <ChevronDown size={16} className={`text-stone-gold/50 flex-shrink-0 transition-transform duration-300 ${open === i ? 'rotate-180' : ''}`} />
           </button>
           <div className={`overflow-hidden transition-all duration-300 ${open === i ? 'max-h-[500px] pb-5' : 'max-h-0'}`}>
-            <p className="text-[14px] text-cool-gray font-light leading-relaxed">{item.a}</p>
+            <p className="text-[14px] text-cool-gray font-light leading-relaxed" dangerouslySetInnerHTML={{ __html: item.a }} />
           </div>
         </div>
       ))}

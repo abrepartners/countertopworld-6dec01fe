@@ -101,6 +101,7 @@ for (const p of paths) {
     if (p.startsWith('/knowledge/')) {
       const words = root.replace(/<footer[\s\S]*$/, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
       if (words < 300) problems.push(`${p}: static body has only ${words} words`);
+      if (/&lt;\/?[a-z]/.test(root)) problems.push(`${p}: HTML code shows as text on the page`);
       if (!/>Related guides</.test(root)) problems.push(`${p}: no static related links`);
     }
     for (const href of hrefs) {
