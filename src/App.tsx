@@ -796,7 +796,14 @@ function NotFound() {
 }
 
 /* ── APP ROUTER ── */
+// Knowledge pages arrive with their full content already in the HTML
+// (scripts/prerender.mjs). Keep it on screen while the page code loads, instead
+// of blinking to the spinner.
+const firstPath = window.location.pathname;
+const firstHtml = /^\/knowledge(\/|$)/.test(firstPath) ? document.getElementById('root')?.innerHTML : '';
+
 function PageLoader() {
+  if (firstHtml && window.location.pathname === firstPath) return <div dangerouslySetInnerHTML={{ __html: firstHtml }} />;
   return <div className="min-h-screen bg-obsidian flex items-center justify-center"><div className="w-6 h-6 border-2 border-stone-gold/30 border-t-stone-gold rounded-full animate-spin" /></div>;
 }
 

@@ -6,9 +6,10 @@
 
 import fs__claims from 'node:fs';
 const CLAIMS = JSON.parse(fs__claims.readFileSync(new URL('../src/data/claims.json', import.meta.url)));
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'fs';
 import { dirname, join } from 'path';
-import { transform } from 'esbuild';
+import { build, transform } from 'esbuild';
+import { pathToFileURL } from 'node:url';
 
 // Same rule as telHref() in src/lib/utils.ts: displayed US number -> +1XXXXXXXXXX.
 const e164 = (phone) => { const d = phone.replace(/[^0-9]/g, ''); return `+1${d.length === 11 && d.startsWith('1') ? d.slice(1) : d}`; };
@@ -42,6 +43,36 @@ const { WORKFORCE_LINKS } = await loadTsModule('src', 'data', 'workforce.ts');
 const { CENTRAL_SHOWROOM_SERVICE } = await loadTsModule('src', 'data', 'cityPages.ts');
 const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
+
+// Knowledge Center: render the real React pages to HTML, so the text and links
+// that crawlers read without JavaScript cannot drift from the page visitors see.
+const knowledgeBundlePath = join(DIST, '.knowledge-render.mjs');
+const knowledgeBundle = await build({
+  stdin: {
+    contents: `import { createElement as h } from 'react';
+      import { renderToString } from 'react-dom/server';
+      import { MemoryRouter, Routes, Route } from 'react-router-dom';
+      import KnowledgeCenter from './src/pages/KnowledgeCenter';
+      import KnowledgePage from './src/pages/KnowledgePage';
+      export { knowledgePages } from './src/data/knowledgePages';
+      export const renderKnowledge = (path) => renderToString(
+        h(MemoryRouter, { initialEntries: [path] }, h(Routes, null,
+          h(Route, { path: '/knowledge', element: h(KnowledgeCenter) }),
+          h(Route, { path: '/knowledge/:slug', element: h(KnowledgePage) }))));`,
+    resolveDir: join(import.meta.dirname, '..'), loader: 'tsx',
+  },
+  bundle: true, platform: 'node', format: 'esm', write: false, jsx: 'automatic',
+  external: ['react', 'react-dom', 'react-router-dom', 'lucide-react'],
+});
+writeFileSync(knowledgeBundlePath, knowledgeBundle.outputFiles[0].text);
+let knowledgePages, renderKnowledge;
+try {
+  ({ knowledgePages, renderKnowledge } = await import(pathToFileURL(knowledgeBundlePath).href));
+} finally {
+  unlinkSync(knowledgeBundlePath);
+}
+// The silica guide keeps its own static body and release gate (silicaBodyHtml).
+const KNOWLEDGE_PATHS = new Set(['/knowledge', ...knowledgePages.map((p) => `/knowledge/${p.slug}`).filter((p) => p !== SILICA_GUIDE_PATH)]);
 
 const routes = [
   // Material pages — head comes from src/data/stonePages.ts, the same
@@ -903,6 +934,11 @@ function render(route) {
     const robots = SILICA_RELEASED ? '' : '    <meta name="robots" content="noindex, follow" id="knowledge-robots-ssr">\n';
     html = html.replace('</head>', `${robots}    <script type="application/ld+json" id="knowledge-schema-ssr">${JSON.stringify(schema)}</script>\n  </head>`);
     html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${silicaBodyHtml()}\n    </div>`);
+  }
+
+  if (KNOWLEDGE_PATHS.has(route.path)) {
+    // Function replacement: guide text contains "$" prices.
+    html = html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${renderKnowledge(route.path)}</div>`);
   }
 
   const sp = SERVICE_PAGES[route.path];
