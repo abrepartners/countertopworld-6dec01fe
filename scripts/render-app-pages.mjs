@@ -26,6 +26,9 @@ export async function renderAppPages(dist) {
     // The other pages load on demand and are not rendered here.
     external: ['./pages/*'],
     loader: { '.css': 'empty' },
+    // App.tsx may read the address when it loads. There is no browser here, so
+    // give it the homepage's.
+    banner: { js: "globalThis.window ??= { location: { pathname: '/' } };" },
   });
   const file = join(dist, '.app-render.mjs');
   writeFileSync(file, bundle.outputFiles[0].text);
@@ -33,6 +36,7 @@ export async function renderAppPages(dist) {
     const { home, notFound } = await import(pathToFileURL(file).href);
     return { home, notFound };
   } finally {
+    delete globalThis.window;
     unlinkSync(file);
   }
 }
