@@ -35,9 +35,9 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
 // In Google Analytics a booking is one key event, `showroom_schedule`. It does
 // not also send `generate_lead` (that is for sent forms), or one booking would
 // count as two leads. Total website leads = generate_lead + showroom_schedule.
-// The old Google Ads call here (send_to 'AW-6873435929/booking') is gone: that
-// number is the Ads account number, and Ads recorded 0 bookings from it. Ads
-// should import `showroom_schedule` from Analytics instead, so do not add both.
+// The old Google Ads call here is gone: it used the Ads account number, not the
+// Google tag (AW-581349491, loaded in index.html), so Ads recorded 0 bookings.
+// Ads should import `showroom_schedule` from Analytics, so do not add both.
 export function trackBookingComplete(showroom: 'bryant' | 'rogers') {
   if (typeof window === 'undefined') return;
 
