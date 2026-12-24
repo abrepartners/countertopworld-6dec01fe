@@ -31,7 +31,14 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
 // event. Schedule is kept as a secondary breadcrumb, now fired at the honest
 // moment (booking completed, not page load), so the legacy ad set optimizing
 // to SCHEDULE also starts receiving real signal until it is migrated to LEAD.
-export function trackBookingComplete() {
+//
+// In Google Analytics a booking is one key event, `showroom_schedule`. It does
+// not also send `generate_lead` (that is for sent forms), or one booking would
+// count as two leads. Total website leads = generate_lead + showroom_schedule.
+// The old Google Ads call here is gone: it used the Ads account number, not the
+// Google tag (AW-581349491, loaded in index.html), so Ads recorded 0 bookings.
+// Ads should import `showroom_schedule` from Analytics, so do not add both.
+export function trackBookingComplete(showroom: 'bryant' | 'rogers') {
   if (typeof window === 'undefined') return;
 
   if (window.fbq) {
@@ -40,11 +47,27 @@ export function trackBookingComplete() {
   }
 
   if (window.gtag) {
-    window.gtag('event', 'generate_lead', { value: 0, currency: 'USD' });
-    window.gtag('event', 'conversion', {
-      send_to: 'AW-6873435929/booking',
-    });
+    window.gtag('event', 'showroom_schedule', { showroom });
   }
+}
+
+const PHONE_SHOWROOM: Record<string, string> = {
+  '+15014818117': 'bryant',
+  '+14799009119': 'rogers',
+};
+
+// Counts taps on any phone link, on every page, as `call_link_click`. A tap is
+// interest, not a lead, so it never sends generate_lead. The name uses
+// underscores because Analytics event names do not allow hyphens.
+// /refer and /teams are static pages and carry their own copy of this.
+export function trackPhoneTaps() {
+  if (typeof document === 'undefined') return;
+  document.addEventListener('click', (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="tel:"]') : null;
+    if (!link || !window.gtag) return;
+    const number = link.getAttribute('href')!.slice(4);
+    window.gtag('event', 'call_link_click', { showroom: PHONE_SHOWROOM[number] ?? 'other' });
+  }, true);
 }
 
 export function trackViewContent(contentName?: string) {
