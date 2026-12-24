@@ -115,6 +115,16 @@ for (const city of Object.values(cityPages)) {
 for (const [t, ps] of titles) if (ps.length > 1) problems.push(`duplicate <title> "${t}" on ${ps.join(', ')}`);
 for (const [d, ps] of descs) if (ps.length > 1) problems.push(`duplicate description on ${ps.join(', ')}`);
 
+// The homepage ships its own text, and wrong addresses get a noindex 404 page.
+{
+  const home = readFileSync(join(DIST, 'index.html'), 'utf-8');
+  const text = home.slice(home.indexOf('<div id="root">'), home.indexOf('<noscript><nav')).replace(/<[^>]+>/g, ' ');
+  if (text.split(/\s+/).length < 600) problems.push('/: homepage text is missing from the page code');
+  const missing = existsSync(join(DIST, '404.html')) ? readFileSync(join(DIST, '404.html'), 'utf-8') : '';
+  if (!/<meta name="robots" content="noindex/.test(missing)) problems.push('404.html: missing or not noindex');
+  if ((vercel.rewrites || []).some((r) => r.source === '/(.*)')) problems.push('vercel.json: a catch-all rewrite hides the 404 page');
+}
+
 if (problems.length) {
   console.error(`check-seo: ${problems.length} problem(s)\n` + problems.map((x) => '  - ' + x).join('\n'));
   process.exit(1);
