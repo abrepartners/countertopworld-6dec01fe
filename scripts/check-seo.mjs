@@ -8,10 +8,11 @@
 //   - the URL is not the source of a vercel.json redirect
 // Across all pages: titles and descriptions are unique.
 // Every city page has a geo.placename starting with its city name.
-// Also: /areas/*, /stones/*, /builders, /areas, /commercial-countertops and the
-// /solid-surface-countertops and the silica guide (once released) ship real body
-// content (non-empty #root) and every internal <a href> in that static HTML
-// points at a sitemap URL, a known redirect-free path, or a tel:/# link.
+// Also: /areas/*, /stones/*, /knowledge and its guides, /builders, /areas,
+// /commercial-countertops and /solid-surface-countertops ship real body content
+// (non-empty #root) and every internal <a href> in that static HTML points at a
+// sitemap URL, a known redirect-free path, or a tel:/# link. /knowledge links to
+// every guide in the sitemap, and every guide has its text and related links.
 // Exits 1 with a list of problems; read-only, writes nothing.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -85,15 +86,24 @@ for (const p of paths) {
   if (desc) descs.set(desc, [...(descs.get(desc) || []), p]);
   if ((html.match(/<meta name="robots"[^>]*noindex/gi) || []).length) problems.push(`${p}: noindex on a sitemap URL`);
 
-  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p === '/solid-surface-countertops' || p === '/knowledge/silica-silicosis-countertop-fabrication' || p.startsWith('/areas/') || p.startsWith('/stones/');
+  const mustHaveBody = p === '/areas' || p === '/builders' || p === '/commercial-countertops' || p === '/solid-surface-countertops' || p === '/knowledge' || p.startsWith('/knowledge/') || p.startsWith('/areas/') || p.startsWith('/stones/');
   if (mustHaveBody) {
     // #root content up to the crawler <noscript> nav (or </body>).
     const start = html.indexOf('<div id="root">');
     const endNs = html.indexOf('<noscript><nav', start);
     const root = start < 0 ? '' : html.slice(start + 15, endNs > 0 ? endNs : html.indexOf('</body>'));
     if (!root || !/<h1[\s>]/.test(root)) problems.push(`${p}: no static <h1> body for non-JS crawlers`);
-    for (const m of (root || '').matchAll(/<a href="([^"]+)"/g)) {
-      const href = m[1];
+    const hrefs = [...root.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/g)].map((m) => m[1]);
+    if (p === '/knowledge') {
+      // The hub is the only page that links to every guide.
+      for (const g of paths) if (g.startsWith('/knowledge/') && !hrefs.includes(g)) problems.push(`/knowledge: no static link to ${g}`);
+    }
+    if (p.startsWith('/knowledge/')) {
+      const words = root.replace(/<footer[\s\S]*$/, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
+      if (words < 300) problems.push(`${p}: static body has only ${words} words`);
+      if (!/>Related guides</.test(root)) problems.push(`${p}: no static related links`);
+    }
+    for (const href of hrefs) {
       if (/^(tel:|mailto:|https?:|#)/.test(href)) continue;
       const clean = href.split('#')[0] || '/';
       if (redirectSources.has(clean)) problems.push(`${p}: static link to redirecting path ${href}`);

@@ -121,7 +121,7 @@ export default function KnowledgePage() {
           </div>
           <h1 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-light tracking-tight leading-tight text-vein-white mb-6">{page.title}</h1>
           <div className="flex items-center justify-center gap-4 text-[12px] text-cool-gray/60">
-            <span className="flex items-center gap-1.5"><Calendar size={13} /> {new Date(page.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+            <span className="flex items-center gap-1.5"><Calendar size={13} /> {new Date(page.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
             <span className="text-stone-gold/20">·</span>
             <span className="flex items-center gap-1.5"><Clock size={13} /> {page.readTime}</span>
           </div>

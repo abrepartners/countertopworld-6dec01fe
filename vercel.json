@@ -620,6 +620,96 @@
       "source": "/wp-content/uploads/2024/05/Quartzite-Care-1.pdf",
       "destination": "/knowledge/countertop-care-maintenance",
       "permanent": true
+    },
+    {
+      "source": "/mixing-and-matching-countertop-materials",
+      "destination": "/knowledge/mixing-countertop-materials",
+      "permanent": true
+    },
+    {
+      "source": "/mixing-and-matching-countertop-materials/",
+      "destination": "/knowledge/mixing-countertop-materials",
+      "permanent": true
+    },
+    {
+      "source": "/vadara-quartz-where-nature-meets-luxury",
+      "destination": "/stones/engineered-quartz",
+      "permanent": true
+    },
+    {
+      "source": "/vadara-quartz-where-nature-meets-luxury/",
+      "destination": "/stones/engineered-quartz",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-the-best-material-for-kitchen-countertops",
+      "destination": "/knowledge/best-countertop-material-for-kitchens",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-the-best-material-for-kitchen-countertops/",
+      "destination": "/knowledge/best-countertop-material-for-kitchens",
+      "permanent": true
+    },
+    {
+      "source": "/exploring-the-journey-of-natural-stone-countertops",
+      "destination": "/knowledge/countertop-fabrication-process",
+      "permanent": true
+    },
+    {
+      "source": "/exploring-the-journey-of-natural-stone-countertops/",
+      "destination": "/knowledge/countertop-fabrication-process",
+      "permanent": true
+    },
+    {
+      "source": "/the-epic-journey-of-your-granite-countertop",
+      "destination": "/knowledge/countertop-fabrication-process",
+      "permanent": true
+    },
+    {
+      "source": "/the-epic-journey-of-your-granite-countertop/",
+      "destination": "/knowledge/countertop-fabrication-process",
+      "permanent": true
+    },
+    {
+      "source": "/how-your-countertop-choice-reflects-your-personal-design-philosophy",
+      "destination": "/knowledge/countertop-design-selection",
+      "permanent": true
+    },
+    {
+      "source": "/how-your-countertop-choice-reflects-your-personal-design-philosophy/",
+      "destination": "/knowledge/countertop-design-selection",
+      "permanent": true
+    },
+    {
+      "source": "/ay-magazines-ask-an-expert-features-countertop-world",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ay-magazines-ask-an-expert-features-countertop-world/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/phone",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/phone/",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/in-home-consultation",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
+      "source": "/in-home-consultation/",
+      "destination": "/book",
+      "permanent": true
     }
   ],
   "rewrites": [
