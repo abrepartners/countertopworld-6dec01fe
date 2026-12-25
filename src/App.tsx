@@ -25,6 +25,7 @@ const QuartzitePage = lazy(() => import('./pages/Quartzite'));
 const PorcelainPage = lazy(() => import('./pages/Porcelain'));
 const SoapstoneOnyxPage = lazy(() => import('./pages/SoapstoneOnyx'));
 const BookShowroom = lazy(() => import('./pages/BookShowroom'));
+const NwaLandingPage = lazy(() => import('./pages/NwaLanding'));
 const BuildersPage = lazy(() => import('./pages/Builders'));
 const DesignersPage = lazy(() => import('./pages/Designers'));
 const Blog = lazy(() => import('./pages/Blog'));
@@ -526,7 +527,7 @@ function Visit() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
     { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
-    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday by appointment only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
   ];
   return (
     <section className="bg-obsidian">
@@ -815,6 +816,7 @@ export default function App() {
       <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/book" element={<BookShowroom />} />
+      <Route path="/nwa-countertops" element={<NwaLandingPage />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/knowledge" element={<KnowledgeCenter />} />

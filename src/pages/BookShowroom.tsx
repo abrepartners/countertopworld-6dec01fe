@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SiteFooter from '../components/SiteFooter';
 import { ArrowLeft, MapPin, Clock } from 'lucide-react';
@@ -44,6 +44,10 @@ export default function BookShowroom() {
   const [location, setLocation] = useState<Location>('bryant');
   const bryantSub: BryantSub = 'bryant_weekday'; // Saturday option removed 2026-08-27 per Thomas
 
+  // The booking listener below is set up once, so it reads the open tab here.
+  const locationRef = useRef<Location>(location);
+  useEffect(() => { locationRef.current = location; }, [location]);
+
   useEffect(() => {
     // Fire the pixel Lead (+ Schedule breadcrumb) only when a booking is
     // actually completed inside the GHL calendar iframe. The widget posts
@@ -65,7 +69,7 @@ export default function BookShowroom() {
         return;
       }
       leadFired = true;
-      trackBookingComplete();
+      trackBookingComplete(locationRef.current);
     };
     window.addEventListener('message', onWidgetMessage);
 

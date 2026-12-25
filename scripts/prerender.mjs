@@ -26,6 +26,9 @@ async function loadTsModule(...pathFromRoot) {
 
 const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = await loadTsModule('src', 'data', 'cityPages.ts');
 const { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES, HERO_PHOTO_CAPTION, getHeroPhotos } = await loadTsModule('src', 'data', 'cityPhotos.ts');
+const { getLandingPages } = await loadTsModule('src', 'data', 'landingPages.ts');
+const LANDING_PAGES = Object.values(getLandingPages(CLAIMS));
+const { landingStyles } = await loadTsModule('src', 'components', 'landingStyles.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
 const { stonePages } = await loadTsModule('src', 'data', 'stonePages.ts');
@@ -334,6 +337,8 @@ const routes = [
     description: city.metaDescription,
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Service Areas', path: '/areas' }, { name: city.cityName, path: `/areas/${city.slug}` }],
   })),
+  // Ad landing pages (noindex, not in the sitemap; see src/data/landingPages.ts).
+  ...LANDING_PAGES.map((page) => ({ path: page.path, title: page.metaTitle, description: page.metaDescription })),
   // Legal / compliance
   {
     path: '/privacy-policy',
@@ -532,6 +537,24 @@ function cityBodyHtml(city) {
   parts.push('</div>');
   parts.push('</div>');
   return parts.join('\n      ');
+}
+
+// Static first paint of an ad landing page (AdLandingLayout.tsx). The calendar
+// needs JS, so its card is an empty box of the same size and nothing jumps.
+function landingBodyHtml(page) {
+  const l = landingStyles;
+  const tel = e164(page.showroom.phone);
+  const check = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-stone-gold mt-0.5 shrink-0"><path d="M20 6 9 17l-5-5"/></svg>`;
+  return [
+    `<div class="${l.shell}"><header class="${l.header}"><div class="${l.headerInner}"><a href="/" class="${l.logo}">Countertop World</a><a href="tel:${tel}" class="${l.headerPhone}">${ICON_PHONE} ${esc(page.showroom.phone)}</a></div></header>`,
+    `<section class="${l.heroSection}"><div class="${l.heroGrid}"><div class="${l.heroText}"><p class="${l.kicker}">${esc(page.kicker)}</p>`,
+    `<h1 class="${l.h1}">${esc(page.h1)} <span class="${l.h1Accent}">${esc(page.h1Accent)}</span></h1><p class="${l.lead}">${esc(page.lead)}</p>`,
+    `<ul class="${l.points}">${page.points.map((p) => `<li class="${l.point}">${check}${esc(p)}</li>`).join('')}</ul>`,
+    `<div class="${l.buttons}"><a href="/book" class="${l.primaryButton}">Book a visit ${ICON_ARROW}</a><a href="tel:${tel}" class="${l.phoneButton}">${ICON_PHONE} Call ${esc(page.showroom.phone)}</a></div></div>`,
+    `<div class="${l.calendarCard}"><div class="${l.calendarHead}"><h2 class="text-[19px] text-vein-white font-medium tracking-tight mb-1">${esc(page.calendar.heading)}</h2><p class="text-[14px] text-cool-gray font-light">Add your details, then pick a day and time.</p></div><div class="${l.calendarFrame}"></div></div>`,
+    `<div class="${l.showroomPhotos}">${page.showroomPhotos.map((p) => `<img src="${p.src800}" srcset="${p.src800} 800w, ${p.src1600} 1600w" sizes="${l.photoSizes}" width="${p.w}" height="${p.h}" decoding="async" alt="${esc(p.alt)}" class="${l.photo}">`).join('')}</div></div></section>`,
+    `<section class="${l.section}"><div class="${l.inner}"><h2 class="${l.h2}">Come see us in ${esc(page.calendar.preferredLocation)}.</h2><p class="${l.text}">${esc(page.showroom.address)}. ${esc(page.showroom.hours)}.</p>${page.faq.map((f) => `<h3 class="${l.h3} mt-6">${esc(f.q)}</h3><p class="${l.text}">${esc(f.a)}</p>`).join('')}</div></section></div>`,
+  ].join('\n      ');
 }
 
 // Owner-approved Bryant private appointment callout (static twin of
@@ -925,6 +948,15 @@ function render(route) {
     // ServicePageLayout removes these ids before injecting its own copies.
     html = html.replace('</head>', `    <script type="application/ld+json" id="${sp.idPrefix}-faq-schema-ssr">${JSON.stringify(faqSchema)}</script>\n    <script type="application/ld+json" id="${sp.idPrefix}-service-schema-ssr">${JSON.stringify(svcSchema)}</script>\n  </head>`);
     html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${serviceBodyHtml(sp)}\n    </div>`);
+  }
+
+  const landing = LANDING_PAGES.find((page) => page.path === route.path);
+  if (landing) {
+    // AdLandingLayout.tsx removes this id before adding its own copy.
+    html = html.replace('</head>', '    <meta name="robots" content="noindex, follow" id="landing-robots-ssr">\n  </head>');
+    // The homepage video poster is not on this page.
+    html = html.replace(/<link rel="preload" as="image" href="\/video\/cw-hero-poster\.webp"[^>]*>/, '');
+    html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${landingBodyHtml(landing)}\n    </div>`);
   }
 
   if (route.path === '/areas') {

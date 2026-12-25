@@ -40,7 +40,7 @@ const SHOWROOMS = {
     name: "Bryant Showroom — Central Arkansas",
     address: "26096 Interstate 30, Bryant, AR 72022",
     phone: "(501) 481-8117",
-    hours: "Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only",
+    hours: "Mon–Fri 8am–5pm · Saturday by appointment only",
     mapQuery: "Countertop+World,26096+Interstate+30,Bryant,AR+72022",
   },
   rogers: {
@@ -255,7 +255,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "What are your Bryant showroom hours?",
-        a: "Monday through Friday, 8am–5pm. Saturday 9 to 1, luxury appointments only, not walk-in hours. Walk-ins are welcome on weekdays, but scheduling a visit ensures a team member is available to walk you through options. For a Saturday, request an appointment through the form on this page or call (501) 481-8117, and our team will confirm a time.",
+        a: "Monday through Friday, 8am–5pm. Saturdays are by appointment only, not walk-in hours. Walk-ins are welcome on weekdays, but scheduling a visit ensures a team member is available to walk you through options. For a Saturday, request an appointment through the form on this page or call (501) 481-8117, and our team will confirm a time.",
       },
       {
         q: "Can I walk the slab yard and pick my exact slab?",
@@ -332,7 +332,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Can I come in on a Saturday?",
-        a: "Yes, by appointment. Saturdays at the Bryant showroom are 9 to 1, luxury appointments only, not walk-in hours, so ask for a Saturday through the form on this page and we will confirm a time. On weekdays we are open 8am to 5pm.",
+        a: "Yes, by appointment. Saturdays at the Bryant showroom are not walk-in hours, so ask for a Saturday through the form on this page and we will confirm a time. On weekdays we are open 8am to 5pm.",
       },
     ],
   },
@@ -654,15 +654,18 @@ export const cityPages: Record<string, CityPageData> = {
     region: "nwa",
     nearestShowroom: SHOWROOMS.rogers,
     metaTitle:
-      "Countertops in Springdale, AR | Granite, Quartz & Marble — Countertop World",
+      "Granite, Quartz & Marble Countertops in Springdale, AR | Countertop World",
     metaDescription:
-      "Granite and quartz countertops in Springdale, fabricated and installed by our own crews. Our Rogers showroom is 15 minutes away with 1,000+ slabs. Complimentary in-showroom consultation.",
+      "Granite, quartz and marble countertops for Springdale kitchens and baths. Choose your slab at our Rogers showroom, 15 minutes away, and our own crew installs it.",
     heroSubtitle:
-      "Springdale sits right between our Rogers showroom and Fayetteville — 15 minutes in either direction on I-49. Convenient access to 1,000+ slabs and in-house fabrication.",
+      "Granite, quartz, and marble for Springdale kitchens and baths. Choose the actual slab at our Rogers showroom, about 15 minutes up I-49, and our own crew templates, fabricates, and installs it.",
     localContext:
       "Springdale is one of NWA's fastest-growing cities, and new construction from Har-Ber to Elm Springs means steady demand for quality countertops. We serve Springdale, Tontitown, Johnson, Bethel Heights, and the surrounding area from our Rogers facility.",
     driveTime: "~15 min via I-49",
     // PROJECT SLOT: owner-confirmed Springdale project here.
+    // 2026-12-22 material sections: granite, quartz and marble for kitchens and
+    // baths, using care facts already published on the /stones pages. No
+    // projects, clients, prices, or turnaround promises added.
     sections: [
       {
         heading: "No runaround, just countertops",
@@ -672,10 +675,24 @@ export const cityPages: Record<string, CityPageData> = {
         ],
       },
       {
-        heading: "Surfaces that stand up to a busy household",
+        heading: "Granite countertops for Springdale kitchens",
         paragraphs: [
-          "Most Springdale kitchens we do are the busiest room in the house, so the honest recommendation is usually the durable one. [Engineered quartz](/stones/engineered-quartz) is the low-maintenance workhorse: no sealing, easy cleanup, consistent color. [Granite](/stones/natural-granite) handles heat better and gives you a one-of-a-kind slab for similar money. [Quartzite](/stones/quartzite) is the step up when you want natural stone that is harder than granite. All three are standing in the Rogers yard where you can put your hands on them.",
+          "[Granite](/stones/natural-granite) is the natural stone to look at first if you cook a lot. It takes heat well, it wears well, and no two slabs are the same, so the piece you tag in Rogers is the only one like it. A busy, speckled granite is forgiving in a kitchen that gets used all day. A quieter slab, or a honed or leathered finish, suits a newer build.",
+          "Granite needs periodic sealing, usually once a year. It is a quick wipe-on job, and we go over it when you pick your slab. Our guide to [sealing granite](/knowledge/how-to-seal-granite-countertops) shows each step.",
+        ],
+      },
+      {
+        heading: "Quartz countertops that stay low maintenance",
+        paragraphs: [
+          "[Engineered quartz](/stones/engineered-quartz) is the easy-care choice for a busy household. It is non-porous, it never needs sealing, and the color stays consistent from slab to slab, which helps on long runs and rental properties. It also comes in marble-look patterns if you want the veining without the upkeep. The one habit to keep is a trivet under hot pans, because long, direct heat can damage the resin.",
           "We hold manufacturer certifications from Cambria, Caesarstone, Silestone, Dekton, Neolith, and Lapitec, so if you have a specific brand in mind, the warranty stays intact when we fabricate it.",
+        ],
+      },
+      {
+        heading: "Marble for bathrooms, vanities, and statement kitchens",
+        paragraphs: [
+          "[Marble](/stones/marble) is chosen for its looks, and a bathroom is one of the best places for it. A vanity top sees far less acid and heat than a kitchen counter, so you get the soft veining with less of the worry. In a kitchen, marble works well on an island or a baking area if you are comfortable with a surface that picks up a patina over time.",
+          "Here are the tradeoffs up front. Marble needs sealing more often than granite, and acids such as lemon juice, vinegar, and wine can leave dull etch marks that sealing does not prevent. If that is a dealbreaker, compare it with [quartzite](/stones/quartzite) or a marble-look quartz in person, or read [is marble right for your kitchen](/knowledge/is-marble-right-for-your-kitchen) before you visit.",
         ],
       },
       {
@@ -707,6 +724,10 @@ export const cityPages: Record<string, CityPageData> = {
       {
         q: "Does quartz need sealing?",
         a: "No. Engineered quartz is non-porous and never needs sealing, which is a big part of why it is the most popular choice for busy Springdale households. Natural granite and quartzite benefit from periodic sealing, and we cover the care routine when you pick your stone.",
+      },
+      {
+        q: "Is marble a good choice for a bathroom countertop?",
+        a: "Yes, for many homes. A bathroom vanity sees less heat and fewer acidic spills than a kitchen, so marble is easier to live with there. It still needs regular sealing, and some toiletries and cleaners can etch it, so wipe up spills and use a stone-safe cleaner. You can compare marble with quartz and quartzite side by side at our Rogers showroom.",
       },
       {
         q: "How fast can my countertops be installed?",

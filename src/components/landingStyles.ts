@@ -1,0 +1,35 @@
+// Class strings shared by AdLandingLayout.tsx and the static copy of the page in
+// scripts/prerender.mjs, so the first paint matches. Keep this import-free.
+export const landingStyles = {
+  shell: 'min-h-screen bg-obsidian antialiased pb-24 md:pb-0',
+  header: 'sticky top-0 z-50 bg-obsidian/90 backdrop-blur-xl border-b border-stone-gold/10 px-6 lg:px-10',
+  headerInner: 'max-w-[1240px] mx-auto h-16 flex items-center justify-between gap-4',
+  logo: 'font-display text-[19px] font-medium text-stone-gold tracking-tight no-underline',
+  headerPhone: 'inline-flex items-center gap-2 text-[15px] font-medium text-vein-white hover:text-stone-gold transition-colors no-underline',
+  heroSection: 'px-6 lg:px-10 pt-10 md:pt-16 pb-20 md:pb-28',
+  heroGrid: 'max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:grid-rows-[auto_1fr] gap-x-16 gap-y-10',
+  heroText: 'min-w-0',
+  kicker: 'font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4',
+  h1: 'font-display text-[clamp(2.4rem,5vw,4.2rem)] font-light text-vein-white tracking-tighter leading-[1.04] mb-6',
+  h1Accent: 'font-semibold text-stone-gold',
+  lead: 'text-[17px] md:text-[19px] text-cool-gray font-light leading-relaxed max-w-xl mb-7',
+  points: 'list-none p-0 m-0 mb-8 space-y-3',
+  point: 'flex items-start gap-3 text-[16px] text-vein-white font-light leading-snug',
+  buttons: 'flex flex-wrap gap-4',
+  primaryButton: 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] text-[15px] font-medium bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-colors duration-300 no-underline',
+  phoneButton: 'inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] text-[15px] font-medium border border-stone-gold/30 text-vein-white hover:border-stone-gold/60 transition-colors duration-300 no-underline',
+  // The calendar shows contact details first, then days and times. These heights
+  // fit the first step, so people scroll the page and not a box inside it.
+  calendarCard: 'lg:col-start-2 lg:row-start-1 lg:row-span-2 self-start scroll-mt-20 rounded-[12px] overflow-hidden border border-stone-gold/20 bg-granite',
+  calendarHead: 'px-6 py-5 border-b border-stone-gold/15',
+  calendarFrame: 'block w-full h-[1460px] sm:h-[1340px] border-0 bg-white',
+  showroomPhotos: 'min-w-0 grid gap-5 content-start',
+  photo: 'block w-full h-auto aspect-[3/2] object-cover rounded-[12px] bg-granite',
+  photoSizes: '(min-width: 1320px) 656px, (min-width: 1024px) calc(100vw - 664px), calc(100vw - 48px)',
+  section: 'py-20 md:py-24 px-6 lg:px-10',
+  sectionAlt: 'py-20 md:py-24 px-6 lg:px-10 bg-granite/50 border-y border-stone-gold/10',
+  inner: 'max-w-[1240px] mx-auto',
+  h2: 'font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-light text-vein-white tracking-tight leading-tight mb-10',
+  h3: 'text-[17px] text-vein-white font-medium tracking-tight mb-2',
+  text: 'text-[15px] text-cool-gray font-light leading-relaxed',
+};
