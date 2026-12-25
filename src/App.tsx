@@ -526,7 +526,7 @@ function Visit() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const locations = [
     { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon–Fri 8am–5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site', 'Expert design team'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+Commerce+Dr,Rogers,AR+72756' },
-    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday by appointment only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+    { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon–Fri 8am–5pm · Saturday by appointment only', features: ['5,000+ sq ft showroom', 'On-site fabrication', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', areaLink: { to: '/areas/little-rock', label: 'Planning a kitchen in Little Rock? Start here.' }, mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
   ];
   return (
     <section className="bg-obsidian">
@@ -545,6 +545,7 @@ function Visit() {
                 </address>
                 <div className="flex flex-wrap gap-2 mb-6">{loc.features.map((f, i) => <span key={i} className="text-[11px] text-cool-gray font-light border border-stone-gold/10 rounded-[6px] px-3 py-1">{f}</span>)}</div>
                 <div className="rounded-[8px] overflow-hidden border border-stone-gold/10 mb-8"><iframe title={`${loc.name} showroom map`} src={`https://www.google.com/maps?q=${loc.mapQuery}&output=embed`} width="100%" height="200" style={{ border: 0, filter: 'brightness(0.8) contrast(1.1)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+                {loc.areaLink && <p className="mb-6"><Link to={loc.areaLink.to} className="text-[15px] text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors">{loc.areaLink.label}</Link></p>}
                 <PillButton href="/book">Schedule a visit <ArrowRight size={14} className="ml-2" /></PillButton>
               </div>
             </article></Reveal>)}
