@@ -103,7 +103,7 @@ export default function VisitPicker({ token, intro, preselected, footer }: {
       });
       const d = await r.json();
       if (d.status === 'booked') {
-        if (!d.dry_run) trackVisitBooked();
+        if (!d.dry_run) trackVisitBooked(d.showroom.toLowerCase() as 'bryant' | 'rogers');
         setState({ step: 'booked', start: d.start, rep: d.rep });
       } else if (d.status === 'taken') {
         setTimes((t) => t && { ...t, offers: d.offers, all: d.all });

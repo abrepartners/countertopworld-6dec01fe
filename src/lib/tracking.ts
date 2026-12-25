@@ -25,12 +25,11 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
 
 // A visit booked by someone whose Lead was already counted when their form went
 // through. Counts the visit only, never a second Lead.
-export function trackVisitBooked() {
+export function trackVisitBooked(showroom: 'bryant' | 'rogers') {
   if (typeof window === 'undefined') return;
   if (window.fbq) window.fbq('track', 'Schedule');
   if (window.gtag) {
-    window.gtag('event', 'showroom_visit_booked');
-    window.gtag('event', 'conversion', { send_to: 'AW-6873435929/booking' });
+    window.gtag('event', 'showroom_schedule', { showroom });
   }
 }
 

@@ -58,7 +58,7 @@ const headers = (crm: Crm) => ({
 
 /* ── Pick link: a signed note that says which contact and showroom ── */
 
-export type Pick = { contactId: string; showroom: ShowroomKey; dry: boolean };
+export type Pick = { contactId: string; showroom: ShowroomKey; dry: boolean; noteId?: string };
 
 const PICK_DAYS = 14; // outlives the last follow-up email (day 4) by over a week
 const b64 = (bytes: Uint8Array) =>
@@ -79,7 +79,7 @@ async function signing_key(crm: Crm) {
 export async function make_pick(crm: Crm, p: Pick, now = Date.now()): Promise<string> {
   const body = b64(
     new TextEncoder().encode(
-      JSON.stringify({ c: p.contactId, s: p.showroom, d: p.dry ? 1 : 0, e: now + PICK_DAYS * 864e5 }),
+      JSON.stringify({ c: p.contactId, s: p.showroom, d: p.dry ? 1 : 0, n: p.noteId, e: now + PICK_DAYS * 864e5 }),
     ),
   );
   const sig = await crypto.subtle.sign("HMAC", await signing_key(crm), new TextEncoder().encode(body));
@@ -97,7 +97,9 @@ export async function read_pick(crm: Crm, token: unknown, now = Date.now()): Pro
     if (!good) return undefined;
     const p = JSON.parse(new TextDecoder().decode(unb64(body)));
     if (typeof p.c !== "string" || !(p.s in SHOWROOMS) || !(p.e > now)) return undefined;
-    return { contactId: p.c, showroom: p.s, dry: p.d === 1 };
+    return { contactId: p.c, showroom: p.s, dry: p.d === 1,
+      ...(typeof p.n === "string" && p.n.length <= 64 ? { noteId: p.n } : {}),
+    };
   } catch {
     return undefined;
   }
@@ -135,20 +137,24 @@ export const VISIT_STEPS = { sent: "Sent the form, no time picked", booked: "Vis
 
 // Both calendars list a visit's day and time in Central, without an offset.
 // Only used to answer "is one coming up?", so a few hours of slack is safe.
-async function has_upcoming_visit(crm: Crm, contactId: string): Promise<boolean> {
-  const r = await fetch(`${BASE}/contacts/${contactId}/appointments`, { headers: headers(crm) });
-  if (!r.ok) return false;
-  const ids = Object.values(CALENDARS).map((c) => c.id);
-  const d = (await r.json()) as {
-    events?: Array<{ calendarId?: string; startTime?: string; appointmentStatus?: string; deleted?: boolean }>;
-  };
-  return (d.events ?? []).some(
-    (e) =>
-      ids.includes(e.calendarId ?? "") &&
-      !e.deleted &&
-      !["cancelled", "noshow", "invalid", "showed", "completed"].includes((e.appointmentStatus ?? "").toLowerCase()) &&
-      Date.parse(`${(e.startTime ?? "").slice(0, 19).replace(" ", "T")}Z`) + 6 * 36e5 > Date.now(),
-  );
+async function has_upcoming_visit(crm: Crm, contactId: string): Promise<boolean | undefined> {
+  try {
+    const r = await fetch(`${BASE}/contacts/${contactId}/appointments`, { headers: headers(crm) });
+    if (!r.ok) return undefined;
+    const ids = Object.values(CALENDARS).map((c) => c.id);
+    const d = (await r.json()) as {
+      events?: Array<{ calendarId?: string; startTime?: string; appointmentStatus?: string; deleted?: boolean }>;
+    };
+    return (d.events ?? []).some(
+      (e) =>
+        ids.includes(e.calendarId ?? "") &&
+        !e.deleted &&
+        !["cancelled", "noshow", "invalid", "showed", "completed"].includes((e.appointmentStatus ?? "").toLowerCase()) &&
+        Date.parse(`${(e.startTime ?? "").slice(0, 19).replace(" ", "T")}Z`) + 6 * 36e5 > Date.now(),
+    );
+  } catch {
+    return undefined;
+  }
 }
 
 type Person = { owner?: string; name?: string };
@@ -161,31 +167,48 @@ async function read_person(crm: Crm, contactId: string): Promise<Person> {
 }
 
 // What they told us on the form, so the rep sees it on the visit itself.
-async function form_answers(crm: Crm, contactId: string): Promise<string | undefined> {
-  const r = await fetch(`${BASE}/contacts/${contactId}/notes`, { headers: headers(crm) });
+async function form_answers(crm: Crm, contactId: string, noteId?: string): Promise<string | undefined> {
+  if (!noteId) return undefined;
+  const r = await fetch(`${BASE}/contacts/${contactId}/notes/${encodeURIComponent(noteId)}`, { headers: headers(crm) });
   if (!r.ok) return undefined;
-  const { notes = [] } = (await r.json()) as { notes?: Array<{ body?: string; dateAdded?: string }> };
-  return notes
-    .filter((n) => n.body?.startsWith("Website form:"))
-    .sort((a, b) => Date.parse(b.dateAdded ?? "") - Date.parse(a.dateAdded ?? ""))[0]
-    ?.body?.split(/\n\s*\n/)[0];
+  const { note } = (await r.json()) as { note?: { body?: string } };
+  return typeof note?.body === "string" && note.body.startsWith("Website form:")
+    ? note.body.split(/\n\s*\n/)[0] : undefined;
 }
 
-// After a visit is booked: the rep they're meeting owns the lead, and the visit
-// carries their answers. The visit already stands, so a failure here only logs.
-async function hand_to_rep(crm: Crm, contactId: string, appointmentId: string | undefined, repId: string, person: Person) {
-  const send = (path: string, method: string, body: unknown) =>
-    fetch(`${BASE}${path}`, { method, headers: headers(crm), body: JSON.stringify(body) }).then((r) => {
-      if (!r.ok) console.error(`[visit] ${method} ${path.split("/")[1]} status=${r.status}`);
-    });
-  const about = appointmentId && (await form_answers(crm, contactId).catch(() => undefined));
-  await Promise.allSettled([
-    send(`/contacts/${contactId}`, "PUT", {
+// The visit already stands, so a missing note alerts staff without undoing it.
+async function hand_to_rep(crm: Crm, contactId: string, appointmentId: string | undefined, repId: string, person: Person, noteId?: string): Promise<boolean> {
+  await fetch(`${BASE}/contacts/${contactId}`, {
+    method: "PUT", headers: headers(crm),
+    body: JSON.stringify({
       ...(person.owner !== repId ? { assignedTo: repId } : {}),
       customFields: [{ key: "cw_visit_step", field_value: VISIT_STEPS.booked }],
     }),
-    about && send(`/calendars/appointments/${appointmentId}/notes`, "POST", { body: about }),
-  ]);
+  }).then((r) => {
+    if (!r.ok) console.error(`[visit] PUT contacts status=${r.status}`);
+  }).catch(() => undefined);
+
+  let reason = "no appointment id";
+  if (appointmentId) {
+    const about = await form_answers(crm, contactId, noteId).catch(() => undefined);
+    reason = "form note unavailable";
+    if (about) {
+      try {
+        const r = await fetch(`${BASE}/calendars/appointments/${appointmentId}/notes`, {
+          method: "POST", headers: headers(crm), body: JSON.stringify({ body: about }),
+        });
+        if (r.ok) return true;
+        reason = `note refused status=${r.status}`;
+      } catch {
+        reason = "note write failed";
+      }
+    }
+  }
+  console.error(`[visit] ${reason}`);
+  await fetch(`${BASE}/contacts/${contactId}/tags`, {
+    method: "POST", headers: headers(crm), body: JSON.stringify({ tags: ["visit-note-missing"] }),
+  }).catch(() => undefined);
+  return false;
 }
 
 // The rep who already owns the lead keeps it when they're open at that time.
@@ -206,7 +229,7 @@ async function choose_rep(crm: Crm, pick: Pick, start: string, owner?: string): 
 }
 
 export type BookResult =
-  | { status: "booked"; start: string; rep: string }
+  | { status: "booked"; start: string; rep: string; note_attached?: boolean }
   | { status: "taken"; offers: string[]; all: string[] }
   | { status: "already" }
   | { status: "failed" };
@@ -216,9 +239,16 @@ export async function book_visit(crm: Crm, pick: Pick, wanted: string): Promise<
   const open = await open_slots(crm, pick.showroom);
   const start = open.all.find((s) => Date.parse(s) === at);
   if (!start) return { status: "taken", ...open };
-  if (!pick.dry && (await has_upcoming_visit(crm, pick.contactId))) {
-    await save_fields(crm, pick.contactId, { cw_visit_step: VISIT_STEPS.booked }).catch(() => false);
-    return { status: "already" };
+  if (!pick.dry) {
+    const upcoming = await has_upcoming_visit(crm, pick.contactId);
+    if (upcoming === undefined) {
+      console.error("[visit] could not read existing visits");
+      return { status: "failed" };
+    }
+    if (upcoming) {
+      await save_fields(crm, pick.contactId, { cw_visit_step: VISIT_STEPS.booked }).catch(() => false);
+      return { status: "already" };
+    }
   }
   const person = pick.dry ? {} : await read_person(crm, pick.contactId).catch((): Person => ({}));
   const repId = await choose_rep(crm, pick, start, person.owner);
@@ -247,8 +277,8 @@ export async function book_visit(crm: Crm, pick: Pick, wanted: string): Promise<
     return { status: "failed" };
   }
   const made = (await r.json().catch(() => ({}))) as { id?: string };
-  await hand_to_rep(crm, pick.contactId, made.id, repId, person);
-  return { status: "booked", start, rep };
+  const note_attached = await hand_to_rep(crm, pick.contactId, made.id, repId, person, pick.noteId);
+  return { status: "booked", start, rep, note_attached };
 }
 
 /* ── Contact fields the follow-up emails read ── */

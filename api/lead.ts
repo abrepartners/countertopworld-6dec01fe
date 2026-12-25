@@ -648,15 +648,30 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   // Note with the answers, form and attribution.
+  let noteId: string | undefined;
   if (contactId && noteLines.length) {
+    let status = 0;
     try {
-      await fetch(`${GHL_BASE}/contacts/${contactId}/notes`, {
+      const r = await fetch(`${GHL_BASE}/contacts/${contactId}/notes`, {
         method: "POST",
         headers: ghl_headers(token),
         body: JSON.stringify({ body: noteLines.join("\n") }),
       });
+      status = r.status;
+      if (r.ok) {
+        const data = await r.json() as { note?: { id?: unknown } };
+        const id = data.note?.id;
+        if (typeof id === "string" && id.length > 0 && id.length <= 64) noteId = id;
+      }
     } catch {
-      /* swallow — contact is created; note is bonus */
+      /* The lead still stands if its note could not be saved. */
+    }
+    if (!noteId) {
+      console.error(`[lead] note refused status=${status} form=${formKey}`);
+      await fetch(`${GHL_BASE}/contacts/${contactId}/tags`, {
+        method: "POST", headers: ghl_headers(token),
+        body: JSON.stringify({ tags: ["website-note-missing"] }),
+      }).catch(() => undefined);
     }
   }
 
@@ -668,7 +683,7 @@ export default async function handler(req: Request): Promise<Response> {
     try {
       const room = showroom as "Bryant" | "Rogers" | undefined;
       if (room && path !== "bot-check")
-        pickToken = await make_pick({ token, locationId }, { contactId, showroom: room, dry: false });
+        pickToken = await make_pick({ token, locationId }, { contactId, showroom: room, dry: false, noteId });
       await save_fields({ token, locationId }, contactId, {
         cw_intent: path,
         cw_visit_step: VISIT_STEPS.sent,
@@ -740,5 +755,5 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   await fireMetaLead(req, body, eventId);
-  return ok({ ok: true, duplicate, opportunity, event_id: eventId, pick_token: pickToken });
+  return ok({ ok: true, duplicate, opportunity, event_id: eventId, pick_token: pickToken, note_saved: !!noteId });
 }
