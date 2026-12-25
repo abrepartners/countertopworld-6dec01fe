@@ -28,6 +28,7 @@ const { cityPages, SERVICE_REGIONS, SERVICE_AREAS_PAGE, PRIVATE_APPOINTMENT } = 
 const { CITY_PHOTOS, CITY_PHOTO_KICKERS, CITY_PHOTO_TITLES, HERO_PHOTO_CAPTION, getHeroPhotos } = await loadTsModule('src', 'data', 'cityPhotos.ts');
 const { getLandingPages } = await loadTsModule('src', 'data', 'landingPages.ts');
 const LANDING_PAGES = Object.values(getLandingPages(CLAIMS));
+const { bookPath } = await loadTsModule('src', 'lib', 'bookPath.ts');
 const { landingStyles } = await loadTsModule('src', 'components', 'landingStyles.ts');
 const { getBuildersContent } = await loadTsModule('src', 'data', 'buildersContent.ts');
 const BUILDERS = getBuildersContent(CLAIMS);
@@ -503,7 +504,7 @@ function cityBodyHtml(city) {
   parts.push(`<p class="${c.kicker}">Service Area</p>`);
   parts.push(`<h1 class="${c.heroH1}">Countertops in ${esc(city.cityName)}, <br><span class="${c.heroH1Accent}">Arkansas.</span></h1>`);
   parts.push(`<p class="${c.heroLead}">${inline(city.heroSubtitle)}</p>`);
-  parts.push(`<div class="${c.heroButtons}"><a href="/book" class="${c.heroPrimaryButton}">Schedule a visit ${ICON_ARROW}</a><a href="tel:${tel}" class="${c.heroPhoneButton}">${ICON_PHONE} ${esc(s.phone)}</a></div>`);
+  parts.push(`<div class="${c.heroButtons}"><a href="${bookPath(city.region)}" class="${c.heroPrimaryButton}">Schedule a visit ${ICON_ARROW}</a><a href="tel:${tel}" class="${c.heroPhoneButton}">${ICON_PHONE} ${esc(s.phone)}</a></div>`);
   parts.push(`</div>${cityHeroPhotosHtml(city)}</div></section>`);
   parts.push(`<div class="${c.staticBody}">`);
   parts.push(`<article class="${c.inner}">`);
@@ -531,7 +532,7 @@ function cityBodyHtml(city) {
     `<p class="${c.sectionParagraph} ${c.sectionHeadingSpacing}">Also serving: ${city.nearbyAreas.map((a) => `<a href="/areas/${a.slug}" class="${c.inlineLink}">${esc(a.name)}, AR</a>`).join(' · ')} · <a href="/areas" class="${c.inlineLink}">All service areas</a> · <a href="/builders" class="${c.inlineLink}">Builder &amp; contractor program</a></p>`,
   );
   parts.push(
-    `<p class="${c.sectionParagraph}"><a href="/book" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a complimentary design consultation for your ${esc(city.cityName)} project.</p>`,
+    `<p class="${c.sectionParagraph}"><a href="${bookPath(city.region)}" class="${c.inlineLink}">Book a showroom visit</a> or call <a href="tel:${tel}" class="${c.inlineLink}">${esc(s.phone)}</a> for a complimentary design consultation for your ${esc(city.cityName)} project.</p>`,
   );
   parts.push('</article>');
   parts.push('</div>');

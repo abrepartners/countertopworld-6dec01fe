@@ -349,9 +349,9 @@ export const cityPages: Record<string, CityPageData> = {
     metaDescription:
       "Rogers countertop fabrication and installation from our brand-new 18,700 sq ft facility on Commerce Dr. 1,000+ slabs. Granite, quartz, marble, quartzite. Complimentary in-showroom consultation.",
     heroSubtitle:
-      "Our brand-new 18,700 sq ft facility on Commerce Drive is purpose-built for Northwest Arkansas. Walk the yard, pick your slab, and we cut and install it — all in-house.",
+      "Our brand-new 18,700 sq ft facility on Commerce Drive is purpose-built for Northwest Arkansas. Walk the yard, pick your slab, and we cut it right here in Rogers.",
     localContext:
-      "Rogers homeowners in Pinnacle Hills, Pleasant Crossing, Blossom Way, and the Lake Atalanta corridor are minutes from our newest showroom. We serve Rogers, Lowell, Cave Springs, and the surrounding area with dedicated NWA install crews.",
+      "Rogers homeowners in Pinnacle Hills, Pleasant Crossing, Blossom Way, and the Lake Atalanta corridor are minutes from our newest showroom. We serve Rogers, Lowell, Cave Springs, and the surrounding area from our Commerce Drive showroom and shop.",
     driveTime: "You're already here",
     // PROJECT SLOT: owner-confirmed Rogers project here.
     // Safety and workforce wording comes only from claims.json
@@ -360,8 +360,7 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "A working fabrication shop, not a satellite office",
         paragraphs: [
-          "The Commerce Drive facility is Countertop World's Northwest Arkansas home base, and it runs the same way our Bryant headquarters has since 2017: everything in-house. Digital templating, sawjet cutting, CNC routing, edge profiling, and installation are all handled by our own W-2 crews. No subcontractors at any stage, which is rarer in the countertop business than it should be.",
-          "That is what lets us hold schedules for Rogers homeowners and NWA builders alike. When the shop that cuts the stone also employs the crew that installs it, there is no handoff where your project can stall.",
+          "The Commerce Drive facility is Countertop World's Northwest Arkansas home base. Cutting, CNC routing, and edge profiling happen in this shop.",
         ],
       },
       {
@@ -382,14 +381,14 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "Choosing the actual slab, not a sample",
         paragraphs: [
-          "People searching for a stone or slab supplier in Northwest Arkansas usually want to see full slabs before they commit. In Rogers you can walk the slab yard, compare natural stone and quartz in person, and choose the exact slab for your project. That slab is then digitally templated to your cabinets, cut and edge-profiled in our Rogers shop, and installed by our NWA crew.",
+          "People searching for a stone or slab supplier in Northwest Arkansas usually want to see full slabs before they commit. In Rogers you can walk the slab yard, compare natural stone and quartz in person, and choose the exact slab for your project. That slab is then digitally templated to your cabinets, cut and edge-profiled in our Rogers shop, and installed in your home.",
           "Bring what you have to the visit: rough dimensions, a cabinet plan, photos of the space, or a cabinet door or flooring sample if you are matching colors. The more we can see, the more useful the visit is.",
         ],
       },
       {
         heading: "Lake homes on Beaver Lake and in the Ozarks",
         paragraphs: [
-          "Beaver Lake is just east of Rogers, and lake houses and weekend places around it are part of the work our NWA crews do. Our Rogers crews also install at lake homes around Holiday Island and Table Rock Lake. If the house sits empty between visits, tell us who will meet the crew for templating and for installation; both happen after the cabinets are in.",
+          "Beaver Lake is just east of Rogers, and lake houses and weekend places around it are part of the work we do. We also install at lake homes around Holiday Island and Table Rock Lake. If the house sits empty between visits, tell us who will meet the crew for templating and for installation; both happen after the cabinets are in.",
           "Indoors, choose stone the way you would for any hard-working kitchen. Outdoor kitchens are different: for outdoor counters, [granite](/stones/natural-granite), [quartzite](/stones/quartzite), and [porcelain](/stones/porcelain) are the options we recommend, and [engineered quartz](/stones/engineered-quartz) stays indoors. Our guide to [outdoor kitchen countertops in Arkansas](/blog/outdoor-kitchen-countertops-arkansas) covers the details.",
         ],
       },
@@ -403,9 +402,9 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "Visiting the Rogers showroom",
         paragraphs: [
-          "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book) online.",
+          "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book?showroom=rogers) online.",
           "Rogers is also our Northwest Arkansas hub for custom homes and luxury remodels. Bring plans, elevations, or your designer, and we will review island layout, seams, and details such as waterfall panels and full-height backsplashes before you choose the slab. See what that looks like for [custom homes in Bentonville](/areas/bentonville) and [remodels in Fayetteville](/areas/fayetteville).",
-          "The Rogers crew also installs in [Bentonville](/areas/bentonville), [Springdale](/areas/springdale), [Fayetteville](/areas/fayetteville), and the surrounding Benton and Washington County communities.",
+          "We also install in [Bentonville](/areas/bentonville), [Springdale](/areas/springdale), [Fayetteville](/areas/fayetteville), and the surrounding Benton and Washington County communities.",
         ],
       },
     ],
@@ -421,7 +420,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Is the Rogers location new?",
-        a: "Yes. Our Rogers facility opened to serve the growing Northwest Arkansas market. It's a full fabrication and showroom facility — not a satellite office. Same equipment, same crew quality as our Bryant flagship.",
+        a: "Yes. Our Rogers facility opened to serve the growing Northwest Arkansas market. It's a full fabrication and showroom facility — not a satellite office. It has its own showroom, slab yard, and fabrication shop.",
       },
       {
         q: "What hours is the Rogers showroom open?",
@@ -429,7 +428,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Do you install countertops throughout NWA?",
-        a: "Yes. Our Rogers-based crew installs throughout Northwest Arkansas — Rogers, Bentonville, Springdale, Fayetteville, Lowell, Cave Springs, Centerton, Bella Vista, and surrounding communities.",
+        a: "Yes. We install throughout Northwest Arkansas — Rogers, Bentonville, Springdale, Fayetteville, Lowell, Cave Springs, Centerton, Bella Vista, and surrounding communities.",
       },
       {
         q: "How much do quartz countertops cost in Rogers?",

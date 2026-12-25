@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import SiteFooter from '../components/SiteFooter';
 import { ArrowLeft, MapPin, Clock } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
@@ -41,7 +41,11 @@ type Location = 'bryant' | 'rogers';
 type BryantSub = 'bryant_weekday' | 'bryant_saturday';
 
 export default function BookShowroom() {
-  const [location, setLocation] = useState<Location>('bryant');
+  // /book?showroom=rogers opens on Rogers. Plain /book opens on Bryant.
+  const [searchParams] = useSearchParams();
+  const [location, setLocation] = useState<Location>(
+    () => (searchParams.get('showroom')?.toLowerCase() === 'rogers' ? 'rogers' : 'bryant'),
+  );
   const bryantSub: BryantSub = 'bryant_weekday'; // Saturday option removed 2026-08-27 per Thomas
 
   // The booking listener below is set up once, so it reads the open tab here.

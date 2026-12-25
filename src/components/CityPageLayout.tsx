@@ -19,6 +19,7 @@ import SafetyCallout from './SafetyCallout';
 import WorkforceCallout from './WorkforceCallout';
 import { cityStyles } from './cityPageStyles';
 import { telHref } from '../lib/utils';
+import { bookPath } from '../lib/bookPath';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -142,10 +143,18 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
     });
   }, [data]);
 
+  // Rogers wording for the two shared lines below, per David (December 24, 2026).
+  // Every other city keeps the shared text.
+  const isRogers = data.slug === 'rogers';
+  const citySteps = isRogers
+    ? steps.map(s => (s.num === '05' ? { ...s, desc: s.desc.replace('Our crew handles', 'We handle') } : s))
+    : steps;
   const benefits = [
     { Icon: Gem, title: `1,000+ slabs on-site.`, desc: `Visit the showroom and pick the exact slab that goes in your ${data.cityName} kitchen. New inventory arrives weekly.` },
     { Icon: Ruler, title: 'Laser-measured fit.', desc: 'We laser-scan your counters so the stone fits perfectly. No shimming, no gaps, no callbacks.' },
-    { Icon: Shield, title: '100% in-house.', desc: 'Every cut, every finish, every install is done by our crew. No subcontractors at any stage.' },
+    isRogers
+      ? { Icon: Shield, title: 'Cut in Rogers.', desc: 'Your countertops are cut and edge-profiled in our Rogers shop.' }
+      : { Icon: Shield, title: '100% in-house.', desc: 'Every cut, every finish, every install is done by our crew. No subcontractors at any stage.' },
     { Icon: Star, title: 'BBB A+ accredited.', desc: '109+ verified reviews and a 4.4-star rating. We stand behind every install.' },
   ];
 
@@ -157,7 +166,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
           <Link to="/" className="hidden md:flex items-center gap-1.5 text-[13px] text-cool-gray hover:text-vein-white transition-colors no-underline">
             <ArrowLeft size={16} /> Home
           </Link>
-          <Link to="/book" className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">Book a visit</Link>
+          <Link to={bookPath(data.region)} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">Book a visit</Link>
         </div>
       </nav>
 
@@ -175,7 +184,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                 {data.heroSubtitle}
               </p>
               <div className={cityStyles.heroButtons}>
-                <Link to="/book" className={cityStyles.heroPrimaryButton}>
+                <Link to={bookPath(data.region)} className={cityStyles.heroPrimaryButton}>
                   Schedule a visit <ArrowRight size={14} />
                 </Link>
                 <a href={telHref(data.nearestShowroom.phone)} className={cityStyles.heroPhoneButton}>
@@ -328,7 +337,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                 <h2 id="city-process" className="font-display text-[clamp(1.6rem,3.5vw,2.5rem)] font-light text-vein-white tracking-tight">From slab to installed in 5 steps.</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
-                {steps.map((step, idx) => (
+                {citySteps.map((step, idx) => (
                   <Reveal key={idx} delay={idx + 1}>
                     <div className="relative p-6 md:p-8 border-t md:border-t-0 md:border-l first:border-t-0 first:md:border-l-0 border-stone-gold/10">
                       <span className="font-display text-[36px] font-light text-stone-gold/20 tracking-tight block mb-3" aria-hidden="true">{step.num}</span>
@@ -448,7 +457,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter bookTo={bookPath(data.region)} />
 
       <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
