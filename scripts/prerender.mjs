@@ -496,7 +496,7 @@ function cityBodyHtml(city) {
   parts.push(`<div class="${c.heroShell}">`);
   parts.push(`<section class="${c.heroSection}"><div class="${c.heroGrid}"><div class="${c.heroText}">`);
   parts.push(`<p class="${c.kicker}">Service Area</p>`);
-  parts.push(`<h1 class="${c.heroH1}${city.heroHeading ? ' text-balance' : ''}">${esc(city.heroHeading?.lead ?? `Countertops in ${city.cityName},`)} <br><span class="${c.heroH1Accent}">${esc(city.heroHeading?.accent ?? 'Arkansas.')}</span></h1>`);
+  parts.push(`<h1 class="${c.heroH1}${city.heroHeading ? ' text-balance' : ''}">${esc(city.heroHeading?.lead ?? `Countertops in ${city.cityName},`)} <br><span class="${c.heroH1Accent}${city.heroHeading ? ' block' : ''}">${esc(city.heroHeading?.accent ?? 'Arkansas.')}</span></h1>`);
   parts.push(`<p class="${c.heroLead}">${inline(city.heroSubtitle)}</p>`);
   parts.push(`<div class="${c.heroButtons}"><a href="/book" class="${c.heroPrimaryButton}">Schedule a visit ${ICON_ARROW}</a><a href="tel:${tel}" class="${c.heroPhoneButton}">${ICON_PHONE} ${esc(s.phone)}</a></div>`);
   parts.push(`</div>${cityHeroPhotosHtml(city)}</div></section>`);

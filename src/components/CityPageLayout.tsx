@@ -169,7 +169,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
             <div className={cityStyles.heroText}>
               <p className={cityStyles.kicker}>Service Area</p>
               <h1 id="city-hero" className={`${cityStyles.heroH1}${data.heroHeading ? ' text-balance' : ''}`}>
-                {data.heroHeading?.lead ?? `Countertops in ${data.cityName},`}<br /><span className={cityStyles.heroH1Accent}>{data.heroHeading?.accent ?? 'Arkansas.'}</span>
+                {data.heroHeading?.lead ?? `Countertops in ${data.cityName},`}<br /><span className={`${cityStyles.heroH1Accent}${data.heroHeading ? ' block' : ''}`}>{data.heroHeading?.accent ?? 'Arkansas.'}</span>
               </h1>
               <p className={cityStyles.heroLead}>
                 {data.heroSubtitle}
