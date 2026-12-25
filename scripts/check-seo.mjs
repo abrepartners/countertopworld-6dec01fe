@@ -95,7 +95,7 @@ for (const p of paths) {
     for (const m of (root || '').matchAll(/<a href="([^"]+)"/g)) {
       const href = m[1];
       if (/^(tel:|mailto:|https?:|#)/.test(href)) continue;
-      const clean = href.split('#')[0] || '/';
+      const clean = href.split(/[?#]/)[0] || '/';
       if (redirectSources.has(clean)) problems.push(`${p}: static link to redirecting path ${href}`);
       else if (GATED_PATHS.has(clean)) {
         const gated = join(DIST, clean.slice(1), 'index.html');

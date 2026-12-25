@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 
-export default function SiteFooter() {
+// bookTo: where "Book a Visit" goes. Northwest Arkansas city pages pass the
+// Rogers booking link (see lib/bookPath.ts).
+export default function SiteFooter({ bookTo = '/book' }: { bookTo?: string }) {
   return (
     <footer className="py-20 px-6 lg:px-10 bg-granite border-t border-stone-gold/10" role="contentinfo">
       <div className="max-w-[1440px] mx-auto">
@@ -33,7 +35,7 @@ export default function SiteFooter() {
             <li><Link to="/builders" className="hover:text-vein-white transition-colors no-underline">Builders</Link></li>
             <li><Link to="/commercial-countertops" className="hover:text-vein-white transition-colors no-underline">Commercial</Link></li>
             <li><Link to="/designers" className="hover:text-vein-white transition-colors no-underline">Designers</Link></li>
-            <li><Link to="/book" className="hover:text-vein-white transition-colors no-underline">Book a Visit</Link></li>
+            <li><Link to={bookTo} className="hover:text-vein-white transition-colors no-underline">Book a Visit</Link></li>
             <li><Link to="/knowledge" className="hover:text-vein-white transition-colors no-underline">Knowledge Center</Link></li>
             <li><Link to="/blog" className="hover:text-vein-white transition-colors no-underline">Blog</Link></li>
             <li><Link to="/privacy-policy" className="hover:text-vein-white transition-colors no-underline">Privacy Policy</Link></li>
