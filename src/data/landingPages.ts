@@ -39,16 +39,16 @@ export function getLandingPages(claims: Claims): Record<'nwa', LandingPage> {
       region: 'Northwest Arkansas',
       metaTitle: 'Countertops in Northwest Arkansas | Rogers Showroom | Countertop World',
       metaDescription:
-        `Granite, quartz, marble and quartzite countertops for Northwest Arkansas. Pick your slab from ${claims.slabs} at our Rogers showroom, cut and installed by our own crew. Book a visit.`,
+        `Granite, quartz, marble and quartzite countertops for Northwest Arkansas. Pick your slab from ${claims.slabs} at our Rogers showroom, cut in our Rogers shop. Book a visit.`,
       kicker: 'Rogers Showroom',
       h1: 'Northwest Arkansas countertops,',
       h1Accent: 'made in Rogers.',
       lead:
-        `Walk ${claims.slabs} slabs, pick the exact one for your kitchen or bath, and leave the rest to us. Our own crew measures, cuts and installs it.`,
+        `Walk ${claims.slabs} slabs, pick the exact one for your kitchen or bath, and leave the rest to us. We measure, cut and install it.`,
       points: [
         'Granite, quartz, marble and quartzite, side by side',
         `Installed ${claims.turnaroundDays} after we template`,
-        'One crew from first measurement to final install',
+        'Cut and edge-profiled in our Rogers shop',
       ],
       calendar: {
         id: 'nr2uPqa8ofKqFcSXjhsN',
@@ -83,14 +83,13 @@ export function getLandingPages(claims: Claims): Record<'nwa', LandingPage> {
         { title: 'Visit the showroom', text: 'Bring rough sizes, photos or a cabinet door. We help you narrow it down.' },
         { title: 'Pick your slab', text: 'You choose the actual slab for your home, not a small sample.' },
         { title: 'We template', text: 'Once your cabinets are set, we measure the space digitally.' },
-        { title: 'We cut and install', text: `Our own crew installs it ${claims.turnaroundDays} after template.` },
+        { title: 'We cut and install', text: `We install it ${claims.turnaroundDays} after template.` },
       ],
       faq: [
         { q: 'Do I need an appointment?', a: 'No. You can walk in Monday through Friday, 8am to 5pm. An appointment sets aside a team member for you. Saturday visits are by private appointment.' },
         { q: 'Which towns do you serve from Rogers?', a: 'Rogers, Bentonville, Springdale, Fayetteville, Lowell, Cave Springs, Tontitown and the towns around them.' },
         { q: 'How long does it take?', a: `Installation is ${claims.turnaroundDays} after we template. We template once your cabinets are set, so picking your slab early helps.` },
         { q: 'What does it cost?', a: 'It depends on the stone, the size and the details, like the edge and the sink cutout. Bring your rough sizes and we will price your project with you.' },
-        { q: 'Do you use subcontractors?', a: 'No. Our own employees template, cut and install every job.' },
       ],
     },
   };
