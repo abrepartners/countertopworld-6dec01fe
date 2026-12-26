@@ -23,6 +23,34 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
   }
 }
 
+// Fired when a booking is actually COMPLETED in the GHL calendar widget on
+// /book (detected via the widget's `set-sticky-contacts` postMessage, which it
+// sends to the parent page only from its submission-success handler).
+//
+// Lead is the primary signal — the Meta retail ads optimize to the pixel LEAD
+// event. Schedule is kept as a secondary breadcrumb, now fired at the honest
+// moment (booking completed, not page load), so the legacy ad set optimizing
+// to SCHEDULE also starts receiving real signal until it is migrated to LEAD.
+//
+// In Google Analytics a booking is one key event, `showroom_schedule`. It does
+// not also send `generate_lead` (that is for sent forms), or one booking would
+// count as two leads. Total website leads = generate_lead + showroom_schedule.
+// The old Google Ads call here is gone: it used the Ads account number, not the
+// Google tag (AW-581349491, loaded in index.html), so Ads recorded 0 bookings.
+// Ads should import `showroom_schedule` from Analytics, so do not add both.
+export function trackBookingComplete(showroom: 'bryant' | 'rogers') {
+  if (typeof window === 'undefined') return;
+
+  if (window.fbq) {
+    window.fbq('track', 'Lead');
+    window.fbq('track', 'Schedule');
+  }
+
+  if (window.gtag) {
+    window.gtag('event', 'showroom_schedule', { showroom });
+  }
+}
+
 const PHONE_SHOWROOM: Record<string, string> = {
   '+15014818117': 'bryant',
   '+14799009119': 'rogers',
