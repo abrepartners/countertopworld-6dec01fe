@@ -15,6 +15,11 @@ export default function BookingForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
   const [sent, setSent] = useState<SentLead>();
   const [clientType, setClientType] = useState<ClientType>('Homeowner');
+  const [initialShowroom] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const showroom = new URLSearchParams(window.location.search).get('showroom')?.toLowerCase();
+    return showroom === 'rogers' ? 'Rogers' : showroom === 'bryant' ? 'Bryant' : undefined;
+  });
   if (sent) return <LeadNextStep lead={sent} />;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -39,7 +44,7 @@ export default function BookingForm() {
         <div className="grid sm:grid-cols-2 gap-3">
           {(Object.keys(SHOWROOMS) as ShowroomKey[]).map((r) => (
             <label key={r} className="relative cursor-pointer">
-              <input type="radio" name="preferredLocation" value={r} required className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+              <input type="radio" name="preferredLocation" value={r} defaultChecked={r === initialShowroom} required className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" />
               <span className="block rounded-[6px] px-5 py-4 border border-stone-gold/20 transition-colors duration-300 peer-hover:border-stone-gold/40 peer-checked:border-stone-gold peer-checked:bg-stone-gold/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-stone-gold">
                 <span className="block text-[17px] text-vein-white mb-1">{r}</span>
                 <span className="block text-[14px] text-cool-gray font-light leading-relaxed">{SHOWROOMS[r].street}<br />{SHOWROOMS[r].city}</span>
