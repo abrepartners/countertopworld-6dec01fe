@@ -6,9 +6,10 @@
 
 import fs__claims from 'node:fs';
 const CLAIMS = JSON.parse(fs__claims.readFileSync(new URL('../src/data/claims.json', import.meta.url)));
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'fs';
 import { dirname, join } from 'path';
-import { transform } from 'esbuild';
+import { build, transform } from 'esbuild';
+import { pathToFileURL } from 'node:url';
 
 // Same rule as telHref() in src/lib/utils.ts: displayed US number -> +1XXXXXXXXXX.
 const e164 = (phone) => { const d = phone.replace(/[^0-9]/g, ''); return `+1${d.length === 11 && d.startsWith('1') ? d.slice(1) : d}`; };
@@ -43,7 +44,36 @@ const { CENTRAL_SHOWROOM_SERVICE } = await loadTsModule('src', 'data', 'cityPage
 const ORIGIN = 'https://countertopworldar.com';
 const DEFAULT_OG_IMAGE = 'https://storage.googleapis.com/gpt-engineer-file-uploads/wQneyghQcNSs2stXUaHo0G5Qhxe2/social-images/social-1772306326393-countertop_world_northwest_arkansas1.webp';
 
+const { listedRoles, careerPageHead, jobPosting } = await loadTsModule('src', 'data', 'careers.ts');
+const careerRoutes = [careerPageHead(), ...listedRoles.map(careerPageHead)];
+// Render the same components so the static form and copy cannot drift from React.
+const careerBundlePath = join(DIST, '.careers-render.mjs');
+const careerBundle = await build({
+  stdin: {
+    contents: `import { createElement } from 'react';
+      import { renderToString } from 'react-dom/server';
+      import { MemoryRouter } from 'react-router-dom';
+      import CareersPage from './src/pages/Careers';
+      import CareerRolePage from './src/pages/CareerRole';
+      export function renderCareer(role) {
+        return renderToString(createElement(MemoryRouter, {},
+          createElement(role ? CareerRolePage : CareersPage, role ? { role } : {})));
+      }`,
+    resolveDir: join(import.meta.dirname, '..'), loader: 'tsx',
+  },
+  bundle: true, packages: 'external', platform: 'node', format: 'esm', write: false,
+  jsx: 'automatic',
+});
+writeFileSync(careerBundlePath, careerBundle.outputFiles[0].text);
+let renderCareer;
+try {
+  ({ renderCareer } = await import(pathToFileURL(careerBundlePath).href));
+} finally {
+  unlinkSync(careerBundlePath);
+}
+
 const routes = [
+  ...careerRoutes,
   // Material pages — head comes from src/data/stonePages.ts, the same
   // fields StonePageLayout passes to applyPageHead (fixes the old mismatch
   // between the prerendered and client-side titles).
@@ -365,6 +395,7 @@ const CRAWL_LINKS = [
   ['/stones/porcelain', 'Porcelain'],
   ['/stones/soapstone-onyx', 'Soapstone and Onyx'],
   ['/builders', 'Builders'],
+  ['/careers', 'Careers'],
   ['/commercial-countertops', 'Commercial Countertops'],
   ['/solid-surface-countertops', 'Solid Surface Countertops'],
   ['/designers', 'Designers'],
@@ -949,6 +980,16 @@ function render(route) {
     html = html.replace(/<div id="root">\s*<\/div>/, `<div id="root">\n      ${buildersBodyHtml()}\n    </div>`);
   }
 
+  if (route.path === '/careers' || route.path.startsWith('/careers/')) {
+    const role = listedRoles.find(item => route.path === `/careers/${item.slug}`);
+    // Retail price ranges do not describe a job posting.
+    html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+    if (role) {
+      html = html.replace('</head>', `<script type="application/ld+json" id="career-job-schema-ssr">${JSON.stringify(jobPosting(role))}</script>\n</head>`);
+    }
+    html = html.replace(/<div id="root">\s*<\/div>/, () => `<div id="root">${renderCareer(role)}</div>`);
+  }
+
   return html;
 }
 
@@ -962,3 +1003,11 @@ for (const route of routes) {
 }
 
 console.log(`Prerendered ${count} routes.`);
+
+const sitemapPath = join(import.meta.dirname, '..', 'public', 'sitemap.xml');
+const careerSitemap = `  <!-- Careers: generated from src/data/careers.ts -->
+${careerRoutes.map(route => `  <url><loc>${ORIGIN}${route.path}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`).join('\n')}
+  <!-- End careers -->`;
+const sitemap = readFileSync(sitemapPath, 'utf-8').replace(/ {2}<!-- Careers: generated[\s\S]*? {2}<!-- End careers -->\n?/, '').replace('</urlset>', `${careerSitemap}\n</urlset>`);
+writeFileSync(sitemapPath, sitemap);
+writeFileSync(join(DIST, 'sitemap.xml'), sitemap);

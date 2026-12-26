@@ -1,4 +1,5 @@
 import claims from '@/data/claims.json';
+import { listedRoles } from './data/careers';
 import { useEffect, useState, useRef, useCallback, lazy, Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import {
@@ -25,6 +26,8 @@ const QuartzitePage = lazy(() => import('./pages/Quartzite'));
 const PorcelainPage = lazy(() => import('./pages/Porcelain'));
 const SoapstoneOnyxPage = lazy(() => import('./pages/SoapstoneOnyx'));
 const BookShowroom = lazy(() => import('./pages/BookShowroom'));
+const CareersPage = lazy(() => import('./pages/Careers'));
+const CareerRolePage = lazy(() => import('./pages/CareerRole'));
 const BuildersPage = lazy(() => import('./pages/Builders'));
 const DesignersPage = lazy(() => import('./pages/Designers'));
 const Blog = lazy(() => import('./pages/Blog'));
@@ -810,6 +813,8 @@ export default function App() {
       <Route path="/stones/quartzite" element={<QuartzitePage />} />
       <Route path="/stones/porcelain" element={<PorcelainPage />} />
       <Route path="/stones/soapstone-onyx" element={<SoapstoneOnyxPage />} />
+      <Route path="/careers" element={<CareersPage />} />
+      {listedRoles.map(role => <Route key={role.slug} path={`/careers/${role.slug}`} element={<CareerRolePage key={role.slug} role={role} />} />)}
       <Route path="/builders" element={<BuildersPage />} />
       <Route path="/commercial-countertops" element={<CommercialCountertopsPage />} />
       <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />

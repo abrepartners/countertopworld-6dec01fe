@@ -23,6 +23,12 @@ export function trackLead(data?: { eventId?: string; value?: number; currency?: 
   }
 }
 
+export function trackJobApplication(jobRole: string) {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'job_application', { job_role: jobRole });
+  }
+}
+
 // Fired when a booking is actually COMPLETED in the GHL calendar widget on
 // /book (detected via the widget's `set-sticky-contacts` postMessage, which it
 // sends to the parent page only from its submission-success handler).
