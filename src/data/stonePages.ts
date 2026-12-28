@@ -143,7 +143,7 @@ export const stonePages: Record<string, StonePageData> = {
     highlight: 'The most important thing: Seal your granite countertops once a year. This 15-minute task is the key to keeping granite looking beautiful for decades.',
     sections: [
       { title: 'Daily Cleaning', content: 'Use a stone-specific cleaner or a few drops of pH-neutral dish soap with warm water. Wipe with a soft cloth and dry. Avoid paper towels on polished surfaces — they can leave micro-scratches over time.' },
-      { title: 'What to Avoid', content: ['<strong>Acidic cleaners:</strong> Vinegar, lemon juice, and citrus-based cleaners can etch the surface', '<strong>Ammonia or bleach:</strong> These strip the sealer and can discolor the stone', '<strong>Leaving spills:</strong> Blot (don\'t wipe) spills immediately — especially wine, coffee, and oil'] },
+      { title: 'What to Avoid', content: ['<strong>Acidic cleaners:</strong> Avoid vinegar, lemon juice and citrus-based cleaners. Clean with mild soap and water.', '<strong>Ammonia or bleach:</strong> These strip the sealer and can discolor the stone', '<strong>Leaving spills:</strong> Blot (don\'t wipe) spills immediately — especially wine, coffee, and oil'] },
       { title: 'Why Sealing Matters', content: "Granite is a natural stone with microscopic pores. Sealing fills these pores, creating a barrier against stains and moisture. A properly sealed granite countertop is remarkably resistant to everyday spills." },
     ],
     bottomHighlight: 'We can help: Countertop World offers guidance on the right sealers and maintenance schedule for your specific granite variety.',
@@ -339,7 +339,7 @@ export const stonePages: Record<string, StonePageData> = {
       { title: 'UV Stable', desc: "Quartzite won't fade in sunlight, making it suitable for outdoor applications and sun-drenched kitchens." },
     ],
     brandsTitle: 'Sought-After Varieties',
-    brandsText: "We source exceptional quartzite including Taj Mahal (warm cream with soft gold veining), Super White (clean white with subtle gray), Calacatta Macaubas (bold marble-like veining), Sea Pearl (silver and blue-gray movement), and Fantasy Brown (warm browns with white veining).",
+    brandsText: "We source exceptional quartzite including Taj Mahal (warm cream with soft gold veining), Calacatta Macaubas (bold marble-like veining), and Sea Pearl (silver and blue-gray movement).",
   },
   care: {
     highlight: 'Good news: Quartzite is significantly more forgiving than marble. It requires similar care to granite — annual sealing and sensible daily cleaning.',
@@ -377,17 +377,12 @@ export const stonePages: Record<string, StonePageData> = {
     ],
     listTitle: 'Style Compatibility',
     listItems: [
-      '<strong>Modern:</strong> Super White quartzite with clean-lined cabinetry and matte black hardware',
       '<strong>Transitional:</strong> Taj Mahal quartzite with warm wood and mixed metals',
       '<strong>Contemporary:</strong> Calacatta Macaubas with waterfall edges and integrated lighting',
-      '<strong>Traditional:</strong> Fantasy Brown with raised-panel cabinets and classic fixtures',
     ],
     varieties: [
       { name: 'Taj Mahal', swatch: 'linear-gradient(135deg, #f5efe5 0%, #e2d5c0 30%, #c8b79a 50%, #f5efe5 100%)', images: [
         { src: '/materials/quartzite.webp', alt: 'Taj Mahal quartzite slab detail with soft taupe and amber movement', caption: 'Taj Mahal — creamy with soft amber movement' },
-      ]},
-      { name: 'Super White', swatch: 'linear-gradient(135deg, #faf8f4 0%, #ece8e0 30%, #d8d2c8 50%, #faf8f4 100%)', images: [
-        { src: '/materials/var-quartzite-super-white.webp', alt: 'Super White quartzite slab detail, pristine bright white with cool gray striations', caption: 'Super White — pristine, refined, minimalist' },
       ]},
       { name: 'Fusion Wow', swatch: 'linear-gradient(135deg, #d4c4a8 0%, #a08060 30%, #6b4e38 50%, #d4c4a8 70%, #8a6b50 100%)', images: [
         { src: '/materials/var-quartzite-fusion.webp', alt: 'Fusion Wow exotic quartzite slab detail with dramatic earth-tone veining', caption: 'Fusion Wow — dramatic earth-tone statement' },
@@ -525,7 +520,7 @@ export const stonePages: Record<string, StonePageData> = {
   metaTitle: "Soapstone & Onyx Countertops in Arkansas | Countertop World",
   metaDescription: "Soapstone and onyx countertops fabricated and installed by Countertop World in Rogers and Bryant, Arkansas. Care tips, design ideas, and whether these stones suit your home.",
   heroImage: '/materials/hero-onyx.webp',
-  heroImageAlt: 'Dark soapstone countertop with velvety matte finish',
+  heroImageAlt: 'Backlit onyx slab with amber and gold bands',
   subtitle: "From soapstone's velvety warmth to onyx's translucent drama. Statement pieces for homeowners who dare to be different.",
   stoneInterest: 'Soapstone & Onyx',
   overview: {

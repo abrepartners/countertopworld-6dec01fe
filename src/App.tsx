@@ -473,7 +473,6 @@ const stoneTypes = [
   ]},
   { name: 'Quartzite', accent: '#B87333', swatch: 'linear-gradient(135deg, #f5efe5 0%, #e2d5c0 30%, #c8b79a 50%, #f5efe5 100%)', link: '/stones/quartzite', images: [
     { src: '/materials/insp/qt-taj-mahal-kitchen.webp', label: 'Taj Mahal — Open Kitchen' },
-    { src: '/materials/insp/qt-super-white-minimal.webp', label: 'Super White — Minimalist Kitchen' },
     { src: '/materials/insp/qt-fusion-statement.webp', label: 'Fusion Wow — Statement Island' },
     { src: '/materials/insp/qt-taj-breakfast-bar.webp', label: 'Taj Mahal — Breakfast Bar' },
   ]},
@@ -483,7 +482,7 @@ const stoneTypes = [
     { src: '/materials/insp/pc-bath-counter.webp', label: 'Porcelain — Powder Room' },
     { src: '/materials/insp/pc-outdoor-kitchen.webp', label: 'Porcelain — Outdoor Kitchen' },
   ]},
-  { name: 'Soapstone', accent: '#8A8A8A', swatch: 'linear-gradient(135deg, #5a5a5a 0%, #4a4a4a 40%, #3a3a3a 60%, #5a5a5a 100%)', link: '/stones/soapstone-onyx', images: [
+  { name: 'Soapstone & Onyx', accent: '#8A8A8A', swatch: 'linear-gradient(135deg, #5a5a5a 0%, #4a4a4a 40%, #3a3a3a 60%, #5a5a5a 100%)', link: '/stones/soapstone-onyx', images: [
     { src: '/materials/insp/ss-classic-farmhouse.webp', label: 'Classic Soapstone — Farmhouse Kitchen' },
     { src: '/materials/insp/ss-backlit-onyx-bar.webp', label: 'Backlit Onyx — Home Bar' },
     { src: '/materials/insp/ss-soapstone-vanity.webp', label: 'Soapstone — Guest Bathroom' },
