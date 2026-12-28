@@ -323,49 +323,72 @@ export const stonePages: Record<string, StonePageData> = {
   slug: 'quartzite',
   tag: 'Premium',
   title: 'Quartzite Countertops',
-  metaTitle: "Quartzite Countertops — Rogers & Bryant, AR | Countertop World",
-  metaDescription: "Quartzite countertops fabricated and installed by Countertop World in Rogers and Bryant, Arkansas. Care tips, cost factors, design ideas, and whether quartzite is right for you.",
+  h1: 'Taj Mahal and Natural Quartzite Countertops',
+  metaTitle: "Taj Mahal Quartzite Countertops in Rogers and Bryant, AR",
+  metaDescription: "Compare Taj Mahal and other natural quartzite in person at our Rogers and Bryant showrooms. Detailed design and careful stone work from Countertop World.",
   heroImage: '/materials/hero-quartzite.webp',
   heroImageAlt: 'White quartzite countertop with soft veining in a luxury bathroom',
-  subtitle: 'The look of marble with the strength of granite. Natural beauty without compromise — for homeowners who want it all.',
+  subtitle: 'Discover the warm cream tones and soft gold movement of Taj Mahal quartzite. Choose your slab in person and let us plan the details around your kitchen, island or bath.',
   stoneInterest: 'Quartzite',
+  lead: [
+    {
+      heading: 'Taj Mahal quartzite',
+      paragraphs: [
+        'Taj Mahal is a natural quartzite with a warm cream background and soft gold movement. It is calm enough for a large island and warm enough to sit well with wood, brass and painted cabinets.',
+        'It is also a hard stone. Quartz, the mineral that quartzite is made of, rates 7 on the Mohs hardness scale. That is harder than glass or a knife blade. Genuine quartzite also resists the dull marks that lemon and vinegar leave on marble.',
+        'No two slabs are the same. One can be almost plain. The next can carry long gold lines. That is why we ask you to see the full slab and not a small sample.',
+      ],
+    },
+    {
+      heading: 'Planned around your slab',
+      paragraphs: [
+        'The details make the kitchen. We help you decide where the seams go, how the pattern turns down a waterfall side, and how a full height backsplash meets the counter. A mitered edge can make the top look thicker. When two matching slabs are available, they can mirror each other across an island. Bring your plans, your cabinet door and your designer.',
+      ],
+    },
+    {
+      heading: 'Taj Mahal quartzite or Taj look quartz?',
+      paragraphs: [
+        'Many people love the Taj Mahal color and then learn there are two ways to get it. One is natural quartzite. The other is engineered quartz made to look like it. Both can be a good choice. They are not the same material.',
+      ],
+      table: {
+        headers: ['', 'Taj Mahal quartzite', 'Taj look quartz'],
+        rows: [
+          ['What it is', 'Natural stone', 'Made from quartz and resin'],
+          ['Pattern', 'Every slab is different', 'Designed, and more even from slab to slab'],
+          ['Sunlight', 'Resists sunlight', 'The resin can turn yellow in strong sun. Best kept indoors'],
+          ['Heat', 'Use a trivet under hot pots and pans', 'Use a trivet. Heat can damage the resin'],
+          ['Sealing', 'Depends on the stone. We explain what your slab needs', 'No sealing'],
+        ],
+      },
+      after: 'See them side by side. Put them next to your cabinet door and decide with your own eyes. Call ahead and we will plan your visit around the slabs you want to see.',
+    },
+    {
+      heading: 'How quartzite differs from marble',
+      paragraphs: [
+        'Quartzite scratches glass and resists etching from lemon juice. Marble generally etches. Granite can also pass both tests, so ask us to explain the results using a sample. Please do not test a finished countertop.',
+      ],
+    },
+  ],
   overview: {
     heading: 'What Is Quartzite?',
     intro: 'Quartzite is a natural metamorphic rock formed when sandstone is subjected to extreme heat and pressure. It rates a 7 on the Mohs hardness scale — harder than granite — while offering the luminous, veined appearance that many associate with marble. Important: quartzite is NOT the same as engineered quartz.',
     cards: [
       { title: "Marble's Look, Granite's Strength", desc: 'Quartzite delivers the soft, veined beauty of marble with durability that exceeds most natural stones. It\'s the best of both worlds.' },
       { title: 'Exceptional Hardness', desc: 'At 7 on the Mohs scale (granite is 6-7), quartzite is extremely resistant to scratching and chipping in daily kitchen use.' },
-      { title: 'Heat Resistant', desc: "Unlike engineered quartz, natural quartzite handles heat beautifully. Hot pots and pans won't damage the surface." },
+      { title: 'Hot pots and pans', desc: 'Use a trivet under hot pots and pans to protect your countertop.' },
       { title: 'UV Stable', desc: "Quartzite won't fade in sunlight, making it suitable for outdoor applications and sun-drenched kitchens." },
     ],
     brandsTitle: 'Sought-After Varieties',
     brandsText: "We source exceptional quartzite including Taj Mahal (warm cream with soft gold veining), Calacatta Macaubas (bold marble-like veining), and Sea Pearl (silver and blue-gray movement).",
   },
   care: {
-    highlight: 'Good news: Quartzite is significantly more forgiving than marble. It requires similar care to granite — annual sealing and sensible daily cleaning.',
+    highlight: 'Good news: Quartzite is significantly more forgiving than marble. It requires similar care to granite — sensible daily cleaning, and sealing when the stone needs it.',
     sections: [
-      { title: 'Sealing', content: "Seal quartzite once a year with a quality impregnating stone sealer. Some denser quartzites may need sealing less frequently. We'll advise you based on your specific variety." },
+      { title: 'Sealing', content: 'Sealing depends on the individual stone and its porosity. We will explain whether your slab needs sealing and how to care for it. Ask how the finish and any resin treatment affect care.' },
       { title: 'Daily Cleaning', content: 'Use a pH-neutral stone cleaner or mild dish soap with warm water. Avoid acidic cleaners (though quartzite is much more resistant to etching than marble).' },
-      { title: 'What Makes Quartzite Easier Than Marble', content: ["<strong>More scratch-resistant:</strong> Quartzite's hardness means knives and abrasive objects are less likely to leave marks", '<strong>More etch-resistant:</strong> While not immune, quartzite handles acidic spills much better than marble', '<strong>More heat-resistant:</strong> Hot pans and trivets are less of a concern'] },
+      { title: 'What Makes Quartzite Easier Than Marble', content: ["<strong>More scratch-resistant:</strong> Quartzite's hardness means knives and abrasive objects are less likely to leave marks", '<strong>More etch-resistant:</strong> While not immune, quartzite handles acidic spills much better than marble'] },
     ],
     bottomHighlight: "Bottom line: If you can handle granite's maintenance level, quartzite is no harder to care for — and you get marble-like beauty in return.",
-  },
-  cost: {
-    intro: 'Quartzite is a premium natural stone, typically ranging from <strong>$70 to $200+ per square foot installed</strong>. It sits at the higher end of natural stone pricing, reflecting its rarity and exceptional properties.',
-    factors: [
-      { title: 'Pattern Rarity', desc: 'Exotic movement and rare color combinations command top dollar. Taj Mahal quartzite, for example, is highly sought-after and priced accordingly.' },
-      { title: 'Origin', desc: 'Brazil is the primary source for premium quartzite. Transportation, import costs, and limited supply from specific quarries affect pricing.' },
-      { title: 'Slab Selection', desc: 'Bookmatched pairs and large, flawless slabs cost more. The specific slab you choose affects the price significantly.' },
-    ],
-    tableHeaders: ['Material', 'Installed Cost/sq ft', 'Hardness', 'Maintenance'],
-    tableRows: [
-      { cells: ['<strong>Quartzite</strong>', '$70 – $200+', '7 (Mohs)', 'Moderate'] },
-      { cells: ['Marble', '$75 – $250+', '3-5 (Mohs)', 'High'] },
-      { cells: ['Engineered Quartz', '$50 – $150', '7 (Mohs)*', 'Very Low'] },
-      { cells: ['Natural Granite', '$40 – $200+', '6-7 (Mohs)', 'Moderate'] },
-    ],
-    footnote: '*Engineered quartz hardness is from the quartz content, but resin binders affect heat and UV resistance.',
-    highlight: "The value proposition: Quartzite costs more than granite but offers marble's aesthetic with granite-level (or better) durability. For many homeowners, it's the perfect compromise. Contact us for a personalized quote.",
   },
   design: {
     intro: "Quartzite is the designer's stone — it works everywhere marble does, with fewer compromises.",
@@ -400,10 +423,10 @@ export const stonePages: Record<string, StonePageData> = {
   },
   faq: [
     { question: 'Is quartzite the same as engineered quartz?', answer: 'No — they are completely different materials. Quartzite is a natural stone (metamorphic sandstone). Engineered quartz is a manufactured product made from ground quartz and polymer resins. They share a name but differ in origin, properties, and care requirements.' },
-    { question: 'Does quartzite need sealing?', answer: 'Yes. Like granite, quartzite should be sealed annually with an impregnating stone sealer. Some denser quartzites absorb less and may need sealing less frequently.' },
-    { question: 'Can quartzite handle hot pans?', answer: "Yes. Natural quartzite has excellent heat resistance and can handle hot cookware without damage — a significant advantage over engineered quartz, which can be damaged by high heat." },
+    { question: 'Does quartzite need sealing?', answer: 'Sealing depends on the individual stone and its porosity. We will explain whether your slab needs sealing and how to care for it. Ask how the finish and any resin treatment affect care.' },
+    { question: 'Can quartzite handle hot pans?', answer: 'Use a trivet under hot pots and pans to protect your countertop.' },
     { question: 'Is quartzite more durable than granite?', answer: 'Quartzite is slightly harder than most granites (7 vs. 6-7 on the Mohs scale) and is extremely scratch-resistant. Both are excellent in terms of overall durability for countertop use.' },
-    { question: 'Why is quartzite expensive?', answer: "Quartzite's premium pricing reflects its rarity (limited quarries, mostly in Brazil), the difficulty of fabrication (its hardness makes it harder to cut), and its unique combination of marble aesthetics with superior durability." },
+    { question: 'What shapes my quote?', answer: 'Your slab, layout, edge profile and backsplash shape your quote. Bring your plans and we will review the details with you.' },
   ],
   local: {
     "heading": "Choosing quartzite in Rogers or Bryant",

@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, type ReactNode } from 'react';
+import { useState, useCallback, useMemo, useRef, useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, ChevronRight } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
@@ -14,16 +14,26 @@ export interface DecisionCard { type: 'yes' | 'maybe' | 'no'; title: string; ite
 export interface FAQItem { question: string; answer: string }
 export interface TableRow { cells: string[] }
 
+export interface LeadSection {
+  heading: string;
+  paragraphs?: string[];
+  table?: { headers: string[]; rows: string[][] };
+  after?: string;
+}
+
 export interface StonePageData {
   slug: string;
   tag: string;
   title: string;
+  h1?: string; // page heading, when it differs from the short title
   metaTitle: string;
   metaDescription: string;
   heroImage: string;
   heroImageAlt: string;
   subtitle: string;
   stoneInterest: string;
+  // Shown at the top of the Overview tab.
+  lead?: LeadSection[];
   overview: {
     heading: string;
     intro: string;
@@ -36,7 +46,8 @@ export interface StonePageData {
     sections: { title: string; content: string | string[] }[];
     bottomHighlight?: string;
   };
-  cost: {
+  // Pages without cost data have no Cost Guide tab.
+  cost?: {
     intro: string;
     factors: StoneCard[];
     tableHeaders: string[];
@@ -160,6 +171,42 @@ function InfoCards({ cards }: { cards: StoneCard[] }) {
   );
 }
 
+function LeadSections({ sections }: { sections: LeadSection[] }) {
+  const text = 'text-[15px] text-cool-gray font-light leading-relaxed mb-4';
+  return (
+    <>
+      {sections.map((s) => (
+        <section key={s.heading} className="mb-12">
+          <h2 className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">{s.heading}</h2>
+          {s.paragraphs?.map((p) => <p key={p} className={text}>{p}</p>)}
+          {s.table && (
+            <div className="overflow-x-auto my-6 rounded-[12px] border border-stone-gold/15">
+              <table className="w-full text-[14px] border-collapse">
+                <thead>
+                  <tr>
+                    {s.table.headers.map((h, i) => (
+                      <th key={i} scope="col" className="bg-granite text-stone-gold px-3 sm:px-4 py-3 text-left align-bottom font-mono text-[11px] tracking-[1px] sm:tracking-[2px] uppercase">{h || <span className="sr-only">Compare</span>}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.table.rows.map(([label, ...cells]) => (
+                    <tr key={label} className="border-t border-stone-gold/10 align-top">
+                      <th scope="row" className="px-3 sm:px-4 py-3 text-left font-medium text-vein-white">{label}</th>
+                      {cells.map((cell, i) => <td key={i} className="px-3 sm:px-4 py-3 text-cool-gray">{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {s.after && <p className={text}>{s.after}</p>}
+        </section>
+      ))}
+    </>
+  );
+}
+
 function DecisionGrid({ cards }: { cards: DecisionCard[] }) {
   const colors = {
     yes: { bg: 'bg-emerald-900/20', border: 'border-emerald-700/30', title: 'text-emerald-400' },
@@ -199,6 +246,7 @@ const tabLabels: { key: TabKey; label: string }[] = [
 
 export default function StonePageLayout({ data }: { data: StonePageData }) {
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
+  const tabs = useMemo(() => tabLabels.filter((t) => t.key !== 'cost' || data.cost), [data.cost]);
   const tabListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -240,7 +288,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
   }, [data.metaTitle, data.metaDescription, data.faq, data.slug, data.heroImage, data.title]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    const keys = tabLabels.map(t => t.key);
+    const keys = tabs.map(t => t.key);
     const idx = keys.indexOf(activeTab);
     let next = idx;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { next = (idx + 1) % keys.length; e.preventDefault(); }
@@ -249,10 +297,10 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
     else if (e.key === 'End') { next = keys.length - 1; e.preventDefault(); }
     if (next !== idx) {
       setActiveTab(keys[next]);
-      const tabs = tabListRef.current?.querySelectorAll('[role="tab"]');
-      (tabs?.[next] as HTMLElement)?.focus();
+      const buttons = tabListRef.current?.querySelectorAll('[role="tab"]');
+      (buttons?.[next] as HTMLElement)?.focus();
     }
-  }, [activeTab]);
+  }, [activeTab, tabs]);
 
   return (
     <div className="min-h-screen bg-obsidian antialiased">
@@ -283,7 +331,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
         </div>
         <div className="relative z-10">
           <span className="inline-block font-mono text-[10px] tracking-[4px] uppercase text-stone-gold bg-stone-gold/10 border border-stone-gold/20 px-3.5 py-1 rounded-[6px] mb-4">{data.tag}</span>
-          <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light tracking-tight leading-tight mb-4 text-vein-white">{data.title}</h1>
+          <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light tracking-tight leading-tight mb-4 text-vein-white">{data.h1 ?? data.title}</h1>
           <p className="text-[clamp(15px,2vw,18px)] text-cool-gray max-w-[600px] mx-auto font-light leading-relaxed">{data.subtitle}</p>
         </div>
       </header>
@@ -291,7 +339,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
       {/* Sticky Tabs */}
       <div className="sticky top-14 z-40 bg-obsidian/92 backdrop-blur-lg border-b border-stone-gold/15 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
         <div ref={tabListRef} className="flex justify-center gap-0 px-4 min-w-max mx-auto" role="tablist" aria-label={`${data.title} guide sections`}>
-          {tabLabels.map(({ key, label }) => (
+          {tabs.map(({ key, label }) => (
             <button
               key={key}
               role="tab"
@@ -316,6 +364,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
       {/* Tab Panels — all rendered in DOM for crawlers, hidden via CSS */}
       <main className="max-w-[900px] mx-auto px-6 py-12">
         <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className={activeTab === 'overview' ? 'animate-fade-in' : 'hidden'}>
+            {data.lead && <LeadSections sections={data.lead} />}
             <h2 className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">{data.overview.heading}</h2>
             <p className="text-[15px] text-cool-gray font-light leading-relaxed mb-4">{data.overview.intro}</p>
             <InfoCards cards={data.overview.cards} />
@@ -341,6 +390,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
             {data.care.bottomHighlight && <Highlight>{data.care.bottomHighlight}</Highlight>}
         </div>
 
+        {data.cost && (
         <div role="tabpanel" id="panel-cost" aria-labelledby="tab-cost" className={activeTab === 'cost' ? 'animate-fade-in' : 'hidden'}>
             <h2 className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">Cost Guide</h2>
             <p className="text-[15px] text-cool-gray font-light leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: data.cost.intro }} />
@@ -374,6 +424,7 @@ export default function StonePageLayout({ data }: { data: StonePageData }) {
             {data.cost.footnote && <p className="text-[12px] text-cool-gray/50 mt-2">{data.cost.footnote}</p>}
             <Highlight>{data.cost.highlight}</Highlight>
         </div>
+        )}
 
         <div role="tabpanel" id="panel-design" aria-labelledby="tab-design" className={activeTab === 'design' ? 'animate-fade-in' : 'hidden'}>
             <h2 className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-tight mb-6 text-vein-white">Design Inspiration</h2>
