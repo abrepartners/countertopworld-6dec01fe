@@ -71,7 +71,7 @@ export const commercialContent = {
     'Our Rogers shop covers Northwest Arkansas and our Bryant shop covers Central Arkansas, each with its own install crews.',
   locations: [
     { name: 'Rogers — Northwest Arkansas', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', phoneHref: 'tel:+14799009119', hours: 'Mon–Fri 8am–5pm', areaPath: '/areas/rogers' },
-    { name: 'Bryant — Central Arkansas', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', phoneHref: 'tel:+15014818117', hours: 'Mon–Fri 8am–5pm · Saturday 9 to 1, luxury appointments only', areaPath: '/areas/bryant' },
+    { name: 'Bryant — Central Arkansas', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', phoneHref: 'tel:+15014818117', hours: 'Mon–Fri 8am–5pm · Saturday by appointment only', areaPath: '/areas/bryant' },
   ],
 
   faqHeading: 'Commercial countertop questions',

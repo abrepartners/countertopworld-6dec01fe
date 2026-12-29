@@ -480,7 +480,7 @@ export default function DesignersPage() {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[
-                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon-Fri 8am-5pm / Saturday 9 to 1, luxury appointments only', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
+                  { name: 'Central Arkansas', city: 'Bryant', badge: 'Flagship', address: '26096 Interstate 30, Bryant, AR 72022', phone: '(501) 481-8117', hours: 'Mon-Fri 8am-5pm / Saturday by appointment only', features: ['5,000+ sq ft showroom', 'Sasso-Lux technology center'], img: '/showrooms/bryant.webp', mapQuery: 'Countertop+World,26096+Interstate+30,Bryant,AR+72022' },
                   { name: 'Northwest Arkansas', city: 'Rogers', badge: 'New', address: '1706 W Commerce Dr, Rogers, AR 72756', phone: '(479) 900-9119', hours: 'Mon-Fri 8am-5pm', features: ['18,700 sq ft facility', '1,000+ slabs on-site'], img: '/showrooms/rogers.webp', mapQuery: 'Countertop+World,1706+W+Commerce+Dr,Rogers,AR+72756' },
                 ].map((loc, idx) => (
                   <article key={idx} className="border border-stone-gold/10 rounded-[12px] overflow-hidden group hover:border-stone-gold/25 transition-all duration-500 bg-granite">
