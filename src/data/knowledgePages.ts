@@ -764,7 +764,7 @@ export const knowledgePages: KnowledgePage[] = [
       { title: 'How to Choose a Countertop Fabricator in Arkansas', href: '/blog/how-to-choose-countertop-fabricator-arkansas' },
       { title: 'Countertop Pricing Guide: What Affects the Final Cost', href: '/knowledge/countertop-pricing-guide' },
       { title: 'Schedule Your Template Appointment', href: '/book' },
-      { title: 'Visit a Countertop World Showroom', href: '/locations' },
+      { title: 'Visit a Countertop World Showroom', href: '/areas' },
     ],
   },
   {
@@ -887,7 +887,7 @@ export const knowledgePages: KnowledgePage[] = [
     relatedLinks: [
       { title: 'The Countertop Fabrication Process, Explained', href: '/knowledge/countertop-fabrication-process' },
       { title: 'How to Choose the Right Countertop Material', href: '/knowledge/countertop-design-selection' },
-      { title: 'What to Ask Your Fabricator Before Templating', href: '/blog/questions-to-ask-fabricator' },
+      { title: 'What to Ask Your Fabricator Before Templating', href: '/knowledge/questions-to-ask-countertop-fabricator' },
       { title: 'Schedule a Consultation with Countertop World', href: '/book' },
     ],
   },
