@@ -80,6 +80,7 @@ const PROJECT_PHOTOS = {
   "vanity-top-veining-close": "Close view along a polished vanity top with flowing brown and gray veins",
   "bath-floating-vanities-veined-walls": "Bathroom with two floating vanities, veined walls and floor, and a large window",
   "kitchen-black-white-waterfall-island": "Kitchen island with a black and white waterfall edge, white cabinets and two glass pendant lights",
+  "kitchen-black-white-veined-island-close": "Close view of a kitchen island with bold black and white veining, a waterfall edge, an undermount sink and white cabinets",
   "patio-outdoor-kitchen": "Covered patio with a wood ceiling, fans and an outdoor kitchen counter with a grill",
   "bath-veined-walk-in-shower": "Glass walk-in shower with brown veined walls beside a white vanity top",
 } as const;
@@ -91,7 +92,7 @@ export const CITY_HERO_PHOTOS: Record<string, readonly ProjectPhotoId[]> = {
   "rogers": ["kitchen-dark-waterfall-island", "kitchen-slab-range-wall", "bath-two-gray-vanities"],
   "bentonville": ["kitchen-wood-island-copper-pendants", "bath-black-veined-tub", "bar-wall-and-waterfall-island"],
   "fayetteville": ["kitchen-gray-veined-island", "bath-white-vanity-glass-shower", "coffee-bar-black-stone"],
-  "springdale": ["kitchen-gray-island-white-top", "bath-brown-veined-vanity", "wet-bar-leaf-tile"],
+  "springdale": ["kitchen-black-white-veined-island-close", "bath-brown-veined-vanity", "kitchen-gray-island-white-top"],
   "little-rock": ["kitchen-blue-island", "bath-freestanding-tub-vanities", "kitchen-gray-veined-counter-run"],
   "bryant": ["kitchen-walnut-island-aisle", "laundry-black-counters", "bath-corner-brown-veined-vanity"],
   "benton": ["kitchen-gray-island-bar-wall", "bath-wood-vanity-white-top", "kitchen-hex-tile-small-island"],
