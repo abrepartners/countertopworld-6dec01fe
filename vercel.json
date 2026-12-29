@@ -422,6 +422,16 @@
       "permanent": true
     },
     {
+      "source": "/little-rock-countertops",
+      "destination": "/areas/little-rock",
+      "permanent": true
+    },
+    {
+      "source": "/little-rock-countertops/",
+      "destination": "/areas/little-rock",
+      "permanent": true
+    },
+    {
       "source": "/little-rock",
       "destination": "/areas/little-rock",
       "permanent": true
