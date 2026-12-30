@@ -113,7 +113,8 @@ export const stonePages: Record<string, StonePageData> = {
       "We hold manufacturer certifications from Cambria, Caesarstone, and Silestone, along with Dekton, Neolith, and Lapitec. If your designer or builder has specified one of those brands by name, certified fabrication is what keeps the manufacturer warranty intact.",
       "Quartz is consistent from slab to slab, which makes it a practical choice when tops need to match across a subdivision, an apartment building, or a run of commercial spaces. See our [builder and contractor program](/builders) and [commercial countertop fabrication](/commercial-countertops) for how those projects are scheduled.",
       "Our technicians digitally template after cabinets are set, the tops are cut and edge-profiled in our own shop, and our crew installs them. Comparing options? Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) and [granite vs. quartz](/blog/granite-vs-quartz-countertops-arkansas), or see [natural granite](/stones/natural-granite) and [solid surface countertops](/solid-surface-countertops).",
-      "Some manufacturers now offer quartz-style surfaces with reduced crystalline silica content. If that matters for your project, ask which documented options we can quote, and read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication)."
+      "Some manufacturers now offer quartz-style surfaces with reduced crystalline silica content. If that matters for your project, ask which documented options we can quote, and read our guide to [silica, silicosis and countertop fabrication](/knowledge/silica-silicosis-countertop-fabrication).",
+      "See how we plan [quartz countertops in Little Rock](/areas/little-rock)."
     ]
   },
 },
@@ -415,7 +416,8 @@ export const stonePages: Record<string, StonePageData> = {
     "paragraphs": [
       "Quartzite is a natural stone, and each slab has its own movement and color, so most customers choose the exact slab in person. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
       "Our technicians digitally template after cabinets are set, the slab is cut and finished in our own shop, and our crew installs it. Read [quartzite vs. quartz](/knowledge/quartzite-vs-quartz-difference) if you are deciding between the two, or see [natural granite](/stones/natural-granite) and [marble](/stones/marble).",
-      "Quartzite is a common choice for statement islands and waterfall panels in custom homes. If you are building in [Bentonville](/areas/bentonville) or remodeling in [Fayetteville](/areas/fayetteville), bring your plans to the Rogers showroom and choose the slabs with the layout in hand."
+      "Quartzite is a common choice for statement islands and waterfall panels in custom homes. If you are building in [Bentonville](/areas/bentonville) or remodeling in [Fayetteville](/areas/fayetteville), bring your plans to the Rogers showroom and choose the slabs with the layout in hand.",
+      "Compare [Taj Mahal quartzite for a Little Rock kitchen](/areas/little-rock)."
     ]
   },
 },
@@ -611,7 +613,8 @@ export const stonePages: Record<string, StonePageData> = {
     "heading": "Seeing soapstone and onyx in person",
     "paragraphs": [
       "Soapstone and onyx are statement materials, and both vary widely from slab to slab. We have two Arkansas showrooms: [Rogers](/areas/rogers), at 1706 W Commerce Dr for Northwest Arkansas, and [Bryant](/areas/bryant), on Interstate 30 for Central Arkansas. Both are open Monday through Friday, 8am to 5pm.",
-      "Our technicians digitally template the space, the stone is fabricated in our own shop, and our crew installs it. Onyx is often used for bars and feature walls in [commercial spaces](/commercial-countertops); for everyday kitchen work surfaces, compare [quartzite](/stones/quartzite) and [natural granite](/stones/natural-granite)."
+      "Our technicians digitally template the space, the stone is fabricated in our own shop, and our crew installs it. Onyx is often used for bars and feature walls in [commercial spaces](/commercial-countertops); for everyday kitchen work surfaces, compare [quartzite](/stones/quartzite) and [natural granite](/stones/natural-granite).",
+      "See [soapstone and other stones for Little Rock homes](/areas/little-rock)."
     ]
   },
 },

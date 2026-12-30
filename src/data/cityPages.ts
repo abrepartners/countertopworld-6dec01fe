@@ -17,6 +17,8 @@ export type CityPageData = {
   };
   metaTitle: string;
   metaDescription: string;
+  // Replaces the standard "Countertops in <City>, Arkansas." heading.
+  heroHeading?: { lead: string; accent: string };
   heroSubtitle: string;
   localContext: string;
   driveTime: string;
@@ -120,16 +122,50 @@ export const cityPages: Record<string, CityPageData> = {
     centralShowroomService: true,
     nearestShowroom: SHOWROOMS.bryant,
     metaTitle:
-      "Countertops in Little Rock, AR | Granite, Quartz & Marble — Countertop World",
+      "Countertops in Little Rock, AR: Quartz, Taj Mahal, Granite",
     metaDescription:
-      "Granite and quartz countertops in Little Rock, fabricated and installed by our own crews. Marble and quartzite too. Complimentary in-showroom consultation. Bryant showroom is 15 minutes south.",
+      "See quartz, Taj Mahal quartzite, soapstone and granite in full slabs near Little Rock. Detailed design and careful stone work from Countertop World.",
+    heroHeading: { lead: "Countertops in Little Rock,", accent: "designed around your stone" },
     heroSubtitle:
-      "Arkansas's capital city deserves countertops cut by Arkansas's largest fabricator. Our Bryant showroom is a straight shot down I-30 — 15 minutes from downtown Little Rock.",
+      "Quartz for an easy life. Taj Mahal quartzite for quiet warmth. Soapstone for a soft, matte look. Compare full slabs at our Bryant showroom on Interstate 30.",
     localContext:
       "Little Rock homeowners remodeling in Hillcrest, The Heights, Pleasant Valley, Chenal Valley, and West Little Rock trust Countertop World for stone fabrication. We serve the entire metro — from Maumelle to Sherwood to Jacksonville — with in-house measuring, cutting, and installation.",
     driveTime: "~15 min from downtown LR",
     // PROJECT SLOT: owner-confirmed Little Rock project here.
+    // 2026-12-24: David's approved text (countertop-world-shared issue 12). No
+    // starting prices on this page.
     sections: [
+      {
+        heading: "Quartz countertops in Little Rock",
+        paragraphs: [
+          "Quartz countertops need no sealing. A soft cloth and gentle cleaner handle everyday spills. Compare full slabs to see how the pattern changes across each one.",
+          "We plan seams around your sink and appliances. For a waterfall island, we show you how the veins can continue from the top down the side. Look at soft whites, warm creams and strong veins at full size before you choose.",
+          "See the [quartz guide](/stones/engineered-quartz).",
+        ],
+      },
+      {
+        heading: "Taj Mahal quartzite in Little Rock",
+        paragraphs: [
+          "Taj Mahal is a natural stone in cream and soft gold. Look for a slab with subtle movement if you want a quiet island. It suits white oak, painted cabinets and brass.",
+          "If you love the color, see it beside quartz made in similar tones. They are different materials, and both can be a good choice. Bring a cabinet door and look at them together.",
+          "See the [quartzite guide](/stones/quartzite).",
+        ],
+      },
+      {
+        heading: "Soapstone countertops in Little Rock",
+        paragraphs: [
+          "Soapstone feels soft and looks matte. It suits an older home in Hillcrest or The Heights as well as a new kitchen with dark cabinets. It is a softer stone, so it can scratch. Small scratches can often be sanded and oiled. Many owners like the marks that come with use.",
+          "See the [soapstone guide](/stones/soapstone-onyx).",
+        ],
+      },
+      {
+        heading: "Granite countertops in Little Rock",
+        paragraphs: [
+          "Granite is natural, so every slab has its own movement. A honed or leathered finish gives it a quieter look than a high polish. Walk the slabs and choose the one that fits your room.",
+          "See the [granite guide](/stones/natural-granite).",
+          "Whichever you choose, the installers are ours. Templating, fabrication, and installation for Little Rock projects are handled by our own crews, not subcontractors, so the shop that cut the stone answers for the install.",
+        ],
+      },
       {
         heading: "The metro's countertops, cut 15 minutes down I-30",
         paragraphs: [
@@ -147,15 +183,8 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "Custom homes and luxury remodels in Little Rock",
         paragraphs: [
-          "A custom kitchen in Chenal Valley or a whole-house remodel in The Heights is judged on details: how the island reads from the room, where the seams land, and whether the stone carries past the countertop. Those decisions are best made with the plans on the table, before the stone is chosen. We talk through island size, slab count, and seam placement with you, and your designer or builder, before a slab is chosen.",
+          "A custom kitchen in Chenal Valley or a whole-house remodel in The Heights is judged on details: how the island reads from the room, where the seams land, and whether the stone carries past the countertop. Those decisions are best made with the plans on the table, before the stone is chosen. We talk through island size, slab count, and seam placement with you, and your designer or builder, before a slab is chosen. Bring your cabinet finish and floor sample so we can compare them with the slab.",
           "The details we fabricate in-house include [waterfall islands](/knowledge/waterfall-countertop-island-guide), mitered edges that make a slab read thicker, and full-height backsplashes cut from the same slab as the counters. [Quartzite](/stones/quartzite) and [marble](/stones/marble) bring the movement a feature island deserves, and honed and leathered finishes are worth seeing in person before you decide. Designers and architects can start with [working with designers](/designers); custom builders can see the [builder and contractor program](/builders).",
-        ],
-      },
-      {
-        heading: "Quartz and granite countertops for Little Rock kitchens",
-        paragraphs: [
-          "For a Little Rock kitchen, the choice usually comes down to two materials. [Engineered quartz](/stones/engineered-quartz) suits busy family kitchens and rental properties: it never needs sealing, and its color stays consistent from slab to slab. [Granite](/stones/natural-granite) suits cooks who set hot pans down and owners who want a one-of-a-kind slab, with periodic sealing as the trade-off. Both are in stock in the Bryant yard, a short drive down I-30, so you can [compare countertop materials](/knowledge/stone-types-compared) side by side before you decide.",
-          "Whichever you choose, the installers are ours. Templating, fabrication, and installation for Little Rock projects are handled by our own crews, not subcontractors, so the shop that cut the stone answers for the install.",
         ],
       },
       {
@@ -177,12 +206,12 @@ export const cityPages: Record<string, CityPageData> = {
         a: "Our Bryant showroom is about 15 minutes south of downtown Little Rock on I-30. Most Little Rock homeowners are at our door in under 20 minutes.",
       },
       {
-        q: "Do you install countertops in Little Rock?",
-        a: "Yes. We install throughout the entire Little Rock metro — including The Heights, Hillcrest, Chenal Valley, West Little Rock, Maumelle, Sherwood, and North Little Rock. Our own crew handles every install.",
+        q: "Who installs countertops in Little Rock?",
+        a: "Countertop World measures, cuts and installs countertops for Little Rock homes through our Bryant shop. We serve the whole metro, including The Heights, Hillcrest, Chenal Valley, West Little Rock, Maumelle, Sherwood and North Little Rock.",
       },
       {
         q: "How much do countertops cost in Little Rock?",
-        a: "Granite starts around $40/sq ft installed, engineered quartz from $50/sq ft, and premium stones like marble and quartzite from $70/sq ft. We offer a complimentary in-showroom design consultation with pricing for your layout.",
+        a: "Your slab, layout, edge profile and backsplash shape your quote. Bring your plans and we will review the details with you.",
       },
       {
         q: "Do you work with Little Rock designers and builders?",
