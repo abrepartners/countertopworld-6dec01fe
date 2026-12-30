@@ -9,6 +9,7 @@ import { useReveal } from './hooks/useReveal';
 import { applyPageHead } from './lib/pageHead';
 import { submitLead } from './lib/lead';
 import { trackLead } from './lib/tracking';
+import { ROGERS_BOOK_PATH } from './lib/bookPath';
 import { telHref } from './lib/utils';
 import SmsConsent from './components/SmsConsent';
 import './index.css';
@@ -25,6 +26,7 @@ const QuartzitePage = lazy(() => import('./pages/Quartzite'));
 const PorcelainPage = lazy(() => import('./pages/Porcelain'));
 const SoapstoneOnyxPage = lazy(() => import('./pages/SoapstoneOnyx'));
 const BookShowroom = lazy(() => import('./pages/BookShowroom'));
+const NwaLandingPage = lazy(() => import('./pages/NwaLanding'));
 const BuildersPage = lazy(() => import('./pages/Builders'));
 const DesignersPage = lazy(() => import('./pages/Designers'));
 const Blog = lazy(() => import('./pages/Blog'));
@@ -546,7 +548,7 @@ function Visit() {
                 <div className="flex flex-wrap gap-2 mb-6">{loc.features.map((f, i) => <span key={i} className="text-[11px] text-cool-gray font-light border border-stone-gold/10 rounded-[6px] px-3 py-1">{f}</span>)}</div>
                 <div className="rounded-[8px] overflow-hidden border border-stone-gold/10 mb-8"><iframe title={`${loc.name} showroom map`} src={`https://www.google.com/maps?q=${loc.mapQuery}&output=embed`} width="100%" height="200" style={{ border: 0, filter: 'brightness(0.8) contrast(1.1)' }} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
                 {loc.areaLink && <p className="mb-6"><Link to={loc.areaLink.to} className="text-[15px] text-stone-gold hover:text-stone-gold-light underline underline-offset-4 decoration-stone-gold/30 hover:decoration-stone-gold transition-colors">{loc.areaLink.label}</Link></p>}
-                <PillButton href="/book">Schedule a visit <ArrowRight size={14} className="ml-2" /></PillButton>
+                <PillButton href={loc.city === 'Rogers' ? ROGERS_BOOK_PATH : '/book'}>Schedule a visit <ArrowRight size={14} className="ml-2" /></PillButton>
               </div>
             </article></Reveal>)}
           </div>
@@ -823,6 +825,7 @@ export default function App() {
       <Route path="/solid-surface-countertops" element={<SolidSurfacePage />} />
       <Route path="/designers" element={<DesignersPage />} />
       <Route path="/book" element={<BookShowroom />} />
+      <Route path="/nwa-countertops" element={<NwaLandingPage />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/knowledge" element={<KnowledgeCenter />} />

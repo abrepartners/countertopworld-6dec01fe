@@ -51,6 +51,7 @@ const pages = [
   { slug: 'builders', title: 'Builder & Contractor\nServices', subtitle: `${CLAIMS.turnaroundTitle} · Volume Pricing`, tag: 'TRADE PROGRAM' },
   { slug: 'commercial-countertops', title: 'Commercial Countertop\nFabrication', subtitle: 'For Arkansas General Contractors', tag: 'COMMERCIAL' },
   { slug: 'designers', title: 'Designer & Architect\nFabrication', subtitle: 'Exotic Stone · Sasso-Lux Finishes', tag: 'TRADE PROGRAM' },
+  { slug: 'nwa-countertops', title: 'Northwest Arkansas\nCountertops', subtitle: 'Rogers Showroom', tag: 'VISIT US' },
   { slug: 'book', title: 'Book a\nShowroom Visit', subtitle: 'Bryant & Rogers, Arkansas', tag: 'SCHEDULE' },
   // Blog
   { slug: 'blog', title: 'Countertop Guides,\nPricing & Trends', subtitle: 'From an Arkansas Fabricator', tag: 'BLOG' },
