@@ -759,7 +759,8 @@ function Credentials() {
   );
 }
 
-function HomePage() {
+// Exported so scripts/render-app-pages.mjs can write its text into the page code.
+export function HomePage() {
   useEffect(() => {
     // Reset the dynamic head to homepage defaults when returning from a stone page.
     return applyPageHead({
@@ -783,7 +784,21 @@ function HomePage() {
 }
 
 /* ── 404 PAGE ── */
-function NotFound() {
+const NOT_FOUND_TITLE = 'Page not found | Countertop World';
+
+// Unknown addresses are served dist/404.html (status 404, noindex). This keeps
+// the same title and noindex when a visitor reaches one by an in-app link.
+export function NotFound() {
+  useEffect(() => {
+    const title = document.title;
+    document.title = NOT_FOUND_TITLE;
+    document.getElementById('not-found-robots-ssr')?.remove();
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, follow';
+    document.head.appendChild(robots);
+    return () => { robots.remove(); document.title = title; };
+  }, []);
   return (
     <div className="min-h-screen bg-obsidian antialiased flex flex-col items-center justify-center px-6 text-center">
       <MarbleVeins />
@@ -791,9 +806,15 @@ function NotFound() {
       <h1 className="font-display text-[clamp(1.5rem,4vw,2.5rem)] font-light text-vein-white tracking-tight mb-4">Page not found.</h1>
       <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mb-10">The surface you're looking for doesn't exist. Let's get you back to solid ground.</p>
       <div className="flex flex-wrap gap-4 justify-center">
-        <PillButton href="/" gold>Back to home</PillButton>
+        <PillButton href="/book" gold>Book a visit</PillButton>
+        <PillButton href="/">Back to home</PillButton>
         <PillButton href="/#materials">Browse materials</PillButton>
       </div>
+      <p className="mt-10 text-[14px] text-cool-gray font-light leading-loose">
+        Rogers: <a href="tel:+14799009119" className="whitespace-nowrap text-vein-white underline underline-offset-4 hover:text-stone-gold transition-colors">(479) 900-9119</a>
+        <span aria-hidden="true" className="mx-3 text-stone-gold/40">|</span>
+        Bryant: <a href="tel:+15014818117" className="whitespace-nowrap text-vein-white underline underline-offset-4 hover:text-stone-gold transition-colors">(501) 481-8117</a>
+      </p>
     </div>
   );
 }
