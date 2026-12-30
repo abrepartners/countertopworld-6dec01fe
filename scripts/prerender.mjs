@@ -663,8 +663,13 @@ function stoneBodyHtml(st) {
   const cards = (list) => list.map((x) => `<h3 class="${c.faqQuestion}">${esc(x.title)}</h3><p class="${c.faqAnswer}">${esc(x.desc)}</p>`).join('');
   const parts = [`<div class="${c.pageWrap}">`, `<article class="${c.inner}">`];
   parts.push(`<p class="${c.kicker}">${esc(st.tag)}</p>`);
-  parts.push(`<h1 class="${c.h1}">${esc(st.title)}</h1>`);
+  parts.push(`<h1 class="${c.h1}">${esc(st.h1 ?? st.title)}</h1>`);
   parts.push(`<p class="${c.heroParagraph}">${esc(st.subtitle)}</p>`);
+  for (const s of st.lead ?? []) {
+    parts.push(`<h2 class="${h2}">${esc(s.heading)}</h2>`, ...(s.paragraphs ?? []).map((x) => p(esc(x))));
+    if (s.table) parts.push(`<table><thead><tr>${s.table.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+    if (s.after) parts.push(p(esc(s.after)));
+  }
   parts.push(`<h2 class="${h2}">${esc(st.overview.heading)}</h2>`, p(esc(st.overview.intro)), cards(st.overview.cards));
   if (st.overview.brandsTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.overview.brandsTitle)}</h3>`);
   if (st.overview.brandsText) parts.push(p(esc(st.overview.brandsText)));
@@ -674,10 +679,12 @@ function stoneBodyHtml(st) {
     parts.push(typeof sec.content === 'string' ? p(esc(sec.content)) : `<ul>${sec.content.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);
   }
   if (st.care.bottomHighlight) parts.push(p(esc(st.care.bottomHighlight)));
+  if (st.cost) {
   parts.push(`<h2 class="${h2}">Cost Guide</h2>`, p(st.cost.intro), cards(st.cost.factors));
   parts.push(`<table><thead><tr>${st.cost.tableHeaders.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.cost.tableRows.map((r) => `<tr>${r.cells.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
   if (st.cost.footnote) parts.push(p(esc(st.cost.footnote)));
   parts.push(p(esc(st.cost.highlight)));
+  }
   parts.push(`<h2 class="${h2}">Design Inspiration</h2>`, p(esc(st.design.intro)), cards(st.design.cards));
   if (st.design.listTitle) parts.push(`<h3 class="${c.faqQuestion}">${esc(st.design.listTitle)}</h3>`);
   if (st.design.listItems) parts.push(`<ul>${st.design.listItems.map((i) => `<li class="${c.faqAnswer}">${i}</li>`).join('')}</ul>`);

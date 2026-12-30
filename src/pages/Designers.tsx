@@ -48,7 +48,7 @@ const faqItems = [
   { q: 'Do you work from architect specs and construction drawings?', a: 'Yes. Send us your drawings, material specs, and edge profiles. We review the spec, confirm material availability, and provide a detailed quote. We can also advise on material substitutions if a specified stone is unavailable.' },
   { q: 'What is your lead time for a typical residential project?', a: `${claims.turnaroundDays} from template to install for standard kitchen countertop projects. Complex projects with exotic materials or custom finishes may take longer. We provide a firm timeline before starting.` },
   { q: 'Can you vein-match across seams and waterfall edges?', a: 'Yes. We digitize slab veining patterns and use digital vein-matching software to align patterns across seams, miters, and waterfall edges. This is standard for our designer projects, not an upcharge.' },
-  { q: 'What exotic or specialty stones do you carry?', a: 'We source globally. Current inventory typically includes Calacatta, Taj Mahal Quartzite, backlit Onyx, Patagonia Granite, Super White Quartzite, and other specialty stones. New shipments arrive weekly. Call ahead if you need a specific material.' },
+  { q: 'What exotic or specialty stones do you carry?', a: 'We source globally. Current inventory typically includes Calacatta, Taj Mahal Quartzite, backlit Onyx, Patagonia Granite, Super White, and other specialty stones. New shipments arrive weekly. Call ahead if you need a specific material.' },
   { q: 'Do you handle commercial and hospitality projects?', a: 'Yes. We fabricate and install for commercial kitchens, reception desks, bar tops, restaurant surfaces, and hotel vanities. Commercial projects get dedicated scheduling and a single point of contact.' },
 ];
 
@@ -170,7 +170,7 @@ export default function DesignersPage() {
 
   const materials = [
     { name: 'Marble', tag: 'Calacatta & Carrara', link: '/stones/marble', img: '/materials/marble.webp' },
-    { name: 'Quartzite', tag: 'Taj Mahal & Super White', link: '/stones/quartzite', img: '/materials/quartzite.webp' },
+    { name: 'Quartzite', tag: 'Taj Mahal & Sea Pearl', link: '/stones/quartzite', img: '/materials/quartzite.webp' },
     { name: 'Soapstone & Onyx', tag: 'Backlit & Exotic', link: '/stones/soapstone-onyx', img: '/materials/onyx.webp' },
     { name: 'Natural Granite', tag: 'Patagonia & Galaxy', link: '/stones/natural-granite', img: '/materials/natural-granite.webp' },
     { name: 'Engineered Quartz', tag: 'Consistent & Durable', link: '/stones/engineered-quartz', img: '/materials/engineered-quartz.webp' },
