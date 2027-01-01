@@ -510,7 +510,7 @@ export const knowledgePages: KnowledgePage[] = [
       },
       {
         q: 'Do you fabricate and install, or just fabricate?',
-        a: 'We handle both fabrication and installation. When you work with Countertop World, one team manages the project from template through the final install. We do not subcontract installation to a third party.'
+        a: 'We handle both fabrication and installation. When you work with Countertop World, our team manages the project from template through the final install.'
       },
       {
         q: 'What is the difference between working with you as a homeowner versus a builder?',
