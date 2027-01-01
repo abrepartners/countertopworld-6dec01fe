@@ -19,6 +19,7 @@ import SafetyCallout from './SafetyCallout';
 import WorkforceCallout from './WorkforceCallout';
 import { cityStyles } from './cityPageStyles';
 import { telHref } from '../lib/utils';
+import { bookPath } from '../lib/bookPath';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -157,7 +158,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
           <Link to="/" className="hidden md:flex items-center gap-1.5 text-[13px] text-cool-gray hover:text-vein-white transition-colors no-underline">
             <ArrowLeft size={16} /> Home
           </Link>
-          <Link to="/book" className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">Book a visit</Link>
+          <Link to={bookPath(data.region)} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[6px] text-[12px] font-medium tracking-wide bg-stone-gold text-obsidian hover:bg-stone-gold-light transition-all duration-500 no-underline">Book a visit</Link>
         </div>
       </nav>
 
@@ -175,7 +176,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                 {data.heroSubtitle}
               </p>
               <div className={cityStyles.heroButtons}>
-                <Link to="/book" className={cityStyles.heroPrimaryButton}>
+                <Link to={bookPath(data.region)} className={cityStyles.heroPrimaryButton}>
                   Schedule a visit <ArrowRight size={14} />
                 </Link>
                 <a href={telHref(data.nearestShowroom.phone)} className={cityStyles.heroPhoneButton}>
@@ -448,7 +449,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter bookTo={bookPath(data.region)} />
 
       <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">

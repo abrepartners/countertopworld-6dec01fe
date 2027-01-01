@@ -432,7 +432,7 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "Visiting the Rogers showroom",
         paragraphs: [
-          "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book) online.",
+          "The showroom and shop are at 1706 W Commerce Dr in Rogers, open Monday through Friday, 8am to 5pm. Call (479) 900-9119 before you come if you want a team member set aside for your visit, or [book a showroom visit](/book?showroom=rogers) online.",
           "Rogers is also our Northwest Arkansas hub for custom homes and luxury remodels. Bring plans, elevations, or your designer, and we will review island layout, seams, and details such as waterfall panels and full-height backsplashes before you choose the slab. See what that looks like for [custom homes in Bentonville](/areas/bentonville) and [remodels in Fayetteville](/areas/fayetteville).",
           "The Rogers crew also installs in [Bentonville](/areas/bentonville), [Springdale](/areas/springdale), [Fayetteville](/areas/fayetteville), and the surrounding Benton and Washington County communities.",
         ],
