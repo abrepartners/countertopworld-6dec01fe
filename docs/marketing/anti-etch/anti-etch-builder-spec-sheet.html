@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AntiEtch Builder Spec Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#0D0D0D;
+    --paper:#FAF8F4;
+    --cream:#E8E2D6;
+    --gold:#C9A96A;
+    --muted:#6E6A62;
+    --serif:'Cormorant Garamond','Didot',Georgia,serif;
+    --sans:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  a{color:inherit;text-decoration:none}
+  a[href^="tel:"]{white-space:nowrap}
+  body{background:#55534e;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  .page{
+    width:8.5in;height:11in;background:var(--paper);
+    margin:0 auto 24px;position:relative;overflow:hidden;
+    padding:0 .62in .5in;display:flex;flex-direction:column;
+  }
+
+  /* masthead */
+  .page > *{flex-shrink:0}
+  .mast{
+    background:var(--ink);color:var(--cream);margin:0 -.62in 0;
+    padding:.36in .62in .3in;position:relative;overflow:hidden;
+  }
+  .mast::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(110% 90% at 88% 10%,rgba(201,169,110,.16),transparent 62%)}
+  .mast-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+  .wordmark{font-family:var(--serif);font-size:16pt;letter-spacing:.055em;line-height:1.1}
+  .wordmark small{display:block;font-family:var(--sans);font-size:5.6pt;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+  .applied{text-align:right;font-size:6.2pt;line-height:1.6;color:rgba(232,226,214,.55)}
+  .applied b{display:block;color:var(--gold);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:5.8pt;margin-bottom:2px}
+  .doctype{
+    position:relative;z-index:1;margin-top:.2in;
+    font-family:var(--sans);font-size:6.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  }
+  .mast h1{font-family:var(--serif);font-weight:300;font-size:26pt;line-height:1.08;margin-top:6px;position:relative;z-index:1}
+  .mast h1 em{font-style:italic;color:var(--gold)}
+  .mast .lede{position:relative;z-index:1;margin-top:12px;font-size:8.6pt;line-height:1.65;
+    color:rgba(232,226,214,.75);max-width:5.4in;font-weight:300}
+
+  h2{font-family:var(--serif);font-size:16pt;font-weight:500;margin-bottom:8px;padding-top:.15in}
+  h2:first-of-type{padding-top:.22in}
+  .rule{height:1px;background:rgba(0,0,0,.13);margin-bottom:8px}
+  .body{font-size:8.3pt;line-height:1.66;color:#33302a}
+  .body + .body{margin-top:8px}
+  .body b{font-weight:600;color:var(--ink)}
+
+  /* spec table */
+  table{width:100%;border-collapse:collapse;font-size:7.5pt}
+  th,td{padding:4px 9px;text-align:left;border-bottom:1px solid rgba(0,0,0,.085);vertical-align:top}
+  thead th{font-family:var(--sans);font-size:6.3pt;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;border-bottom:1px solid rgba(0,0,0,.22)}
+  tbody td:first-child{width:34%;color:#4a463f}
+  tbody td:last-child{font-weight:500}
+  tbody tr:last-child td{border-bottom:none}
+  .yes{color:#1f5c3a;font-weight:600}
+  .no{color:#8a3b3b}
+  .col-hi{background:rgba(201,169,110,.11)}
+
+  /* callout */
+  .callout{
+    border-left:2px solid var(--gold);background:rgba(201,169,110,.09);
+    padding:9px 14px;margin-top:10px;font-size:7.9pt;line-height:1.6;color:#33302a;
+  }
+  .callout b{color:var(--ink)}
+
+  /* why-spec cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  .card{border:1px solid rgba(0,0,0,.12);border-radius:2px;padding:10px 12px 11px}
+  .card .n{font-family:var(--serif);font-size:18pt;color:var(--gold);line-height:1}
+  .card h4{font-size:7.6pt;font-weight:600;letter-spacing:.02em;margin:7px 0 5px}
+  .card p{font-size:7.2pt;line-height:1.55;color:#4a463f}
+
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .chip{font-size:7pt;letter-spacing:.05em;padding:4px 9px;border-radius:99px;border:1px solid rgba(0,0,0,.14);color:#3a372f}
+  .chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .chip.off{opacity:.5}
+  .note{font-size:7.1pt;line-height:1.5;color:var(--muted);margin-top:6px;font-style:italic}
+
+  .band{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:7.2pt;
+    letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:2px;margin-bottom:10px}
+
+  /* footer */
+  .foot{margin-top:auto;padding-top:10px;border-top:1px solid rgba(0,0,0,.12);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .foot .locs{display:flex;gap:26px}
+  .foot .locs div{font-size:7pt;line-height:1.6;color:#4a463f}
+  .foot .locs b{display:block;font-size:6.2pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:3px}
+  .foot .fine{font-size:6.4pt;color:var(--muted);line-height:1.6;text-align:right;max-width:2.5in}
+
+  .legal{font-size:6.4pt;color:var(--muted);line-height:1.55;margin-top:10px}
+
+  @media print{
+    @page{size:8.5in 11in;margin:0}
+    body{background:#fff}
+    .page{margin:0;box-shadow:none;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    .noprint{display:none!important}
+  }
+  .noprint{max-width:8.5in;margin:18px auto;color:#e8e2d6;font-size:12px;line-height:1.6;
+    background:rgba(0,0,0,.28);border:1px solid rgba(201,169,110,.3);border-radius:4px;padding:14px 18px}
+  .noprint b{color:#C9A96A}
+
+  /* ---------- SCREEN: desktop ---------- */
+  @media screen{
+    body{padding:24px 0 8px}
+    .page{box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  }
+  /* ---------- SCREEN: tablet & phone (narrower than the printed page) ---------- */
+  @media screen and (max-width:860px){
+    body{background:var(--paper);padding:0}
+    .noprint{display:none}
+    .page{width:100%;height:auto;overflow:visible;margin:0;box-shadow:none;padding:0 20px 32px;
+      border-bottom:1px solid rgba(0,0,0,.1)}
+    .mast,.mast[style]{margin:0 -20px;padding:32px 20px 30px!important}
+    .mast-row{flex-wrap:wrap;gap:8px}
+    .wordmark,.wordmark[style]{font-size:22px!important}
+    .wordmark small{font-size:10px}
+    .doctype{font-size:10px;letter-spacing:.18em;margin-top:28px;line-height:1.6}
+    .mast h1{font-size:clamp(32px,9vw,46px)}
+    .mast h1 br{display:none}
+    .mast .lede{font-size:16px;max-width:none}
+    h2,h2:first-of-type{font-size:26px;padding-top:32px}
+    .body{font-size:15px}
+    .cards{grid-template-columns:1fr;gap:12px}
+    .card{padding:16px}
+    .card .n{font-size:28px}
+    .card h4{font-size:15px}
+    .card p{font-size:14px}
+    table{font-size:14px}
+    thead th{font-size:10px}
+    th,td{padding:8px 6px}
+    tbody td:first-child{width:auto}
+    .callout{font-size:14px;padding:14px 16px}
+    .band{font-size:11px}
+    .chip{font-size:13px;padding:6px 12px}
+    .note{font-size:13px}
+    .legal{font-size:12px}
+    .foot{flex-direction:column;align-items:flex-start;margin-top:32px;gap:16px}
+    .foot .locs{flex-direction:column;gap:14px}
+    .foot .locs div{font-size:14px}
+    .foot .locs b{font-size:10px}
+    .foot .fine{text-align:left;font-size:12px;max-width:none}
+  }
+  @media screen and (min-width:600px) and (max-width:860px){
+    .page{padding:0 48px 40px}
+    .mast,.mast[style]{margin:0 -48px;padding:44px 48px 40px!important}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .foot .locs{flex-direction:row;gap:32px}
+  }
+</style>
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="mast">
+    <div class="mast-row">
+      <div class="wordmark">Countertop World<small>Bryant &nbsp;·&nbsp; Rogers</small></div>
+    </div>
+    <div class="doctype">Specification Sheet &nbsp;·&nbsp; MORE® AntiEtch® Stone Protection</div>
+    <h1>Specify marble in a <br>kitchen — <em>without the callback.</em></h1>
+    <p class="lede">
+      Acid-sensitive stone is the single most common source of post-occupancy complaints in a finished kitchen.
+      AntiEtch® is a UV-cured, chemically bonded protective treatment that prevents etching and staining on
+      calcium-carbonate stone, carries a manufacturer lifetime limited warranty, and adds one clean line item to your scope.
+    </p>
+  </div>
+
+  <h2>Why specify it</h2>
+  <div class="rule"></div>
+  <div class="cards">
+    <div class="card">
+      <div class="n">01</div>
+      <h4>Kills the #1 marble callback</h4>
+      <p>Etch marks from lemon, wine, and vinegar are the complaint that comes back to you, not the homeowner's cleaner. Prevented at the source.</p>
+    </div>
+    <div class="card">
+      <div class="n">02</div>
+      <h4>Lifetime limited warranty, not yours</h4>
+      <p>Etch-and-stain warranty is carried by the manufacturer, not by your build. That risk moves off your books.</p>
+    </div>
+    <div class="card">
+      <div class="n">03</div>
+      <h4>Opens the material palette</h4>
+      <p>Clients who were steered to quartz for durability can be specified real marble, limestone, or onyx.</p>
+    </div>
+  </div>
+
+  <h2>Technical specification</h2>
+  <div class="rule"></div>
+  <table>
+    <tbody>
+      <tr><td>Product</td><td>MORE® AntiEtch® — UV-cured protective stone treatment</td></tr>
+      <tr><td>Manufacturer</td><td>MORE Surface Care, California, USA · Made in USA · In market since 2017</td></tr>
+      <tr><td>Mechanism</td><td>Chemical bond into the stone surface. Not a topical sealer, film, or laminate wrap.</td></tr>
+      <tr><td>Protects against</td><td>Etching (acid attack) <b>and</b> staining</td></tr>
+      <tr><td>Substrates</td><td>Marble, limestone, travertine, onyx, dolomite, concrete</td></tr>
+      <tr><td>Finishes supported</td><td>Honed, satin, polished — original finish and appearance preserved</td></tr>
+      <tr><td>Appearance change</td><td>None. Crystal clear; no sheen shift, no texture change.</td></tr>
+      <tr><td>PFAS content</td><td class="yes">Zero — no forever chemicals</td></tr>
+      <tr><td>VOC content</td><td class="yes">Zero VOC — safe for occupied-space application</td></tr>
+      <tr><td>Porosity</td><td>Zero — no substrate for bacterial growth</td></tr>
+      <tr><td>UV durability</td><td>Enhanced; suitable for high-daylight installations</td></tr>
+      <tr><td>Failure modes</td><td>Manufacturer-rated not to crack, peel, or delaminate</td></tr>
+      <tr><td>Re-application</td><td>No routine re-application. Spot repair if the coating is scratched or damaged.</td></tr>
+      <tr><td>Maintenance</td><td>pH-neutral stone cleaner. Field-repairable if the surface is later damaged.</td></tr>
+      <tr class="col-hi"><td>Warranty</td><td><b>Manufacturer lifetime limited warranty against etching and staining.</b> Requires a MORE® Certified Applicator and registration.</td></tr>
+      <tr><td>Track record</td><td>1,000,000+ sq ft applied since 2017</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    <div class="locs">
+      <div><b>Bryant</b>26096 Interstate 30<br>Bryant, AR · <a href="tel:+15014818117">(501) 481-8117</a></div>
+      <div><b>Rogers</b>1706 Commerce Dr<br>Rogers, AR · <a href="tel:+14799009119">(479) 900-9119</a></div>
+    </div>
+    <div class="fine"><a href="https://countertopworldar.com">countertopworldar.com</a><br>Page 1 of 2</div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="mast" style="padding-top:.34in;padding-bottom:.3in">
+    <div class="mast-row">
+      <div class="wordmark" style="font-size:13pt">Countertop World<small>MORE® AntiEtch® · Spec Sheet</small></div>
+    </div>
+  </div>
+
+  <h2>Scheduling &amp; sequencing</h2>
+  <div class="rule"></div>
+  <p class="body">
+    Application happens one of two ways, and <b>the presence of a seam decides which</b>. Every seam must be covered by the
+    product, so any assembly with a seam has to be installed and seamed before it can be treated.
+  </p>
+  <table style="margin-top:10px">
+    <thead>
+      <tr><th></th><th>In-shop application</th><th class="col-hi">On-site application</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>When it applies</td><td>New installs with <b>no seams</b></td><td class="col-hi">Existing stone, <b>or</b> any new install <b>with seams</b></td></tr>
+      <tr><td>Treated</td><td>At our shop, before install</td><td class="col-hi">At the residence, after set &amp; seam</td></tr>
+      <tr><td>Sequence impact</td><td>None — arrives protected</td><td class="col-hi">Schedule one return visit after countertop set</td></tr>
+      <tr><td>Cost</td><td>Lower</td><td class="col-hi">Slightly higher</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <b>Spec note:</b> if you want the lower-cost in-shop route, the piece must be seamless. On a typical island-plus-perimeter kitchen,
+    expect on-site application. Quoted per square foot — ask your CTW rep for a project number.
+  </div>
+
+  <h2>Substrate compatibility</h2>
+  <div class="rule"></div>
+  <div class="band">Specify AntiEtch® — acid-sensitive</div>
+  <div class="chips">
+    <span class="chip on">Marble</span>
+    <span class="chip on">Limestone</span>
+    <span class="chip on">Travertine</span>
+    <span class="chip on">Onyx</span>
+    <span class="chip on">Dolomite</span>
+    <span class="chip on">Concrete</span>
+  </div>
+  <div class="band" style="margin-top:13px">Not required — non-reactive</div>
+  <div class="chips">
+    <span class="chip off">Granite</span>
+    <span class="chip off">Engineered quartz</span>
+    <span class="chip off">True quartzite</span>
+    <span class="chip off">Porcelain / sintered</span>
+  </div>
+  <p class="note">
+    Watch the "quartzite" label. A significant share of material sold as quartzite is dolomitic and will etch — Brilliant Black is a common example.
+    If a drop of acid fizzes, it is a carbonate and it needs protection. CTW will test any slab before you commit it to a spec.
+  </p>
+
+  <h2>Sealer vs. AntiEtch® — what you are actually specifying</h2>
+  <div class="rule"></div>
+  <table>
+    <thead>
+      <tr><th></th><th>Impregnating sealer</th><th class="col-hi">MORE® AntiEtch®</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Stops staining</td><td class="yes">Yes</td><td class="yes col-hi">Yes</td></tr>
+      <tr><td>Stops etching</td><td class="no">No</td><td class="yes col-hi">Yes</td></tr>
+      <tr><td>Service life</td><td>12–18 months</td><td class="col-hi"><b>Life of the countertop</b></td></tr>
+      <tr><td>Owner re-application</td><td>Every 1–2 years</td><td class="col-hi"><b>None routinely</b></td></tr>
+      <tr><td>Warranty</td><td>Typically none</td><td class="col-hi"><b>Lifetime limited, manufacturer-backed</b></td></tr>
+      <tr><td>Who it protects</td><td>The stone, temporarily</td><td class="col-hi"><b>The stone — and your callback list</b></td></tr>
+    </tbody>
+  </table>
+  <p class="body" style="margin-top:11px">
+    <b>Where a sealer is the right call:</b> for granite, quartzite, and other non-reactive stone that needs stain protection only,
+    Countertop World offers <b>Dry-Treat</b> impregnating sealer with 15- and 25-year limited warranty options. It is the correct,
+    lower-cost specification for those materials. Etch protection is only relevant where the stone is acid-sensitive.
+  </p>
+
+  <p class="legal">
+    MORE® and AntiEtch® are registered trademarks of MORE Surface Care, California, USA. Product specifications, performance claims,
+    and the lifetime limited warranty are those of the manufacturer; warranty is issued and honored by MORE Surface Care and is subject to its terms.
+    Coverage requires application by a MORE® Certified Applicator and warranty registration, and excludes scratches, gouges, impact damage,
+    high heat, outdoor use, moisture damage, and neglect.
+    Countertop World quotes, sells, and schedules the treatment. Application is performed by a certified AntiEtch® applicator.
+    Dry-Treat is a trademark of its respective owner. Pricing quoted per square foot and available on request.
+  </p>
+
+  <div class="foot">
+    <div class="locs">
+      <div><b>Bryant</b>26096 Interstate 30<br>Bryant, AR · <a href="tel:+15014818117">(501) 481-8117</a></div>
+      <div><b>Rogers</b>1706 Commerce Dr<br>Rogers, AR · <a href="tel:+14799009119">(479) 900-9119</a></div>
+    </div>
+    <div class="fine"><a href="https://countertopworldar.com">countertopworldar.com</a><br>Page 2 of 2</div>
+  </div>
+</section>
+
+</body></html>
