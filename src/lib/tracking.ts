@@ -81,3 +81,18 @@ export function trackViewContent(contentName?: string) {
     window.gtag('event', 'view_item', contentName ? { item_name: contentName } : undefined);
   }
 }
+
+// A visit booked by someone whose Lead was already counted when their form went
+// through. Counts the visit only, never a second Lead.
+//
+// Every website booking now starts with a form, so in Google Analytics:
+//   website leads = generate_lead, visits booked = showroom_schedule.
+// Don't add the two together: a person who books is in both.
+// Google Ads imports from Analytics (tag AW-581349491, loaded in index.html).
+export function trackVisitBooked(showroom: 'bryant' | 'rogers') {
+  if (typeof window === 'undefined') return;
+  if (window.fbq) window.fbq('track', 'Schedule');
+  if (window.gtag) {
+    window.gtag('event', 'showroom_schedule', { showroom });
+  }
+}

@@ -9,10 +9,14 @@ import {
 } from 'lucide-react';
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
+import IntentChoice, { type Intent } from '../components/IntentChoice';
+import ProjectQuestions, { ShowroomChoice } from '../components/ProjectQuestions';
+import type { ShowroomKey } from '../lib/visit';
+import LeadNextStep, { type SentLead } from '../components/LeadNextStep';
+import BotTrap from '../components/BotTrap';
 import { trackLead } from '../lib/tracking';
 import { useReveal } from '../hooks/useReveal';
 import { telHref } from '../lib/utils';
-import ShowroomChoice from '../components/ShowroomChoice';
 
 function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { ref, visible } = useReveal(0.12);
@@ -56,6 +60,8 @@ export default function DesignersPage() {
   const [loaded, setLoaded] = useState(false);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [intent, setIntent] = useState<Intent>('visit');
+  const [sentLead, setSentLead] = useState<SentLead>();
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => { setLoaded(true); }, []);
@@ -134,11 +140,20 @@ export default function DesignersPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     formData.append('clientType', 'Designer / Architect');
-    submitLead(formData, 'designers').then(({ ok, eventId }) => {
-      if (ok) { trackLead({ eventId }); setFormStatus('success'); form.reset(); }
+    formData.append('intent', intent);
+    submitLead(formData, 'designers').then(({ ok, eventId, pickToken, dryRun }) => {
+      if (ok) {
+        if (!dryRun) trackLead({ eventId });
+        setSentLead({
+          name: String(formData.get('name') ?? ''), hasPhone: Boolean(formData.get('phone')), intent,
+          showroom: formData.get('preferredLocation') as ShowroomKey, token: pickToken, at: new Date(),
+        });
+        setFormStatus('success');
+        form.reset();
+      }
       else setFormStatus('error');
     });
-  }, []);
+  }, [intent]);
 
   const metrics = [
     { value: 'Only', label: 'Sasso-Lux in Arkansas' },
@@ -430,16 +445,8 @@ export default function DesignersPage() {
                 <p className="font-mono text-[11px] text-stone-gold tracking-[4px] uppercase mb-4">Get Started</p>
                 <h2 id="contact-heading" className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-vein-white tracking-tight leading-tight">Start a project with Countertop World.</h2>
               </div>
-              {formStatus === 'success' ? (
-                <div className="text-center py-16 animate-fade-in">
-                  <div className="w-16 h-16 rounded-full bg-stone-gold/10 border border-stone-gold/20 flex items-center justify-center mx-auto mb-6"><Star size={28} className="text-stone-gold" /></div>
-                  <h3 className="font-display text-[28px] text-vein-white font-light tracking-tight mb-4">We will be in touch.</h3>
-                  <p className="text-[16px] text-cool-gray font-light leading-relaxed max-w-md mx-auto mb-8">We have received your inquiry. David or a member of our team will follow up within one business day. In the meantime, you are welcome to call us directly.</p>
-                  <div className="flex justify-center gap-4 flex-wrap">
-                    <a href="tel:+15014818117" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (501) 481-8117 Bryant</a>
-                    <a href="tel:+14799009119" className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-[13px] font-medium border border-stone-gold/25 text-cool-gray hover:border-stone-gold/50 hover:text-vein-white transition-all duration-500"><Phone size={14} /> (479) 900-9119 Rogers</a>
-                  </div>
-                </div>
+              {formStatus === 'success' && sentLead ? (
+                <LeadNextStep lead={sentLead} />
               ) : (
                 <form ref={formRef} className="flex flex-col gap-8" onSubmit={handleSubmit}>
                   <div className="bg-granite/60 rounded-[12px] border border-stone-gold/10 p-5">
@@ -449,17 +456,19 @@ export default function DesignersPage() {
                     </div>
                     <p className="text-[12px] text-cool-gray font-light">This form is pre-tagged for designer inquiries. You will receive a dedicated project manager and priority spec review.</p>
                   </div>
+                  <IntentChoice value={intent} onChange={setIntent} />
                   <ShowroomChoice />
                   <div className="flex flex-col md:flex-row gap-8">
                     <div className="w-full"><label htmlFor="d-name" className="sr-only">Name</label><input id="d-name" name="name" type="text" placeholder="Name" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                     <div className="w-full"><label htmlFor="d-company" className="sr-only">Firm or company</label><input id="d-company" name="companyName" type="text" placeholder="Firm / Company" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   </div>
                   <div className="flex flex-col md:flex-row gap-8">
-                    <div className="w-full"><label htmlFor="d-phone" className="sr-only">Phone</label><input id="d-phone" name="phone" type="tel" placeholder="Phone" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                    <div className="w-full"><label htmlFor="d-phone" className="sr-only">Phone</label><input id="d-phone" name="phone" type="tel" placeholder={intent === 'visit' ? 'Phone' : 'Phone (optional)'} required={intent === 'visit'} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                     <div className="w-full"><label htmlFor="d-email" className="sr-only">Email</label><input id="d-email" name="email" type="email" placeholder="Email" required className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
                   </div>
-                  <div><label htmlFor="d-scope" className="sr-only">Project description</label><input id="d-scope" name="scope" type="text" placeholder="Project type (e.g., residential kitchen, commercial lobby, bath remodel)" className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500" /></div>
+                  <ProjectQuestions clientType="Designer / Architect" />
                   <div><label htmlFor="d-details" className="sr-only">Details</label><textarea id="d-details" name="details" placeholder="Tell us about the project — materials, finishes, edge profiles, or specs you have in mind..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
+                  <BotTrap />
                   <SmsConsent />
                   <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending...' : 'Submit inquiry'}</PillButton></div>
                   {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
@@ -510,7 +519,7 @@ export default function DesignersPage() {
 
       <SiteFooter />
 
-      <div className="fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
+      <div className="mobile-cta fixed bottom-6 left-0 w-full px-6 flex justify-center z-50 md:hidden pointer-events-none" aria-hidden="true">
         <div className="bg-obsidian/70 backdrop-blur-2xl border border-stone-gold/15 shadow-lg shadow-black/20 rounded-[6px] p-1 pointer-events-auto">
           <PillButton href="#designer-contact" gold>Start a project</PillButton>
         </div>

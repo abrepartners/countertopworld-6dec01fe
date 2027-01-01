@@ -169,3 +169,7 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* Once a lead form is sent, the page is about picking a time: drop the form's intro and floating button. */
+.lead-sent .mobile-cta,
+.lead-sent .before-sent { display: none; }
