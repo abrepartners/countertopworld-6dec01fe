@@ -7,6 +7,7 @@ import SmsConsent from './SmsConsent';
 import { landingStyles as s } from './landingStyles';
 import { getProjectPhotos, HERO_PHOTO_CAPTION } from '../data/cityPhotos';
 import type { LandingPage } from '../data/landingPages';
+import { ROGERS_BOOK_PATH } from '../lib/bookPath';
 import { applyPageHead } from '../lib/pageHead';
 import { submitLead } from '../lib/lead';
 import { trackLead } from '../lib/tracking';
@@ -227,7 +228,7 @@ export default function AdLandingLayout({ page }: { page: LandingPage }) {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter bookTo={page.calendar.showroom === 'rogers' ? ROGERS_BOOK_PATH : undefined} />
 
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-obsidian/95 border-t border-stone-gold/20 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-3">
         {phoneLink(`${s.phoneButton} !px-3`, 'Call')}
