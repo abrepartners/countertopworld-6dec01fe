@@ -23,7 +23,7 @@ export function getBuildersContent(claims: BuildersClaims) {
     kicker: 'Builder & Contractor Program',
     h1Lead: 'On time, on budget,',
     h1Accent: 'every project.',
-    heroSubtitle: `You need a fabricator who won't hold up your build. Two Arkansas locations, 1,000+ slabs in stock, and a ${claims.turnaroundPhrase} from template to install. No middlemen. No subcontractors.`,
+    heroSubtitle: `You need a fabricator who won't hold up your build. Two Arkansas locations, 1,000+ slabs in stock, and a ${claims.turnaroundPhrase} from template to install. No middlemen. Our team cuts, finishes and installs every project.`,
 
     metrics: [
       { value: claims.turnaroundChip, label: 'Business Days, Template to Install' },
@@ -35,7 +35,7 @@ export function getBuildersContent(claims: BuildersClaims) {
     benefitsHeading: 'Built for your timeline, not ours.',
     benefits: [
       { title: `${claims.turnaroundPhrase}.`, desc: `Standard projects go from template to install in ${claims.turnaroundDays}. Multi-unit projects get dedicated scheduling. We give you a firm date and hit it.` },
-      { title: '100% in-house.', desc: 'Every cut, every finish, every install is done by our crew. No subcontractors. One team, one point of accountability.' },
+      { title: '100% in-house.', desc: 'Our team cuts, finishes and installs your countertops. One team, one point of accountability.' },
       { title: 'Laser-perfect templates.', desc: 'We laser-scan your spaces down to the millimeter. The stone fits right the first time. No re-cuts, no wasted days.' },
       { title: 'Volume pricing.', desc: 'Multi-unit and subdivision projects get builder rates and priority scheduling. The more you build, the better the pricing.' },
     ],
@@ -70,7 +70,7 @@ export function getBuildersContent(claims: BuildersClaims) {
       { q: 'What is your standard turnaround time for builder projects?', a: `${claims.turnaroundDays} from template to install for standard kitchen countertop projects. Multi-unit projects get dedicated scheduling to keep your build on track. We provide a firm timeline before we start.` },
       { q: 'Do you offer volume pricing for subdivisions and multi-unit builds?', a: 'Yes. Multi-unit and subdivision projects receive builder rates with priority scheduling. Contact us with your project scope and unit count for a custom quote.' },
       { q: 'What areas do you serve?', a: 'We serve Central and Northwest Arkansas from two locations, Bryant and Rogers, and regularly take projects beyond them, including Searcy, Heber Springs, Stuttgart, and Grand Lake in Oklahoma. Our own install crews handle every project.' },
-      { q: 'Do you handle templating and installation, or just fabrication?', a: 'Everything is in-house. We laser-template, fabricate on CNC saws with Sasso-Lux finishing, and install with our own crew. No subcontractors at any stage.' },
+      { q: 'Do you handle templating and installation, or just fabrication?', a: 'Everything is in-house. We laser-template, fabricate on CNC saws and finish on a Sasso-Lux, and our team installs the tops.' },
       { q: 'What stone materials do you carry?', a: 'We stock 1,000+ slabs including Engineered Quartz, Natural Granite, Marble, Quartzite, Porcelain, Soapstone, and Onyx. New shipments arrive weekly. Builders can visit either showroom or send a spec sheet.' },
       { q: 'How do I set up a builder account?', a: 'Call us at (501) 481-8117 (Bryant) or (479) 900-9119 (Rogers), or fill out the form below. We will set you up with a dedicated point of contact, builder pricing, and priority scheduling.' },
       { q: 'Can you match slab selections across multiple units?', a: 'Yes. For multi-unit projects, we reserve slab lots to maintain visual consistency across all units. We also digitize veining patterns to match seams and waterfall edges.' },

@@ -15,7 +15,7 @@
 // No company-specific safety-program claims here; the section links to the
 // general silica guide.
 // Deliberately NOT stated: inventory counts, turnaround times, prices,
-// response-time promises, or "no subcontractors". Keep it that way unless
+// response-time promises, or subcontractor claims. Keep it that way unless
 // the claim is approved in src/data/claims.json first.
 // Must stay dependency-free (prerender imports it via esbuild transform).
 

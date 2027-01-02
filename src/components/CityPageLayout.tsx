@@ -154,7 +154,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
     { Icon: Ruler, title: 'Laser-measured fit.', desc: 'We laser-scan your counters so the stone fits perfectly. No shimming, no gaps, no callbacks.' },
     isRogers
       ? { Icon: Shield, title: 'Cut in Rogers.', desc: 'Your countertops are cut and edge-profiled in our Rogers shop.' }
-      : { Icon: Shield, title: '100% in-house.', desc: 'Every cut, every finish, every install is done by our crew. No subcontractors at any stage.' },
+      : { Icon: Shield, title: '100% in-house.', desc: 'Our team cuts, finishes and installs your countertops.' },
     { Icon: Star, title: 'BBB A+ accredited.', desc: '109+ verified reviews and a 4.4-star rating. We stand behind every install.' },
   ];
 

@@ -313,7 +313,7 @@ const audienceData = {
     testimonial: { text: "Used David and Countertop World for four houses now. Best selection of slabs in Arkansas with great prices. Turnaround time is unmatched.", cite: 'Builder Customer, NWA' },
     benefits: [
       { Icon: Clock, title: `${claims.turnaroundPhrase}.`, desc: `Standard projects go from template to install in ${claims.turnaroundDays}. We keep your build on schedule.` },
-      { Icon: Shield, title: '100% in-house.', desc: "We don't sub anything out. Every cut, every finish, every install is done by our crew." },
+      { Icon: Shield, title: '100% in-house.', desc: "Our team cuts, finishes and installs your countertops." },
       { Icon: Ruler, title: 'Laser-perfect templates.', desc: 'Laser scanning means the stone is right before we cut. No re-cuts, no wasted time.' },
       { Icon: Star, title: 'Volume pricing.', desc: 'Multi-unit and subdivision projects get priority scheduling and builder rates. Call us.' },
     ],

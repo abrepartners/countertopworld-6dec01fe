@@ -49,7 +49,7 @@ const TIERS: Tier_[] = [
       'Installation by our crew',
       '1-year craftsmanship warranty',
     ],
-    bestFor: 'A cleaner kitchen or bath refresh. Same fabrication, honest price, zero outsourcing.',
+    bestFor: 'A cleaner kitchen or bath refresh. Same fabrication, honest price, one team.',
   },
   {
     id: 'signature',
@@ -110,7 +110,7 @@ const ADDONS: AddOn[] = [
   { name: 'Backsplash Prep Cut',     price: '$199',  description: 'Squared and ready for your tile installer' },
   { name: 'Honed Finish',            price: '$399',  description: 'Matte, tactile, no glare. Only on a Sasso-Lux.', exclusive: true },
   { name: 'Leathered Finish',        price: '$399',  description: 'Textured organic surface. Only on a Sasso-Lux.', exclusive: true },
-  { name: '10-Year Craftsmanship Warranty', price: '$499', description: 'Extended coverage from our in-house crew — not a subcontractor promise.', scope: 'Entry & Signature only — included in Premium' },
+  { name: '10-Year Craftsmanship Warranty', price: '$499', description: 'Extended coverage from our team.', scope: 'Entry & Signature only — included in Premium' },
   { name: 'Rush Install',            price: '$299',  description: 'Priority scheduling, the fastest available install slot' },
   { name: 'Slab Reservation',        price: '$99',   description: 'Hold any slab in the showroom for 30 days with your name on it' },
 ];
@@ -164,7 +164,7 @@ const TIMELINE = [
 const INCLUDED_IN_EVERY = [
   'In-home measure with the LPI Raptor',
   'Every fabrication step under our Arkansas roof',
-  'No subcontractors, no outsourced cuts',
+  'Our team cuts, finishes and installs',
   'Digital vein-matching on every seam',
   'Installation by our in-house crew',
   'Bryant & Rogers showroom access',
@@ -654,7 +654,7 @@ export default function Packages() {
             Arkansas Trust
           </div>
           <h3 className="text-[28px] md:text-[40px] font-black uppercase leading-tight max-w-3xl mx-auto">
-            109+ verified reviews. BBB A+. Zero outsourcing.
+            109+ verified reviews. BBB A+. One team.
           </h3>
         </div>
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">

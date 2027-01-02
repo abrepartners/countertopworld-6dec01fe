@@ -163,14 +163,14 @@ export const cityPages: Record<string, CityPageData> = {
         paragraphs: [
           "Granite is natural, so every slab has its own movement. A honed or leathered finish gives it a quieter look than a high polish. Walk the slabs and choose the one that fits your room.",
           "See the [granite guide](/stones/natural-granite).",
-          "Whichever you choose, the installers are ours. Templating, fabrication, and installation for Little Rock projects are handled by our own crews, not subcontractors, so the shop that cut the stone answers for the install.",
+          "Whichever you choose, the installers are ours. Templating, fabrication, and installation for Little Rock projects are handled by our crews, so the shop that cut the stone answers for the install.",
         ],
       },
       {
         heading: "The metro's countertops, cut 15 minutes down I-30",
         paragraphs: [
           "Little Rock is the biggest countertop market in the state, and it gets served by the biggest fabrication shop in Central Arkansas. Countertop World was founded in 2017 by David McDougall and Chad Crank, and our Bryant headquarters sits right on Interstate 30, about 15 minutes south of downtown. Every Little Rock job runs through that one building: the slab you pick, the digital template of your kitchen, the sawjet and CNC router that cut it, and the crew that installs it.",
-          "That matters in a metro this size. A lot of countertop companies in Little Rock are brokers. They sell the stone, then send the cutting and the install to somebody else. We do not. Templating, fabrication, edge profiling, and installation are all handled by our own W-2 employees. No subcontractors touch your project at any stage. When something needs an answer, one shop owns it.",
+          "That matters in a metro this size. A lot of countertop companies in Little Rock are brokers. They sell the stone, then send the cutting and the install to somebody else. At Countertop World, our team handles the templating, fabrication, edge profiling, and installation. When something needs an answer, one shop owns it.",
         ],
       },
       {
@@ -263,7 +263,7 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "A shop run like a trade, not a storefront",
         paragraphs: [
-          "Installers are our own W-2 employees. No subcontractors, no borrowed crews. The people who set your tops answer to the same building that cut them, which is why we can stand behind the work with 109+ reviews and a 4.4-star rating.",
+          "Our team cuts, finishes, and installs your countertops. The people who set your tops answer to the same building that cut them, which is why we can stand behind the work with 109+ reviews and a 4.4-star rating.",
         ],
       },
     ],
@@ -280,7 +280,7 @@ export const cityPages: Record<string, CityPageData> = {
       },
       {
         q: "Do you fabricate on-site in Bryant?",
-        a: "Yes. Our Bryant location is both a showroom and a full fabrication facility. We laser-template, CNC-cut, Sasso-Lux finish, and install — all from this location. Nothing is outsourced.",
+        a: "Yes. Our Bryant location is both a showroom and a full fabrication facility. We laser-template, CNC-cut, Sasso-Lux finish, and install — all from this location.",
       },
       {
         q: "What are your Bryant showroom hours?",
@@ -528,7 +528,7 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "One shop from template to install",
         paragraphs: [
-          "Custom work is where brokered countertops fall apart, because the cutting or the install is handed to someone else and the details get lost. We keep the whole line in-house. Our Rogers facility handles digital templating, sawjet and CNC fabrication, edge profiling, and installation with our own W-2 crews. One shop, one schedule, no subcontractor handoffs.",
+          "Custom work is where brokered countertops fall apart, because the cutting or the install is handed to someone else and the details get lost. We keep the whole line in-house. Our Rogers facility handles digital templating, sawjet and CNC fabrication, and edge profiling, and our team installs. One shop, one schedule.",
         ],
       },
       {
@@ -599,7 +599,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "Fayetteville houses are not cookie-cutter, and templates prove it",
         paragraphs: [
           "Fayetteville is the oldest city in Northwest Arkansas, and its housing stock shows it in the best way. Craftsman bungalows near the university, mid-century ranches off Township, and brand-new construction south of Wedington all end up on our template schedule. The older the house, the less square the walls, and that is exactly what digital templating exists for. We measure the room as it actually is, down to the out-of-plumb corner, before the stone is cut.",
-          "That is the difference between a fabricator and a broker in a town like this. Because our own technicians template and our own W-2 crews install, the person measuring your 1935 kitchen works for the same shop as the person setting the stone. Nothing gets lost in a handoff.",
+          "That is the difference between a fabricator and a broker in a town like this. Because our technicians template and our team installs, the person measuring your 1935 kitchen works for the same shop as the person setting the stone. Nothing gets lost in a handoff.",
         ],
       },
       {
@@ -698,7 +698,7 @@ export const cityPages: Record<string, CityPageData> = {
       {
         heading: "No runaround, just countertops",
         paragraphs: [
-          "Springdale is a working town, and we run a working shop. Here is the whole arrangement: you drive 15 minutes up I-49 or 71B to our Rogers showroom, walk the yard, and tag the slab you want. We come to your house and digitally template once your cabinets are set. We cut the stone on our own sawjet and CNC router, profile the edges, and our own crew installs it. Every person who touches the job is a Countertop World W-2 employee. That is the entire process, and nobody else is involved.",
+          "Springdale is a working town, and we run a working shop. Here is the whole arrangement: you drive 15 minutes up I-49 or 71B to our Rogers showroom, walk the yard, and tag the slab you want. We come to your house and digitally template once your cabinets are set. We cut the stone on our own sawjet and CNC router, profile the edges, and our own crew installs it. Our team handles the job from start to finish. That is the entire process.",
           "The reason to care is accountability. When a fabricator subs out the install, problems turn into phone tag between three companies. When it is one shop start to finish, a problem has exactly one owner, and it is us.",
         ],
       },
@@ -787,7 +787,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "A college town that keeps building",
         paragraphs: [
           "Conway runs on three campuses and an interstate. UCA, Hendrix, and Central Baptist keep the town young, and the I-40 corridor keeps it growing, with new construction pushing out along Dave Ward Drive and toward Greenbrier while the older neighborhoods near Hendrix turn over one remodel at a time. Both kinds of projects land on our schedule, and they need different things from a fabricator.",
-          "New builds need a shop that can coordinate with a builder's calendar. Remodels need a shop that can measure a lived-in kitchen accurately and get in and out without wrecking your week. We do both from one building in Bryant, where every Conway countertop we make is templated, cut, and finished before our own W-2 crew brings it up I-40 to install it.",
+          "New builds need a shop that can coordinate with a builder's calendar. Remodels need a shop that can measure a lived-in kitchen accurately and get in and out without wrecking your week. We do both from one building in Bryant, where every Conway countertop we make is templated, cut, and finished before our team brings it up I-40 to install it.",
         ],
       },
       {
@@ -869,7 +869,7 @@ export const cityPages: Record<string, CityPageData> = {
         heading: "How we handle the distance",
         paragraphs: [
           "Our shop is in Bryant, about 50 minutes east on US-70, and the process is built so you only make that drive once. Trip one is yours: walk the yard, compare full slabs in person, and tag your stone. The remaining trips are ours. We come to Garland County to digitally template after your cabinets are set, and we come back to install when your tops are finished. Exact dimensions are captured at template and confirmed on your quote.",
-          "The distance does not change who does the work. Templating, sawjet cutting, CNC routing, edge profiling, and installation are all done by Countertop World W-2 employees. No subcontractors, whether the job is five minutes from the shop or fifty.",
+          "The distance does not change who does the work. Templating, sawjet cutting, CNC routing, edge profiling, and installation are all done by our team, whether the job is five minutes from the shop or fifty.",
         ],
       },
       {
