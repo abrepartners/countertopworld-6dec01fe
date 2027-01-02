@@ -375,7 +375,7 @@ const routes = [
   {
     path: '/privacy-policy',
     title: 'Privacy Policy | Countertop World',
-    description: 'How Countertop World LLC collects, uses, and protects your information, including our SMS / text messaging practices. We never share your SMS consent or mobile information with third parties for marketing.',
+    description: 'How Countertop World LLC uses and shares information for appointments, text messages, analytics and ads, and how to manage your ad choices.',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy-policy' }],
   },
   {

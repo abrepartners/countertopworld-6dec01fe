@@ -4,6 +4,7 @@ import { ArrowRight, Check, Clock, MapPin, Phone } from 'lucide-react';
 import SiteFooter from './SiteFooter';
 import ShowroomCalendar from './ShowroomCalendar';
 import SmsConsent from './SmsConsent';
+import FormAdNotice from './FormAdNotice';
 import { landingStyles as s } from './landingStyles';
 import { getProjectPhotos, HERO_PHOTO_CAPTION } from '../data/cityPhotos';
 import type { LandingPage } from '../data/landingPages';
@@ -58,6 +59,7 @@ function QuestionForm({ page }: { page: LandingPage }) {
           {status === 'sending' ? 'Sending…' : 'Send my question'}
         </button>
       </div>
+      <FormAdNotice />
       {status === 'error' && (
         <p role="alert" className="text-[14px] text-vein-white">
           That didn’t go through. Please try again, or call{' '}

@@ -12,6 +12,7 @@ import { trackLead } from './lib/tracking';
 import { ROGERS_BOOK_PATH } from './lib/bookPath';
 import { telHref } from './lib/utils';
 import SmsConsent from './components/SmsConsent';
+import FormAdNotice from './components/FormAdNotice';
 import './index.css';
 
 function scrollTo(id: string, e?: React.MouseEvent) {
@@ -593,6 +594,7 @@ function Visit() {
             <div><label htmlFor="details" className="sr-only">Project details</label><textarea id="details" name="details" placeholder="Tell us more about your project..." rows={3} className="w-full bg-transparent border-b border-stone-gold/15 py-4 text-[15px] text-vein-white font-light placeholder:text-cool-gray/60 outline-none focus:border-stone-gold transition-colors duration-500 resize-none" /></div>
             <SmsConsent />
             <div className="mt-4 text-center"><PillButton gold size="lg">{formStatus === 'submitting' ? 'Sending…' : 'Submit inquiry'}</PillButton></div>
+            <FormAdNotice className="max-w-md mx-auto text-center" />
             {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
           </form>
           )}

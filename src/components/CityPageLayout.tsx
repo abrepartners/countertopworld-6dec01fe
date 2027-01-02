@@ -4,6 +4,7 @@ import SiteFooter from './SiteFooter';
 import CityHeroPhotos from './CityHeroPhotos';
 import CityPhotoGallery from './CityPhotoGallery';
 import SmsConsent from './SmsConsent';
+import FormAdNotice from './FormAdNotice';
 import ShowroomServiceCallout from './ShowroomServiceCallout';
 import {
   ArrowLeft, ArrowRight, MapPin, Clock, Phone, Star,
@@ -425,6 +426,7 @@ export default function CityPageLayout({ data }: { data: CityPageData }) {
                       {formStatus === 'submitting' ? 'Sending...' : 'Request my consultation'}
                     </button>
                   </div>
+                  <FormAdNotice className="max-w-md mx-auto text-center" />
                   {formStatus === 'error' && <p role="alert" className="mt-4 text-center text-[13px] text-cool-gray">That didn&rsquo;t go through. Please try again, or call Bryant <a href="tel:+15014818117" className="underline">(501) 481-8117</a> or Rogers <a href="tel:+14799009119" className="underline">(479) 900-9119</a>.</p>}
                 </form>
               )}

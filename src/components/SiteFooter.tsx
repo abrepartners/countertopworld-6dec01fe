@@ -22,6 +22,12 @@ export default function SiteFooter({ bookTo = '/book' }: { bookTo?: string }) {
             <div><h4 className="font-mono text-stone-gold/80 font-medium mb-4 text-[10px] tracking-[3px] uppercase">Hours</h4><p className="mb-1">Monday – Friday</p><p className="mb-1">8:00 am – 5:00 pm</p><p className="mt-3">Saturday by appointment only</p></div>
           </div>
         </div>
+        <p className="text-[15px] text-vein-white font-light leading-relaxed mb-10 max-w-3xl">
+          We and third parties, including Google and Meta, use cookies and pixels to collect information here and on
+          other sites. It is used to measure our site and show ads based on your visits.{' '}
+          <Link to="/privacy-policy#cookies-analytics-ads" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-2 transition-colors">See how this works</Link>.{' '}
+          <Link to="/privacy-policy#your-ad-choices" className="text-stone-gold hover:text-stone-gold-light underline underline-offset-2 transition-colors">Your ad choices</Link>.
+        </p>
         <nav aria-label="Footer navigation" className="pb-10 mb-10 border-b border-stone-gold/10">
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[12px] text-cool-gray font-light list-none p-0 m-0">
             <li><Link to="/" className="hover:text-vein-white transition-colors no-underline">Home</Link></li>
