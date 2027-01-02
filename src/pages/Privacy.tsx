@@ -9,13 +9,6 @@ const LAST_UPDATED = "January 2, 2027";
 export default function Privacy() {
   const { hash, key } = useLocation();
 
-  // The site-wide notices link to "Cookies, Analytics & Ads" and "Your Ad
-  // Choices" on this page. The sections only exist once React has drawn them,
-  // so the jump is made here.
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash, key]);
-
   useEffect(() => {
     return applyPageHead({
       title: "Privacy Policy | Countertop World",
@@ -28,6 +21,14 @@ export default function Privacy() {
       ],
     });
   }, []);
+
+  // The site-wide notices link to "Cookies, Analytics & Ads" and "Your Ad
+  // Choices" on this page. The sections only exist once React has drawn them,
+  // so the jump is made here. Keep it after applyPageHead, which scrolls to the
+  // top of the page.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key]);
 
   return (
     <LegalPageLayout
