@@ -103,12 +103,16 @@ export const CITY_HERO_PHOTOS: Record<string, readonly ProjectPhotoId[]> = {
 export type HeroPhoto = { id: string; src: string; srcSet: string; width: number; height: number; alt: string };
 
 export function getHeroPhotos(slug: string): HeroPhoto[] {
-  return (CITY_HERO_PHOTOS[slug] ?? []).map((id) => ({
+  return getProjectPhotos(CITY_HERO_PHOTOS[slug] ?? []);
+}
+
+export function getProjectPhotos(ids: readonly string[]): HeroPhoto[] {
+  return ids.map((id) => ({
     id,
     src: `/projects/${id}-960.webp`,
     srcSet: [640, 960, 1280].map((w) => `/projects/${id}-${w}.webp ${w}w`).join(", "),
     width: 1280,
     height: 853,
-    alt: PROJECT_PHOTOS[id],
+    alt: PROJECT_PHOTOS[id as ProjectPhotoId],
   }));
 }
